@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unidad Temática 3: Características de los Sistemas Sociales (Archivo Interactivo Único)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.55; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-weight: 800; color: #112240; font-size: 15px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: #112240; color: #ffffff; border-color: #112240; }
+    .urlbar { background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
+    .urlbar-inner { max-width: 1080px; margin: 0 auto; padding: 7px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px; }
+    .hero { background: #112240; color: #ffffff; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .hero .badge { background: #1d4ed8; color: #ffffff; display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .hero h1 { margin: 0 0 8px 0; font-size: 25px; font-weight: 800; }
+    .hero p { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .rda { border-left: 5px solid #2563eb; }
+    .subcard { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    h2 { margin: 0 0 10px 0; font-size: 17px; color: #0f172a; }
+    h3 { margin: 0 0 8px 0; font-size: 15px; color: #0f172a; }
+    p { margin: 6px 0; font-size: 13px; }
+    .muted { color: #64748b; }
+    .small { font-size: 12px; }
+    .kicker { font-size: 11px; font-weight: 700; color: #1d4ed8; text-transform: uppercase; margin-bottom: 4px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .note { background: #ffffff; border: 1px solid #dbeafe; border-radius: 6px; padding: 8px 10px; font-size: 12px; color: #1e3a8a; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { background: #112240; color: #ffffff; text-align: left; padding: 9px 10px; }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .center { text-align: center; }
+    .pill-btn { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 8px 10px; font-size: 11.5px; text-align: left; cursor: pointer; color: #1e293b; }
+    .pill-btn.active { background: #112240; color: #ffffff; border-color: #112240; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 3px; }
+    .bar-track.thin { height: 6px; }
+    .bar-fill.rose { height: 100%; background: #dc2626; }
+    .bar-fill.emerald { height: 100%; background: #059669; }
+    input[type="number"], input[type="text"], input[type="search"], select, textarea { width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; font-family: inherit; }
+    .btn { background: #112240; color: #ffffff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn.secondary { background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn.emerald { background: #059669; }
+    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; text-align: center; }
+    .kpi .val { font-size: 19px; font-weight: 800; color: #112240; }
+    .opt-label { display: flex; align-items: flex-start; gap: 8px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 7px; background: #ffffff; margin-top: 6px; font-size: 12.5px; cursor: pointer; }
+    .q-feedback { margin-top: 8px; padding: 8px 10px; border-radius: 6px; font-size: 12px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    @media print { .topbar, .urlbar, .no-print { display: none !important; } .tab-panel { display: block !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Unidad Temática 3 · Características de los Sistemas Sociales</div>
+      <nav class="nav">
+        <button type="button" class="tab-btn" data-tab="resumen" onclick="goTab('resumen')">Resumen</button>
+      <button type="button" class="tab-btn" data-tab="flujo-equilibrio" onclick="goTab('flujo-equilibrio')">Flujo y Equilibrio</button>
+      <button type="button" class="tab-btn" data-tab="estructura-integracion" onclick="goTab('estructura-integracion')">Estructura e Integración</button>
+      <button type="button" class="tab-btn" data-tab="aplicacion-sst" onclick="goTab('aplicacion-sst')">Aplicación y SST</button>
+      <button type="button" class="tab-btn" data-tab="calculadoras-quiz" onclick="goTab('calculadoras-quiz')">Cálculos y Quiz</button>
+      <button type="button" class="tab-btn" data-tab="caso-andesur" onclick="goTab('caso-andesur')">Caso Andesur</button>
+      </nav>
+    </div>
+  </header>
+  <div class="urlbar">
+    <div class="urlbar-inner">
+      <div><strong>URL independiente:</strong> <code id="urlDisplay" class="mono"></code></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn secondary" onclick="copyCurrentUrl()">Copiar enlace</button>
+        <button type="button" class="btn secondary" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- TAB 1: RESUMEN -->
+    <section id="panel-resumen" class="tab-panel active">
+      <div class="hero">
+        <span class="badge">UNIDAD TEMÁTICA 3 · 4.º SEMESTRE</span>
+        <h1>Características de los Sistemas Sociales y su Aplicación Organizacional</h1>
+        <p>Propiedades estructurales, de flujo, dinámicas y distintivas del sistema social organizacional aplicadas al diseño, el diagnóstico multinivel y la seguridad industrial (Caso Metalúrgica Andesur S.A.).</p>
+      </div>
+
+      <div class="card rda">
+        <h2>Resultados de Aprendizaje Clave (RdA)</h2>
+        <ul style="margin:0;padding-left:20px;font-size:13.5px;color:#334155;">
+          <li><strong>3.1:</strong> Define el sistema social y distingue sus cuatro familias de características (estructurales, de flujo, dinámicas y distintivas sociales).</li>
+          <li><strong>3.2:</strong> Explica apertura, ciclos, entropía negativa, codificación, homeostasis del riesgo (Wilde), morfostasis/morfogénesis (Buckley) y causalidad circular (Follett).</li>
+          <li><strong>3.3:</strong> Aplica holismo, emergencia, jerarquía multinivel, fronteras de riesgo, diferenciación-integración (Lawrence-Lorsch, AGIL), Checkland, Ackoff, Deming 94/6, STAMP, Perrow y marco ecuatoriano (DE 255, art. 434 CT, Res. CD 513).</li>
+          <li><strong>3.4:</strong> Mide las características con 7 fórmulas verificadas e integra el plan de 12 meses para Metalúrgica Andesur S.A.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3>3.1 Flujo y Equilibrio Dinámico (Katz y Kahn / Wilde)</h3>
+          <p>Entrada-transformación-salida, entropía negativa, codificación selectiva, homeostasis del riesgo (EPP 82%→61% en 6 semanas) y respuesta circular de Follett.</p>
+          <button type="button" class="btn" onclick="goTab('flujo-equilibrio')">Abrir Flujo y Equilibrio</button>
+        </div>
+        <div class="card" style="border-color:#059669;">
+          <h3 style="color:#065f46;">3.2 Estructura e Integración (Lawrence-Lorsch / AGIL)</h3>
+          <p>Holismo y sinergia (+15,5 % en equipos estables), emergencia de nivel, jerarquía multinivel, fronteras SST por riesgo y esquema funcional AGIL de Parsons.</p>
+          <button type="button" class="btn emerald" onclick="goTab('estructura-integracion')">Abrir Estructura e Integración</button>
+        </div>
+        <div class="card" style="border-color:#d97706;">
+          <h3>3.3 Aplicación Organizacional y SST (Deming / STAMP / DE 255)</h3>
+          <p>SSM (CATWOE), Ackoff (disolver), Deming 94/6, Heinrich→Reason→Leveson, matriz de Perrow, Engeström, Weick/Luhmann y sociograma de montaje.</p>
+          <button type="button" class="btn" onclick="goTab('aplicacion-sst')">Abrir Aplicación y SST</button>
+        </div>
+        <div class="card" style="border-color:#dc2626;">
+          <h3 style="color:#991b1b;">3.4 Fórmulas, Glosario y Caso Andesur S.A.</h3>
+          <p>7 calculadoras verificadas del Cap. 11, tablero de 6 paneles, glosario de 24 términos, autoevaluación oficial de 12 preguntas y taller en 4 fases (100 pts).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="goTab('calculadoras-quiz')">Cálculos y Quiz</button>
+            <button type="button" class="btn secondary" onclick="goTab('caso-andesur')">Caso Andesur</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Mapa Mental Interactivo en Seis Ramas (Cap. 9 · Fig. 9.1)</h2>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <button type="button" class="pill-btn" data-branch="1" onclick="selectBranch(1)"><strong>Cap. 4 y 5</strong><br/>Estructurales</button>
+      <button type="button" class="pill-btn" data-branch="2" onclick="selectBranch(2)"><strong>Cap. 2</strong><br/>De Flujo (Katz y Kahn)</button>
+      <button type="button" class="pill-btn" data-branch="3" onclick="selectBranch(3)"><strong>Cap. 3</strong><br/>Dinámicas y Temporales</button>
+      <button type="button" class="pill-btn" data-branch="4" onclick="selectBranch(4)"><strong>Cap. 1 y 8</strong><br/>Distintivas de lo Social</button>
+      <button type="button" class="pill-btn" data-branch="5" onclick="selectBranch(5)"><strong>Cap. 5 y 6</strong><br/>Aplicación Organizacional</button>
+      <button type="button" class="pill-btn" data-branch="6" onclick="selectBranch(6)"><strong>Cap. 7</strong><br/>Aplicación a la SST</button>
+        </div>
+        <div id="branchDetail" class="subcard"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tabla 6.1 · Las Características como Criterios de Diseño y Diagnóstico</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Característica</th><th>Manifestación típica</th><th>Palanca de diseño</th><th>Instrumento</th></tr></thead>
+            <tbody><tr>
+      <td><strong>Apertura / ciclos</strong></td>
+      <td>Reputación y mercado laboral como entradas del mañana</td>
+      <td>Gestión de salidas: trato al que se va, calidad, comunidad</td>
+      <td class="mono">eNPS, NPS, encuesta de egreso</td>
+    </tr>
+<tr>
+      <td><strong>Entropía negativa</strong></td>
+      <td>Erosión de confianza, saber y compromiso</td>
+      <td>Formación, reconocimiento, carreras, cuidado</td>
+      <td class="mono">Q12, indicadores de rotación y formación</td>
+    </tr>
+<tr>
+      <td><strong>Codificación / retroalimentación</strong></td>
+      <td>Ceguera gerencial ante la mitad social</td>
+      <td>Tableros de clima, casi-accidentes, absentismo</td>
+      <td class="mono">Q12, COPSOQ, registro de eventos</td>
+    </tr>
+<tr>
+      <td><strong>Homeostasis</strong></td>
+      <td>Resistencia al cambio; compensación del riesgo</td>
+      <td>Rediseñar normas y consecuencias, no solo anunciar</td>
+      <td class="mono">Series temporales de conducta segura</td>
+    </tr>
+<tr>
+      <td><strong>Emergencia / holismo</strong></td>
+      <td>Cultura y cohesión como propiedades de nivel</td>
+      <td>Diseño de interacciones y estabilidad de equipos</td>
+      <td class="mono">Sociograma, cohesión, clima por unidad</td>
+    </tr>
+<tr>
+      <td><strong>Jerarquía de niveles</strong></td>
+      <td>Síntoma en un nivel, causa en otro</td>
+      <td>Diagnóstico multinivel antes de intervenir</td>
+      <td class="mono">Indicadores por nivel (persona/grupo/planta)</td>
+    </tr>
+<tr>
+      <td><strong>Límites / membresía</strong></td>
+      <td>Contratistas dentro del riesgo, fuera de la nómina</td>
+      <td>Extender el sistema de prevención a la frontera real</td>
+      <td class="mono">Auditoría de interfases, matriz de riesgo extendida</td>
+    </tr>
+<tr>
+      <td><strong>Diferenciación / integración</strong></td>
+      <td>Silos, idiomas distintos entre funciones</td>
+      <td>Comités, integradores, equipos interfuncionales</td>
+      <td class="mono">Mapa de interfaces, encuestas de coordinación</td>
+    </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLUJO Y EQUILIBRIO -->
+    <section id="panel-flujo-equilibrio" class="tab-panel">
+      <div class="hero">
+        <span class="badge">CAPÍTULOS 1, 2 Y 3</span>
+        <h1>Sistema Social Abierto, Flujo de Energía y Conservación del Equilibrio</h1>
+        <p>Genealogía (Durkheim, Bertalanffy, Parsons, Katz y Kahn, Luhmann), triángulo de Homans, cinco subsistemas, homeostasis del riesgo de Wilde, Buckley y Follett.</p>
+      </div>
+      <div class="card">
+      <div class="kicker">Durkheim (1895), Lawrence y Lorsch (1967), Parsons (1951)</div>
+      <h3>Familia A · Características Estructurales</h3>
+      <p class="muted">Arquitectura del sistema: cómo está construido y dónde existen las propiedades colectivas.</p>
+      <div class="grid-2"><div class="subcard"><strong>Holismo y sinergia</strong><p>El todo difiere de la suma de las partes: sinergia positiva (2+2=5) o disergia/sinergia inversa (2+2=3).</p><div class="note"><strong>Evidencia:</strong> En Andesur, los equipos estables producen 112 u/día frente a 97 u/día de los rotados (+15,5 %).</div></div><div class="subcard"><strong>Emergencia</strong><p>Propiedades de nivel superior (cohesión, cultura, confianza) que no residen en ningún individuo por separado.</p><div class="note"><strong>Evidencia:</strong> Pedir «más cultura de seguridad» a un operario aislado es un error de atribución de nivel.</div></div><div class="subcard"><strong>Jerarquía de sistemas</strong><p>Todo sistema es simultáneamente subsistema de sistemas mayores y suprasistema de otros menores.</p><div class="note"><strong>Evidencia:</strong> Persona → Grupo → Planta → Empresa → Sociedad: un bonus corporativo dispara la rotación de planta.</div></div><div class="subcard"><strong>Límites y membresía</strong><p>Frontera de pertenencia que distingue miembros de no miembros; en SST se define por el riesgo compartido.</p><div class="note"><strong>Evidencia:</strong> Los 12 contratistas de mantenimiento en Andesur están dentro del riesgo aunque fuera de la nómina.</div></div><div class="subcard"><strong>Diferenciación e integración</strong><p>Especialización en subsistemas con metas/tiempos propios y mecanismos formales que los coordinan.</p><div class="note"><strong>Evidencia:</strong> Estructuras y Calderería compiten por grúas y espacio al carecer de comité o integrador.</div></div></div>
+    </div>
+<div class="card">
+      <div class="kicker">Bertalanffy (1949, 1968), Katz y Kahn (1966, 1978)</div>
+      <h3>Familia B · Características de Flujo y Energía</h3>
+      <p class="muted">Operación del sistema social abierto: cómo importa, transforma y renueva energía e información.</p>
+      <div class="grid-2"><div class="subcard"><strong>Apertura al entorno</strong><p>Importación continua de personas, materiales, capital, información y legitimidad; dependencia del entorno.</p><div class="note"><strong>Evidencia:</strong> La mala reputación local de Estructuras («allí te queman») reduce los candidatos de calidad.</div></div><div class="subcard"><strong>Ciclos de eventos</strong><p>Secuencia repetitiva entrada-transformación-salida donde la salida de hoy define la entrada de mañana.</p><div class="note"><strong>Evidencia:</strong> Exportar trabajadores desgastados deteriora el mercado laboral futuro de la planta.</div></div><div class="subcard"><strong>Entropía negativa</strong><p>Importar más energía social de la que se disipa para frenar la erosión de confianza, saber y compromiso.</p><div class="note"><strong>Evidencia:</strong> Solo 18 % de antigüedad &gt;5 años en Estructuras frente a 46,7 % en Calderería evidencia pérdida del oficio.</div></div><div class="subcard"><strong>Retroalimentación y codificación</strong><p>El sistema solo reacciona ante señales para las que cuenta con receptores selectivos (codificadores).</p><div class="note"><strong>Evidencia:</strong> Sin tablero de casi-accidentes ni clima (0,5 reportes/mes), Estructuras opera a ciegas.</div></div><div class="subcard"><strong>Equifinalidad</strong><p>El mismo estado final puede alcanzarse desde condiciones iniciales distintas y por trayectorias diversas.</p><div class="note"><strong>Evidencia:</strong> No existe una única receta de moda: cada planta construye su ruta hacia la madurez preventiva.</div></div></div>
+    </div>
+<div class="card">
+      <div class="kicker">Cannon (1932), Wilde (1982), Buckley (1967), Follett, Perrow (1984)</div>
+      <h3>Familia C · Características Dinámicas y Temporales</h3>
+      <p class="muted">Conservación del equilibrio, conflicto de fuerzas, historia acumulada y cambio estructural.</p>
+      <div class="grid-2"><div class="subcard"><strong>Homeostasis dinámica y del riesgo</strong><p>Mecanismos compensatorios que defienden el estado operacional y el nivel de riesgo percibido.</p><div class="note"><strong>Evidencia:</strong> Tras la campaña de EPP en Estructuras, el uso cayó de 82 % a 61 % en 6 semanas (Wilde).</div></div><div class="subcard"><strong>Tensión entre fuerzas</strong><p>Fuerzas opuestas (estabilidad vs. cambio, producción vs. mantenimiento) que energizan el sistema.</p><div class="note"><strong>Evidencia:</strong> Sin mecanismo de arbitraje, en Andesur siempre gana producción y se difiere el mantenimiento.</div></div><div class="subcard"><strong>Morfostasis y morfogénesis</strong><p>Procesos que conservan la estructura invariante frente a los que la transforman o innovan.</p><div class="note"><strong>Evidencia:</strong> El rechazo al nuevo procedimiento WPS («aquí siempre se soldó así») requiere usar la morfostasis como ancla.</div></div><div class="subcard"><strong>Causalidad circular</strong><p>La conducta de cada actor es simultáneamente causa y efecto de la conducta del otro (Follett).</p><div class="note"><strong>Evidencia:</strong> Sanción al reporte → ocultamiento de incidentes → más sanciones: exige intervenir ambos lados.</div></div><div class="subcard"><strong>Historicidad, contingencia y complejidad</strong><p>Cada sistema carga su historia, depende de su entorno y puede exhibir acoplamiento ajustado.</p><div class="note"><strong>Evidencia:</strong> El accidente grave de 2019 en Calderería explica su cultura preventiva actual (4,2 reportes/mes).</div></div></div>
+    </div>
+<div class="card">
+      <div class="kicker">Homans (1950), Boulding (1956), Weick (1969), Luhmann (1984)</div>
+      <h3>Familia D · Características Distintivas de lo Social</h3>
+      <p class="muted">Por qué una organización no se puede programar como una máquina de piezas inertes.</p>
+      <div class="grid-2"><div class="subcard"><strong>Personas como sistemas abiertos biológicos</strong><p>Los componentes poseen energía, autonomía, emociones y juicios de equidad propios.</p><div class="note"><strong>Evidencia:</strong> Dos trabajadores ante el mismo reglamento responden distinto según su sentido de justicia.</div></div><div class="subcard"><strong>Rol como unidad mínima</strong><p>Las personas entran y salen (membresía transitoria), pero los roles permanecen en la estructura.</p><div class="note"><strong>Evidencia:</strong> El rol de soldador o supervisor sobrevive a la rotación si sus normas y saber se transmiten.</div></div><div class="subcard"><strong>Normas, valores y sanciones</strong><p>Sobre actividades, interacciones y sentimientos (Homans) se erige el orden simbólico y coercitivo.</p><div class="note"><strong>Evidencia:</strong> La norma informal del taller puede sancionar al novato que reporta fallas o produce distinto.</div></div><div class="subcard"><strong>Lenguaje, símbolos e ideología</strong><p>Significados compartidos que explican «por qué las cosas son como son» y sostienen la identidad.</p><div class="note"><strong>Evidencia:</strong> Jergas técnicas distintas entre ingeniería, calidad y planta bloquean acuerdos si no se traducen.</div></div><div class="subcard"><strong>Comunicación autopoiética y doble interacto</strong><p>El sistema social se reproduce produciendo comunicación a partir de comunicación (acto-respuesta-ajuste).</p><div class="note"><strong>Evidencia:</strong> Un tablero de seguridad que no se comenta en reunión literalmente no existe para el sistema.</div></div></div>
+    </div>
+      <div class="card">
+        <h2>Los Cinco Subsistemas de Katz y Kahn (Cap. 2.6 · Fig. 2.1)</h2>
+        <div class="grid-3"><div class="subcard">
+      <strong>1. Subsistema de Producción (Técnico)</strong>
+      <p>Ejecuta el trabajo técnico esencial de transformación de insumos en productos o servicios.</p>
+      <div class="note"><strong>Áreas:</strong> Línea de soldadura, planta de Estructuras, planta de Calderería, taller de montaje. · <strong>Diagnóstico:</strong> Optimiza eficiencia técnica, pero depende totalmente de la energía social que otros subsistemas renuevan.</div>
+    </div>
+<div class="subcard">
+      <strong>2. Subsistema de Apoyo</strong>
+      <p>Procura insumos, gestiona intercambios de frontera y dispone salidas o relaciones institucionales.</p>
+      <div class="note"><strong>Áreas:</strong> Compras, gestión de contratistas, área legal, mantenimiento de instalaciones, ventas. · <strong>Diagnóstico:</strong> Controla los bordes con terceros: si contrata mantenimiento sin criterios SST, abre brechas de frontera.</div>
+    </div>
+<div class="subcard">
+      <strong>3. Subsistema de Mantenimiento Social</strong>
+      <p>Mantiene la organización provista de personal y renueva la energía social (corazón de esta unidad).</p>
+      <div class="note"><strong>Áreas:</strong> Reclutamiento, selección, formación, mentoría, compensación, bienestar y Seguridad y Salud en el Trabajo (SST). · <strong>Diagnóstico:</strong> Un problema de rotación (18 %) o pérdida de oficio no se diagnostica en producción sino en este subsistema.</div>
+    </div>
+<div class="subcard">
+      <strong>4. Subsistema Adaptativo</strong>
+      <p>Vigila los cambios del entorno tecnológico, normativo y de mercado para impulsar morfogénesis controlada.</p>
+      <div class="note"><strong>Áreas:</strong> Investigación y desarrollo, ingeniería de procesos, mejora continua, inteligencia de mercado. · <strong>Diagnóstico:</strong> Traduce cambios externos (norma ISO 45001, procedimientos WPS) en adaptaciones culturalmente factibles.</div>
+    </div>
+<div class="subcard">
+      <strong>5. Subsistema Gerencial</strong>
+      <p>Dirige, planifica, coordina y controla los cuatro subsistemas restantes y arbitra conflictos de frontera.</p>
+      <div class="note"><strong>Áreas:</strong> Gerencia general, comité de coordinación entre plantas, políticas de incentivos y asignación presupuestaria. · <strong>Diagnóstico:</strong> Si diseña bonos solo por volumen (suprasistema), induce tensión destructiva sobre mantenimiento y SST.</div>
+    </div></div>
+      </div>
+      <div class="card">
+        <h2>Homeostasis del Riesgo de Wilde (EPP 82 % → 61 % en Estructuras vs. 78 % en Calderería)</h2>
+        <div class="bar-row">
+      <div class="bar-head"><strong>S1 (Campaña)</strong><span class="mono">Estructuras: 82% · Calderería: 79%</span></div>
+      <div class="bar-track"><div class="bar-fill rose" style="width:82%"></div></div>
+      <div class="bar-track thin"><div class="bar-fill emerald" style="width:79%"></div></div>
+      <div class="muted small">Pico inicial de cumplimiento durante el lanzamiento de la campaña.</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-head"><strong>S2</strong><span class="mono">Estructuras: 79% · Calderería: 78%</span></div>
+      <div class="bar-track"><div class="bar-fill rose" style="width:79%"></div></div>
+      <div class="bar-track thin"><div class="bar-fill emerald" style="width:78%"></div></div>
+      <div class="muted small">Primer descenso al retirarse la supervisión visible de campaña.</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-head"><strong>S3</strong><span class="mono">Estructuras: 74% · Calderería: 78%</span></div>
+      <div class="bar-track"><div class="bar-fill rose" style="width:74%"></div></div>
+      <div class="bar-track thin"><div class="bar-fill emerald" style="width:78%"></div></div>
+      <div class="muted small">Compensación conductual (Wilde): menor percepción de riesgo reduce disciplina.</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-head"><strong>S4</strong><span class="mono">Estructuras: 69% · Calderería: 77%</span></div>
+      <div class="bar-track"><div class="bar-fill rose" style="width:69%"></div></div>
+      <div class="bar-track thin"><div class="bar-fill emerald" style="width:77%"></div></div>
+      <div class="muted small">Sin rediseño de normas ni consecuencias, el sistema retorna a su atractor.</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-head"><strong>S5</strong><span class="mono">Estructuras: 64% · Calderería: 78%</span></div>
+      <div class="bar-track"><div class="bar-fill rose" style="width:64%"></div></div>
+      <div class="bar-track thin"><div class="bar-fill emerald" style="width:78%"></div></div>
+      <div class="muted small">La presión del bono por producción acelera atajos operativos.</div>
+    </div>
+<div class="bar-row">
+      <div class="bar-head"><strong>S6</strong><span class="mono">Estructuras: 61% · Calderería: 78%</span></div>
+      <div class="bar-track"><div class="bar-fill rose" style="width:61%"></div></div>
+      <div class="bar-track thin"><div class="bar-fill emerald" style="width:78%"></div></div>
+      <div class="muted small">Caída neta de 21 pp en 6 semanas (82 % → 61 %); Calderería permanece estable ≈ 78 %.</div>
+    </div>
+        <div class="note"><strong>Buckley (Morfostasis / Morfogénesis) y Follett (Causalidad Circular):</strong> El cambio exitoso usa la morfostasis (misión, operarios senior) como ancla; romper el círculo reporte-castigo exige intervenir ambos polos simultáneamente (amnistía + retorno visible en 48 h).</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ESTRUCTURA E INTEGRACIÓN -->
+    <section id="panel-estructura-integracion" class="tab-panel">
+      <div class="hero">
+        <span class="badge">CAPÍTULOS 4 Y 5</span>
+        <h1>Características Estructurales, Límites y Diferenciación-Integración</h1>
+        <p>Holismo y sinergia (+15,5 %), emergencia de Durkheim, jerarquía multinivel, frontera real del riesgo, escala de integración de Lawrence-Lorsch y esquema AGIL de Parsons.</p>
+      </div>
+      <div class="card">
+        <h2>Jerarquía de Sistemas: Persona → Grupo → Organización → Sociedad (Cap. 4.3)</h2>
+        <div class="grid-2"><div class="subcard">
+      <div class="kicker">Nivel 4 · Suprasistema</div>
+      <strong>Sociedad y Marco Institucional</strong>
+      <p><strong>Emergencias:</strong> Instituciones, cultura nacional, leyes, mercado laboral, cadena metalmecánica ecuatoriana.</p>
+      <p><strong>Andesur:</strong> Código del Trabajo (art. 434), DE 255 (2024), Resolución CD 513 del IESS y reputación local en Ambato.</p>
+      <div class="note"><strong>Palanca:</strong> Alineación regulatoria y gestión de la reputación de salida como entrada futura del mercado laboral.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 3 · Sistema Organizacional</div>
+      <strong>Organización (Metalúrgica Andesur S.A.)</strong>
+      <p><strong>Emergencias:</strong> Cultura organizacional, estructura formal, identidad, políticas corporativas y fronteras jurídicas.</p>
+      <p><strong>Andesur:</strong> Política corporativa de bonus por producción y separación administrativa entre Estructuras, Calderería y contratistas.</p>
+      <div class="note"><strong>Palanca:</strong> Rediseño de incentivos, comité de coordinación entre plantas y extensión de la frontera SST a contratistas.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 2 · Subsistema Grupal</div>
+      <strong>Grupo / Cuadrilla / Turno / Planta</strong>
+      <p><strong>Emergencias:</strong> Norma grupal, cohesión, liderazgo informal, clima de seguridad y sinergia de equipo (2+2=5).</p>
+      <p><strong>Andesur:</strong> Cuadrillas estables de Calderería (112 u/día; 4,2 reportes/mes) vs. cuadrillas rotadas de Estructuras (97 u/día; 0,5 reportes/mes).</p>
+      <div class="note"><strong>Palanca:</strong> Estabilidad de equipos, mentoría en parejas con el montador senior y ciclos de doble interacto sin castigo.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 1 · Componente Biológico</div>
+      <strong>Persona (Sistema Abierto Biológico)</strong>
+      <p><strong>Emergencias:</strong> Conductas observables, competencias individuales, autonomía, percepción de riesgo y juicio de equidad.</p>
+      <p><strong>Andesur:</strong> El operario que oculta un casi-accidente ante la sanción o los 2 nuevos montadores aislados (0 lazos).</p>
+      <div class="note"><strong>Palanca:</strong> Inducción acompañada, desarrollo de rol y amnistía explícita al reporte —nunca culpabilización aislada (94/6).</div>
+    </div></div>
+      </div>
+      <div class="card">
+        <h2>Mini-caso de Límites y Membresía (Cap. 4.4)</h2>
+        <p>Una planta certifica su SG-SST para su nómina propia (200 personas), pero 40 contratistas de mantenimiento operan en las mismas máquinas. El accidente de grúa ocurre en la interfaz porque el señalero contratista no conocía la señal de parada. <strong>Lección:</strong> la frontera SST se define por el riesgo compartido, no por la razón social (ISO 45001, DE 255).</p>
+      </div>
+      <div class="card">
+        <h2>Escala de Mecanismos de Integración (Lawrence y Lorsch, 1967)</h2>
+        <div class="grid-3"><div class="subcard">
+      <div class="kicker">Nivel 1 · Baja complejidad · Entornos estables</div>
+      <strong>Mando unificado y canales jerárquicos</strong>
+      <p>Los departamentos se coordinan escalando decisiones al jefe común en la línea jerárquica.</p>
+      <div class="note">Cuando la incertidumbre es baja y el volumen de excepciones interáreas es reducido.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 2 · Media-baja · Rutinas repetibles</div>
+      <strong>Sistemas y procedimientos estandarizados</strong>
+      <p>Planes maestros, calendarios compartidos de uso de grúas, presupuestos y procedimientos WPS.</p>
+      <div class="note">Cuando las interfases son previsibles y pueden codificarse mediante reglas explícitas.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 3 · Media · Interdependencia recurrente</div>
+      <strong>Roles de enlace y comités interdepartamentales</strong>
+      <p>Personas o cuerpos permanentes cuyo trabajo explícito es conectar unidades diferenciadas (p. ej., Comité Paritario SST y comité Estructuras-Calderería).</p>
+      <div class="note">Cuando existen conflictos continuos por recursos compartidos o fronteras de seguridad.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 4 · Alta · Diferenciación pronunciada</div>
+      <strong>Integradores con autoridad de interfaz</strong>
+      <p>Posiciones dedicadas con autoridad real sobre las interfases (programación conjunta, arbitraje producción-mantenimiento) sin ser jefes jerárquicos de línea.</p>
+      <div class="note">Cuando los comités resultan rituales y se requiere arbitraje técnico con poder de decisión.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Nivel 5 · Máxima · Entornos turbulentos</div>
+      <strong>Estructura matricial y equipos interfuncionales permanentes</strong>
+      <p>Equipos estables que combinan producción, mantenimiento, calidad y SST sobre un mismo flujo de valor.</p>
+      <div class="note">En sistemas de alta incertidumbre e innovación continua que exigen alta diferenciación y máxima integración simultánea.</div>
+    </div></div>
+      </div>
+      <div class="card">
+        <h2>Esquema Funcional AGIL de Talcott Parsons (1951 · Fig. 5.1b)</h2>
+        <div class="grid-2"><div class="subcard">
+      <div class="kicker">Función A</div>
+      <strong>Adaptación (Adaptation)</strong>
+      <p>Captar, transformar y distribuir recursos del entorno para sostener la operación.</p>
+      <div class="note"><strong>Organización:</strong> Compras, ventas, abastecimiento, reclutamiento en el mercado laboral y financiamiento. · <strong>Si se descuida:</strong> Desabastecimiento de insumos, pérdida de clientes o incapacidad de atraer talento técnico.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Función G</div>
+      <strong>Consecución de Metas (Goal Attainment)</strong>
+      <p>Definir prioridades colectivas, planificar y movilizar esfuerzos hacia los objetivos.</p>
+      <div class="note"><strong>Organización:</strong> Planificación estratégica, dirección de producción, metas operativas y control de entregas. · <strong>Si se descuida:</strong> Deriva estratégica, incumplimiento de pedidos y pérdida de foco productivo.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Función I</div>
+      <strong>Integración (Integration)</strong>
+      <p>Coordinar las subunidades diferenciadas y regular conflictos entre partes interdependientes.</p>
+      <div class="note"><strong>Organización:</strong> Comités interdepartamentales, jefaturas coordinadoras, roles de enlace e integradores. · <strong>Si se descuida:</strong> Silos destructivos: cada planta optimiza su métrica local y sabotea el resultado global.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Función L</div>
+      <strong>Latencia / Mantenimiento de Patrones (Latency)</strong>
+      <p>Conservar, renovar y transmitir valores, cultura, motivación y energía social del sistema.</p>
+      <div class="note"><strong>Organización:</strong> Formación técnica, mentoría, cultura organizacional y Seguridad y Salud en el Trabajo (SST). · <strong>Si se descuida:</strong> La planta produce mucho a corto plazo... hasta que agota su energía social (rotación y accidentes).</div>
+    </div></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: APLICACIÓN Y SST -->
+    <section id="panel-aplicacion-sst" class="tab-panel">
+      <div class="hero">
+        <span class="badge">CAPÍTULOS 6, 7 Y 8</span>
+        <h1>Aplicación Organizacional, Seguridad Industrial y Sistemas de Actividad</h1>
+        <p>SSM de Checkland (CATWOE), Ackoff (disolver problemas), Deming 94/6, Heinrich-Reason-Leveson (STAMP), matriz de Perrow, marco ecuatoriano y triángulo de Engeström.</p>
+      </div>
+      <div class="card">
+        <h2>Principios Aplicados: Deming 94/6, Checkland (SSM) y Ackoff</h2>
+        <div class="grid-3">
+          <div class="subcard"><strong>Deming (1982) · 94 % / 6 %</strong><p>Alrededor del 94 % de los problemas provienen de causas comunes del sistema y solo ~6 % de personas. Culpar al operario destruye el reporte y no corrige el proceso.</p></div>
+          <div class="subcard"><strong>Checkland (1981) · SSM y CATWOE</strong><p>Los problemas blandos se gestionan construyendo entendimiento compartido (Customers, Actors, Transformation, Weltanschauung, Owner, Environment).</p></div>
+          <div class="subcard"><strong>Ackoff (1974/1981) · Disolver</strong><p>Mejor que resolver o optimizar con diques es disolver el problema rediseñando el sistema (idealized design) para que deje de producir el síntoma.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Matriz de Charles Perrow (Normal Accidents, 1984): Complejidad × Acoplamiento</h2>
+        <div class="grid-2"><div class="subcard">
+      <div class="kicker">Lineales · Suelto</div>
+      <strong>Lineal – Suelto</strong>
+      <p><strong>Ejemplos:</strong> La mayoría de talleres mecánicos tradicionales, manufactura por lotes simples.</p>
+      <p><strong>Dinámica:</strong> Perdona errores: las fallas son visibles y existe holgura temporal para detener y corregir.</p>
+      <div class="note"><strong>Prevención:</strong> Procedimientos claros, capacitación estándar y mantenimiento preventivo periódico.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Complejas · Suelto</div>
+      <strong>Complejo – Suelto</strong>
+      <p><strong>Ejemplos:</strong> Minería, universidades, sistemas con retroalimentaciones inesperadas pero baja velocidad de propagación.</p>
+      <p><strong>Dinámica:</strong> Puede sorprender con interacciones no previstas, pero permite recuperarse antes del colapso.</p>
+      <div class="note"><strong>Prevención:</strong> Descentralización de decisiones hacia operadores expertos y comunicación horizontal fluida.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Lineales · Ajustado</div>
+      <strong>Lineal – Ajustado</strong>
+      <p><strong>Ejemplos:</strong> Líneas de ensamble continuo, transporte ferroviario, presas y plantas de montaje en serie.</p>
+      <p><strong>Dinámica:</strong> La falla es visible y comprensible, pero se propaga con rapidez sin margen de espera.</p>
+      <div class="note"><strong>Prevención:</strong> Control centralizado estricto, bloqueos físicos (LOTO) y tiempos de parada predefinidos.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker">Complejas · Ajustado</div>
+      <strong>Complejo – Ajustado (Accidentes Normales)</strong>
+      <p><strong>Ejemplos:</strong> Industria química, nuclear (Three Mile Island, 1979), aviación e industria altamente automatizada.</p>
+      <p><strong>Dinámica:</strong> Fallas invisibles y no lineales que se propagan antes de poder aislarse: el accidente es propiedad normal del diseño.</p>
+      <div class="note"><strong>Prevención:</strong> Simplificación estructural, desacoplamiento, defensa en profundidad y análisis STAMP/STPA —nunca solo reglamentos.</div>
+    </div></div>
+      </div>
+      <div class="card">
+        <h2>Marco Normativo Internacional y Ecuatoriano (Cap. 7.3)</h2>
+        <div class="grid-3"><div class="subcard">
+      <div class="kicker mono">ISO 45001:2018</div>
+      <strong>Sistemas de Gestión de SST (Internacional)</strong>
+      <p>Exige identificar partes interesadas, gestionar el cambio (morfogénesis), medir participación y extender la prevención a trabajadores contratados.</p>
+      <div class="note"><strong>Andesur:</strong> Obliga a incluir a los 12 trabajadores de mantenimiento tercerizado en la frontera real del SG-SST.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">ISO 45003:2021</div>
+      <strong>Salud Psicológica y Riesgos Psicosociales</strong>
+      <p>Directrices técnicas para identificar y controlar peligros psicosociales derivados de la organización del trabajo y relaciones sociales.</p>
+      <div class="note"><strong>Andesur:</strong> Respalda la medición semestral de clima (eNPS/Q12/COPSOQ) y la corrección de presiones del bono de producción.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">DE 255 (2024)</div>
+      <strong>Reglamento de Seguridad y Salud en el Trabajo (Ecuador)</strong>
+      <p>Alineado con ISO 45001: exige Comité Paritario desde 50 trabajadores, Delegado de SST entre 10 y 49, y coordinación obligatoria con contratistas.</p>
+      <div class="note"><strong>Andesur:</strong> Aplica Comité Paritario obligatorio en Planta Estructuras (150) y en Planta Calderería (90), integrando a los 12 contratistas.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">Art. 434 CT</div>
+      <strong>Reglamento de Higiene y Seguridad (Código del Trabajo)</strong>
+      <p>Toda empresa con más de 10 trabajadores debe contar con Reglamento de Higiene y Seguridad aprobado y renovado.</p>
+      <div class="note"><strong>Andesur:</strong> Andesur (240 trabajadores) debe mantener su reglamento vigente y coherente con los procedimientos reales de soldadura (WPS).</div>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">Res. CD 513 IESS</div>
+      <strong>Reglamento del Seguro General de Riesgos del Trabajo</strong>
+      <p>Establece aviso obligatorio de accidentes/enfermedades y financia el seguro con aportes diferenciados según siniestralidad.</p>
+      <div class="note"><strong>Andesur:</strong> Convierte la reducción de los 5 accidentes (63 días de carga) en ahorro directo que refuerza el ROI social del plan.</div>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">Ley Acoso (2017)</div>
+      <strong>Ley Orgánica Reformatoria para Prevenir el Acoso Laboral</strong>
+      <p>Sanciona el hostigamiento y exige canales formales de prevención y denuncia frente a conductas degradantes.</p>
+      <div class="note"><strong>Andesur:</strong> Complementa la eliminación de prácticas punitivas y el canal confidencial de reportes y quejas en Estructuras.</div>
+    </div></div>
+      </div>
+      <div class="card">
+        <h2>Triángulo de Actividad de Engeström (Cap. 8.1) y Comunicación (Weick / Luhmann)</h2>
+        <div class="grid-3"><div class="subcard">
+      <strong>Sujeto</strong>
+      <p>Persona o equipo desde cuya perspectiva se analiza la actividad laboral.</p>
+      <p><strong>Andesur:</strong> Cuadrilla de montaje de vigas en Planta Estructuras (n = 10, liderada informalmente por el montador senior).</p>
+      <div class="note"><strong>Contradicción:</strong> Dos operarios nuevos aislados (0 lazos) operan sin mentoría integrada al ritmo del grupo.</div>
+    </div>
+<div class="subcard">
+      <strong>Herramientas (Medios)</strong>
+      <p>Artefactos físicos, máquinas, señales y procedimientos técnicos que median la acción.</p>
+      <p><strong>Andesur:</strong> Puente grúa compartido, equipos de soldadura, EPP y nuevo procedimiento técnico WPS.</p>
+      <div class="note"><strong>Contradicción:</strong> El procedimiento WPS escrito para viga estándar choca al aplicarse en vigas especiales sin ajuste participativo.</div>
+    </div>
+<div class="subcard">
+      <strong>Objeto → Resultado</strong>
+      <p>Propósito o materia que el sistema transforma para producir un resultado esperado.</p>
+      <p><strong>Andesur:</strong> Instalación segura y puntual de estructuras metálicas (meta de producción + cero accidentes).</p>
+      <div class="note"><strong>Contradicción:</strong> El bono corporativo premia únicamente toneladas/día y desplaza la seguridad fuera del objeto real.</div>
+    </div>
+<div class="subcard">
+      <strong>Reglas</strong>
+      <p>Normas explícitas (permisos de trabajo, reglamento) e implícitas (norma del taller).</p>
+      <p><strong>Andesur:</strong> Permisos de izaje, uso de EPP y regla informal punitiva que castiga reportar casi-accidentes.</p>
+      <div class="note"><strong>Contradicción:</strong> La regla formal exige reportar incidentes, pero la regla informal de sanción induce el ocultamiento (0,5/mes).</div>
+    </div>
+<div class="subcard">
+      <strong>Comunidad</strong>
+      <p>Conjunto de actores que comparten el mismo espacio de trabajo y objeto general.</p>
+      <p><strong>Andesur:</strong> Supervisores, operadores de grúa, Planta Calderería y los 12 técnicos de mantenimiento contratista.</p>
+      <div class="note"><strong>Contradicción:</strong> El señalero del contratista desconoce el código de parada del operador de grúa de nómina propia.</div>
+    </div>
+<div class="subcard">
+      <strong>División del trabajo</strong>
+      <p>Reparto horizontal de tareas y reparto vertical de autoridad y toma de decisiones.</p>
+      <p><strong>Andesur:</strong> Competencia por grúas entre Estructuras y Calderería; mantenimiento subordinado a urgencias de producción.</p>
+      <div class="note"><strong>Contradicción:</strong> Sin integrador con autoridad de interfaz, producción siempre difiere el mantenimiento preventivo.</div>
+    </div></div>
+      </div>
+      <div class="card">
+        <h2>Sociograma Interactivo · Cuadrilla de Montaje Estructuras (n = 10, m = 14, D = 0,31)</h2>
+        <p class="muted">Haga clic en cualquier nodo para inspeccionar grado g(i) y centralidad C = g(i)/(n−1).</p>
+        <div class="grid-2" style="align-items:center;">
+          <div class="subcard">
+            <svg viewBox="0 0 500 310" style="width:100%;height:auto;"><line x1="250" y1="145" x2="145" y2="70" stroke="#94a3b8" stroke-width="2" /><line x1="250" y1="145" x2="355" y2="70" stroke="#94a3b8" stroke-width="2" /><line x1="250" y1="145" x2="110" y2="175" stroke="#94a3b8" stroke-width="2" /><line x1="250" y1="145" x2="175" y2="245" stroke="#94a3b8" stroke-width="2" /><line x1="250" y1="145" x2="325" y2="245" stroke="#94a3b8" stroke-width="2" /><line x1="250" y1="145" x2="395" y2="175" stroke="#94a3b8" stroke-width="2" /><line x1="250" y1="145" x2="250" y2="45" stroke="#94a3b8" stroke-width="2" /><line x1="145" y1="70" x2="355" y2="70" stroke="#94a3b8" stroke-width="2" /><line x1="145" y1="70" x2="110" y2="175" stroke="#94a3b8" stroke-width="2" /><line x1="145" y1="70" x2="250" y2="45" stroke="#94a3b8" stroke-width="2" /><line x1="355" y1="70" x2="325" y2="245" stroke="#94a3b8" stroke-width="2" /><line x1="355" y1="70" x2="395" y2="175" stroke="#94a3b8" stroke-width="2" /><line x1="110" y1="175" x2="175" y2="245" stroke="#94a3b8" stroke-width="2" /><line x1="175" y1="245" x2="325" y2="245" stroke="#94a3b8" stroke-width="2" /><g onclick="selectNode('M1')" style="cursor:pointer;">
+      <circle cx="250" cy="145" r="22" fill="#112240" stroke="#ffffff" stroke-width="2" />
+      <text x="250" y="149" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M1</text>
+      <text x="250" y="180" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Senior</text>
+    </g><g onclick="selectNode('M2')" style="cursor:pointer;">
+      <circle cx="145" cy="70" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="145" y="74" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M2</text>
+      <text x="145" y="100" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Grúa</text>
+    </g><g onclick="selectNode('M3')" style="cursor:pointer;">
+      <circle cx="355" cy="70" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="355" y="74" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M3</text>
+      <text x="355" y="100" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Señalero</text>
+    </g><g onclick="selectNode('M4')" style="cursor:pointer;">
+      <circle cx="110" cy="175" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="110" y="179" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M4</text>
+      <text x="110" y="205" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Soldador A</text>
+    </g><g onclick="selectNode('M5')" style="cursor:pointer;">
+      <circle cx="175" cy="245" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="175" y="249" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M5</text>
+      <text x="175" y="275" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Soldador B</text>
+    </g><g onclick="selectNode('M6')" style="cursor:pointer;">
+      <circle cx="325" cy="245" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="325" y="249" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M6</text>
+      <text x="325" y="275" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Armador A</text>
+    </g><g onclick="selectNode('M7')" style="cursor:pointer;">
+      <circle cx="395" cy="175" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="395" y="179" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M7</text>
+      <text x="395" y="205" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Armador B</text>
+    </g><g onclick="selectNode('M8')" style="cursor:pointer;">
+      <circle cx="250" cy="45" r="17" fill="#0f766e" stroke="#ffffff" stroke-width="2" />
+      <text x="250" y="49" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M8</text>
+      <text x="250" y="75" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Ayudante</text>
+    </g><g onclick="selectNode('M9')" style="cursor:pointer;">
+      <circle cx="60" cy="265" r="17" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+      <text x="60" y="269" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M9</text>
+      <text x="60" y="295" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Nuevo 1</text>
+    </g><g onclick="selectNode('M10')" style="cursor:pointer;">
+      <circle cx="440" cy="265" r="17" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+      <text x="440" y="269" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">M10</text>
+      <text x="440" y="295" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Nuevo 2</text>
+    </g></svg>
+          </div>
+          <div id="nodeDetail" class="subcard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CALCULADORAS, DASHBOARD, GLOSARIO Y QUIZ -->
+    <section id="panel-calculadoras-quiz" class="tab-panel">
+      <div class="hero">
+        <span class="badge">CAPÍTULOS 10, 11, 12 Y 14</span>
+        <h1>7 Calculadoras Verificadas, Dashboard Andesur, Glosario y Autoevaluación</h1>
+        <p>Todos los cálculos del Capítulo 11 precargados con el expediente de Metalúrgica Andesur S.A., glosario buscable de 24 términos y evaluación oficial de 12 preguntas.</p>
+      </div>
+
+      <div class="card">
+        <h2>7 Calculadoras Interactivas del Capítulo 11 (Valores precargados de Andesur)</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <div class="kicker">11.1 · C = n(n − 1) / 2</div>
+            <strong>Canales de comunicación</strong>
+            <div class="grid-3" style="margin-top:8px;">
+              <label>n total<input type="number" id="c_n" value="240" oninput="recalcAll()" /></label>
+              <label>Canales jerárq.<input type="number" id="c_hier" value="1225" oninput="recalcAll()" /></label>
+              <div class="kpi"><div class="small muted">Reducción</div><div class="val mono" id="out_chan_red">95.7%</div></div>
+            </div>
+            <div class="note mono" id="out_chan_txt">28,680 canales directos vs. 1,225 jerárquicos</div>
+          </div>
+
+          <div class="subcard">
+            <div class="kicker">11.2 · S = (P_est − P_rot) / P_rot × 100</div>
+            <strong>Índice de sinergia de equipo</strong>
+            <div class="grid-3" style="margin-top:8px;">
+              <label>P_estable<input type="number" id="s_est" value="112" oninput="recalcAll()" /></label>
+              <label>P_rotado<input type="number" id="s_rot" value="97" oninput="recalcAll()" /></label>
+              <div class="kpi"><div class="small muted">Sinergia</div><div class="val mono" id="out_syn">+15.5%</div></div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="kicker">11.3 · IF e IG (× 200.000 / HH)</div>
+            <strong>Frecuencia y Gravedad SST</strong>
+            <div class="grid-4" style="margin-top:8px;">
+              <label>HH<input type="number" id="if_hh" value="541440" oninput="recalcAll()" /></label>
+              <label>Accidentes<input type="number" id="if_acc" value="5" oninput="recalcAll()" /></label>
+              <label>Días carga<input type="number" id="if_days" value="63" oninput="recalcAll()" /></label>
+              <div class="kpi"><div class="small muted">IF / IG</div><div class="val mono" style="font-size:15px;" id="out_ifig">1.85 / 23.27</div></div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="kicker">11.4 · Rotación (%) y Costo Gallup</div>
+            <strong>Rotación de personal</strong>
+            <div class="grid-4" style="margin-top:8px;">
+              <label>Bajas<input type="number" id="r_exits" value="36" oninput="recalcAll()" /></label>
+              <label>Plantilla<input type="number" id="r_head" value="240" oninput="recalcAll()" /></label>
+              <label>Sal./mes<input type="number" id="r_sal" value="550" oninput="recalcAll()" /></label>
+              <div class="kpi"><div class="small muted">Tasa</div><div class="val mono" id="out_rot">15.0%</div></div>
+            </div>
+            <div class="note mono" id="out_rot_cost">Costo reemplazo: USD 118,800 (0.5x) a USD 475,200 (2.0x)</div>
+          </div>
+
+          <div class="subcard">
+            <div class="kicker">11.5 · eNPS = (P − D) / Total × 100</div>
+            <strong>eNPS y clima laboral</strong>
+            <div class="grid-4" style="margin-top:8px;">
+              <label>Promotores<input type="number" id="e_p" value="52" oninput="recalcAll()" /></label>
+              <label>Pasivos<input type="number" id="e_pa" value="84" oninput="recalcAll()" /></label>
+              <label>Detractores<input type="number" id="e_d" value="62" oninput="recalcAll()" /></label>
+              <div class="kpi"><div class="small muted">eNPS</div><div class="val mono" id="out_enps">-5.1</div></div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="kicker">11.6 · D = 2m/[n(n−1)] · C = g/(n−1)</div>
+            <strong>Densidad y centralidad de red</strong>
+            <div class="grid-4" style="margin-top:8px;">
+              <label>Nodos n<input type="number" id="n_n" value="10" oninput="recalcAll()" /></label>
+              <label>Lazos m<input type="number" id="n_m" value="14" oninput="recalcAll()" /></label>
+              <label>Grado g<input type="number" id="n_g" value="7" oninput="recalcAll()" /></label>
+              <div class="kpi"><div class="small muted">D / C</div><div class="val mono" style="font-size:15px;" id="out_net">0.31 / 0.78</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard" style="margin-top:14px;">
+          <div class="kicker">11.7 · ROI_social = (Ahorro − Costo) / Costo × 100</div>
+          <strong>ROI del plan sobre el sistema social (Andesur: 12 bajas evitadas, plan USD 42.000/año)</strong>
+          <div class="grid-4" style="margin-top:8px;">
+            <label>Bajas evitadas<input type="number" id="roi_exits" value="12" oninput="recalcAll()" /></label>
+            <label>Salario anual (USD)<input type="number" id="roi_sal" value="6600" oninput="recalcAll()" /></label>
+            <label>Costo plan (USD)<input type="number" id="roi_cost" value="42000" oninput="recalcAll()" /></label>
+            <label>Ahorro extra SST/sinergia<input type="number" id="roi_extra" value="0" oninput="recalcAll()" /></label>
+          </div>
+          <div class="note mono" id="out_roi">Conservador (0.5x): USD 39,600 (ROI -5.7%) · Alto (2.0x): USD 158,400 (ROI +277.1%)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tabla 10.1 · Expediente Metalúrgica Andesur S.A. (2026)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Parámetro</th><th>Planta Estructuras</th><th>Planta Calderería</th><th>Total</th></tr></thead>
+            <tbody><tr>
+      <td><strong>Trabajadores (2026)</strong></td>
+      <td class="mono">150 (14 supervisores)</td>
+      <td class="mono">90 (8 supervisores)</td>
+      <td class="mono"><strong>240 (22 supervisores)</strong></td>
+    </tr>
+<tr>
+      <td><strong>Span de control medio</strong></td>
+      <td class="mono">9,7 operarios / sup.</td>
+      <td class="mono">10,2 operarios / sup.</td>
+      <td class="mono"><strong>≈ 10</strong></td>
+    </tr>
+<tr>
+      <td><strong>Rotación 2026</strong></td>
+      <td class="mono">27 bajas → 18,0 %</td>
+      <td class="mono">9 bajas → 10,0 %</td>
+      <td class="mono"><strong>36 bajas → 15,0 %</strong></td>
+    </tr>
+<tr>
+      <td><strong>Antigüedad &gt; 5 años (memoria)</strong></td>
+      <td class="mono">27 personas → 18,0 %</td>
+      <td class="mono">42 personas → 46,7 %</td>
+      <td class="mono"><strong>69 → 28,8 %</strong></td>
+    </tr>
+<tr>
+      <td><strong>Accidentes con baja 2026</strong></td>
+      <td class="mono">4 (mayor parte de 63 días)</td>
+      <td class="mono">1</td>
+      <td class="mono"><strong>5 (63 días perdidos)</strong></td>
+    </tr>
+<tr>
+      <td><strong>IF / IG (HH = 541.440)</strong></td>
+      <td class="mono">Concentra 80 % accidentes</td>
+      <td class="mono">20 % accidentes</td>
+      <td class="mono"><strong>IF 1,85 / IG 23,27</strong></td>
+    </tr>
+<tr>
+      <td><strong>Casi-accidentes reportados/mes</strong></td>
+      <td class="mono">0,5 / mes</td>
+      <td class="mono">4,2 / mes</td>
+      <td class="mono"><strong>4,7 / mes</strong></td>
+    </tr>
+<tr>
+      <td><strong>eNPS 2026 (n = 198)</strong></td>
+      <td class="mono">Desagregado negativo (≈ −30)</td>
+      <td class="mono">Desagregado positivo (≈ +12)</td>
+      <td class="mono"><strong>−5,1 (P 26,3% · Pa 42,4% · D 31,3%)</strong></td>
+    </tr>
+<tr>
+      <td><strong>Productividad por equipo</strong></td>
+      <td class="mono">97 u/día (equipos rotados)</td>
+      <td class="mono">112 u/día (equipos estables)</td>
+      <td class="mono"><strong>+15,5 % a favor de estables</strong></td>
+    </tr>
+<tr>
+      <td><strong>Uso de EPP tras campaña</strong></td>
+      <td class="mono">82 % → 61 % en 6 semanas</td>
+      <td class="mono">Estable ≈ 78 %</td>
+      <td class="mono"><strong>Brecha de 17 pp en S6</strong></td>
+    </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tabla 12.1 · El Tablero como Codificador</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Indicador</th><th>Característica</th><th>Frecuencia</th><th>Umbral alerta</th><th>Meta 12 meses</th></tr></thead>
+            <tbody><tr>
+      <td><strong>Rotación por planta y sección</strong></td>
+      <td>Entropía negativa (renovación de energía social)</td>
+      <td class="mono">Mensual</td>
+      <td>&gt; 2 % mensual en una sección</td>
+      <td><strong>10,0 % total (12 bajas evitadas/año)</strong></td>
+    </tr>
+<tr>
+      <td><strong>Antigüedad &gt; 5 años (memoria)</strong></td>
+      <td>Morfostasis del saber; historicidad</td>
+      <td class="mono">Trimestral</td>
+      <td>&lt; 20 % en una planta</td>
+      <td><strong>≥ 24 % en Estructuras con mentoría senior</strong></td>
+    </tr>
+<tr>
+      <td><strong>Casi-accidentes reportados</strong></td>
+      <td>Codificación y confianza (causalidad circular)</td>
+      <td class="mono">Semanal</td>
+      <td>&lt; 1 / mes por cada 100 trabajadores</td>
+      <td><strong>≥ 3,0/mes en Estructuras con retorno en 48 h</strong></td>
+    </tr>
+<tr>
+      <td><strong>Uso efectivo de EPP (observado)</strong></td>
+      <td>Homeostasis del riesgo (Wilde)</td>
+      <td class="mono">Semanal</td>
+      <td>Caída &gt; 10 pp en un mes</td>
+      <td><strong>≥ 75 % sostenido sin rebote en Estructuras</strong></td>
+    </tr>
+<tr>
+      <td><strong>eNPS por unidad</strong></td>
+      <td>Clima organizacional (emergencia de nivel)</td>
+      <td class="mono">Semestral</td>
+      <td>eNPS &lt; −20 en una unidad</td>
+      <td><strong>≥ +10 global y positivo en Estructuras</strong></td>
+    </tr>
+<tr>
+      <td><strong>Densidad / aislados por cuadrilla</strong></td>
+      <td>Sinergia y holismo (red de interacciones)</td>
+      <td class="mono">Anual</td>
+      <td>Cualquier aislado (g = 0) en tarea de riesgo</td>
+      <td><strong>0 aislados y D ≥ 0,50 en cuadrillas de montaje</strong></td>
+    </tr>
+<tr>
+      <td><strong>IF / IG (HH = 541.440)</strong></td>
+      <td>Salida del sistema de prevención</td>
+      <td class="mono">Mensual</td>
+      <td>Tendencia 3 meses al alza</td>
+      <td><strong>IF ≤ 1,10 · IG ≤ 12,0 (evitar ≥ 2 accidentes)</strong></td>
+    </tr>
+<tr>
+      <td><strong>Cumplimiento de interfases contratistas</strong></td>
+      <td>Límites y membresía (frontera del riesgo)</td>
+      <td class="mono">Trimestral</td>
+      <td>Cualquier brecha crítica abierta</td>
+      <td><strong>100 % integrados en Comité Paritario DE 255</strong></td>
+    </tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tabla 14.1 · Glosario Técnico (24 Términos)</h2>
+        <input type="search" id="glossarySearch" placeholder="Filtrar término o definición..." oninput="renderGlossary()" style="max-width:340px;margin-bottom:12px;" />
+        <div id="glossaryGrid" class="grid-2"></div>
+      </div>
+
+      <div class="card">
+        <h2>Autoevaluación Oficial (Cap. 14.2 · 12 Preguntas)</h2>
+        <div class="grid-2"><div class="subcard" id="qbox_1">
+      <div class="q-title"><strong>1. La característica que explica que una organización dependa de lo que no controla (mercado laboral, regulación, proveedores) es:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_1" value="a" /> <span><strong>a)</strong> Homeostasis</span></label><label class="opt-label"><input type="radio" name="q_1" value="b" /> <span><strong>b)</strong> Apertura al entorno</span></label><label class="opt-label"><input type="radio" name="q_1" value="c" /> <span><strong>c)</strong> Equifinalidad</span></label><label class="opt-label"><input type="radio" name="q_1" value="d" /> <span><strong>d)</strong> Morfostasis</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_1" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_2">
+      <div class="q-title"><strong>2. «El sistema solo reacciona ante las señales para las que tiene codificadores» explica:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_2" value="a" /> <span><strong>a)</strong> La resistencia al cambio</span></label><label class="opt-label"><input type="radio" name="q_2" value="b" /> <span><strong>b)</strong> Que una gerencia sin indicadores de clima sea ciega a la mitad social</span></label><label class="opt-label"><input type="radio" name="q_2" value="c" /> <span><strong>c)</strong> La sinergia de equipo</span></label><label class="opt-label"><input type="radio" name="q_2" value="d" /> <span><strong>d)</strong> La equifinalidad</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_2" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_3">
+      <div class="q-title"><strong>3. Que los equipos estables produzcan 15,5 % más que los rotados es evidencia de:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_3" value="a" /> <span><strong>a)</strong> Entropía negativa</span></label><label class="opt-label"><input type="radio" name="q_3" value="b" /> <span><strong>b)</strong> Holismo / sinergia</span></label><label class="opt-label"><input type="radio" name="q_3" value="c" /> <span><strong>c)</strong> Homeostasis</span></label><label class="opt-label"><input type="radio" name="q_3" value="d" /> <span><strong>d)</strong> Diferenciación</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_3" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_4">
+      <div class="q-title"><strong>4. La caída del uso de EPP de 82 % a 61 % tras una campaña de seguridad ilustra:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_4" value="a" /> <span><strong>a)</strong> Morfogénesis</span></label><label class="opt-label"><input type="radio" name="q_4" value="b" /> <span><strong>b)</strong> Equifinalidad</span></label><label class="opt-label"><input type="radio" name="q_4" value="c" /> <span><strong>c)</strong> Homeostasis del riesgo (compensación)</span></label><label class="opt-label"><input type="radio" name="q_4" value="d" /> <span><strong>d)</strong> Entropía social</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_4" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_5">
+      <div class="q-title"><strong>5. Según Deming, la proporción aproximada de problemas de desempeño atribuibles al sistema (causas comunes) es:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_5" value="a" /> <span><strong>a)</strong> 6 %</span></label><label class="opt-label"><input type="radio" name="q_5" value="b" /> <span><strong>b)</strong> 50 %</span></label><label class="opt-label"><input type="radio" name="q_5" value="c" /> <span><strong>c)</strong> 94 %</span></label><label class="opt-label"><input type="radio" name="q_5" value="d" /> <span><strong>d)</strong> 100 %</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_5" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_6">
+      <div class="q-title"><strong>6. En Lawrence y Lorsch, a mayor incertidumbre del entorno de una función:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_6" value="a" /> <span><strong>a)</strong> Menor diferenciación</span></label><label class="opt-label"><input type="radio" name="q_6" value="b" /> <span><strong>b)</strong> Mayor diferenciación y mayor necesidad de integración</span></label><label class="opt-label"><input type="radio" name="q_6" value="c" /> <span><strong>c)</strong> Menor integración</span></label><label class="opt-label"><input type="radio" name="q_6" value="d" /> <span><strong>d)</strong> No hay relación</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_6" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_7">
+      <div class="q-title"><strong>7. El modelo STAMP de Leveson concibe el accidente como:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_7" value="a" /> <span><strong>a)</strong> Cadena de dominós</span></label><label class="opt-label"><input type="radio" name="q_7" value="b" /> <span><strong>b)</strong> Falla del último operador</span></label><label class="opt-label"><input type="radio" name="q_7" value="c" /> <span><strong>c)</strong> Emergencia de un sistema de control mal diseñado</span></label><label class="opt-label"><input type="radio" name="q_7" value="d" /> <span><strong>d)</strong> Mala suerte estadística</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_7" style="display:none;"></div>
+    </div>
+<div class="subcard" id="qbox_8">
+      <div class="q-title"><strong>8. Para la seguridad industrial, la frontera del sistema de prevención debe definirse por:</strong></div>
+      <div class="q-opts">
+        <label class="opt-label"><input type="radio" name="q_8" value="a" /> <span><strong>a)</strong> La nómina de la empresa</span></label><label class="opt-label"><input type="radio" name="q_8" value="b" /> <span><strong>b)</strong> El riesgo compartido en el trabajo (incluidos contratistas)</span></label><label class="opt-label"><input type="radio" name="q_8" value="c" /> <span><strong>c)</strong> La razón social</span></label><label class="opt-label"><input type="radio" name="q_8" value="d" /> <span><strong>d)</strong> El contrato civil</span></label>
+      </div>
+      <div class="q-feedback" id="qfb_8" style="display:none;"></div>
+    </div></div>
+        <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="gradeQuiz()">Calificar preguntas 1–8</button>
+          <span id="quizScore" class="mono" style="font-weight:800;color:#112240;"></span>
+        </div>
+        <h3 style="margin-top:20px;">Preguntas de Desarrollo Breve (Ítems 9 – 12)</h3>
+        <div class="grid-2"><div class="subcard">
+      <div class="kicker">Causalidad circular (Cap. 3.4) + Codificación (Cap. 2.4)</div>
+      <div><strong>9. Explique con la causalidad circular (Follett) el círculo vicioso reporte-castigo de Estructuras y proponga cómo romperlo interviniendo ambos lados.</strong></div>
+      <textarea id="essay_9" rows="3" placeholder="Redacte aquí su argumentación técnica..."></textarea>
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;font-weight:700;color:#1d4ed8;font-size:12px;">Ver guía de respuesta modelo</summary>
+        <div class="note" style="margin-top:6px;">En la respuesta circular de Follett, la sanción del supervisor produce ocultamiento de incidentes (0,5 reportes/mes en Estructuras), y el ocultamiento confirma la desconfianza del supervisor provocando más control punitivo. Para romper el atractor se deben intervenir ambos polos simultáneamente: (1) amnistía explícita y cultura justa (Reason) en el lado gerencial/supervisión; (2) cierre visible de acciones correctivas en ≤ 48 h (doble interacto de Weick) en el lado operativo.</div>
+      </details>
+    </div>
+<div class="subcard">
+      <div class="kicker">Jerarquía de sistemas (Cap. 4.3) + Tensión de fuerzas (Cap. 3.2)</div>
+      <div><strong>10. Con la jerarquía de sistemas, argumente cómo una política corporativa de bonus por producción puede degradar la seguridad de una planta (análisis multinivel con flechas causales).</strong></div>
+      <textarea id="essay_10" rows="3" placeholder="Redacte aquí su argumentación técnica..."></textarea>
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;font-weight:700;color:#1d4ed8;font-size:12px;">Ver guía de respuesta modelo</summary>
+        <div class="note" style="margin-top:6px;">Nivel Suprasistema (Corporación): fija un bonus vinculado exclusivamente a volumen producido → Nivel Planta (Estructuras): los mandos priorizan entrega rápida y difieren mantenimiento preventivo → Nivel Cuadrilla: los equipos asumen atajos en EPP (82 % → 61 %) y sufren desgaste → Nivel Persona: suben las salidas (18 % rotación) y ocurren 4 accidentes con baja. El síntoma aparece en planta/persona, pero la causa raíz reside en el suprasistema.</div>
+      </details>
+    </div>
+<div class="subcard">
+      <div class="kicker">Morfostasis y morfogénesis de Buckley (Cap. 3.3)</div>
+      <div><strong>11. Contraste morfostasis y morfogénesis en la resistencia de Andesur al nuevo procedimiento de soldadura, y proponga una estrategia de cambio que use la morfostasis como ancla.</strong></div>
+      <textarea id="essay_11" rows="3" placeholder="Redacte aquí su argumentación técnica..."></textarea>
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;font-weight:700;color:#1d4ed8;font-size:12px;">Ver guía de respuesta modelo</summary>
+        <div class="note" style="margin-top:6px;">La frase «aquí siempre se soldó así» expresa morfostasis (defensa de rutinas e identidad técnica), mientras el nuevo procedimiento WPS representa morfogénesis (cambio estructural). Imponerlo desde arriba rompe la cohesión. La estrategia consiste en anclar la morfogénesis sobre la morfostasis: conservar el orgullo artesanal y convocar a los montadores/soldadores senior (líderes informales como M1, C = 0,78) para co-validar el WPS en vigas especiales antes de estandarizarlo.</div>
+      </details>
+    </div>
+<div class="subcard">
+      <div class="kicker">Deming 94/6 (Cap. 6.4) + Checklist de 12 características (Cap. 10.2)</div>
+      <div><strong>12. Su gerente dice: «los accidentes de Estructuras son por imprudencia de esa gente». Refute la afirmación con cuatro características de la unidad y sus evidencias del caso.</strong></div>
+      <textarea id="essay_12" rows="3" placeholder="Redacte aquí su argumentación técnica..."></textarea>
+      <details style="margin-top:8px;">
+        <summary style="cursor:pointer;font-weight:700;color:#1d4ed8;font-size:12px;">Ver guía de respuesta modelo</summary>
+        <div class="note" style="margin-top:6px;">Bajo Deming (≈94 % causas comunes del sistema), cuatro evidencias refutan la culpa individual: (1) Codificación: Estructuras reporta 0,5 casi-accidentes/mes frente a 4,2 en Calderería, ocultando la base de la pirámide de Heinrich; (2) Entropía negativa: solo 18 % tiene &gt;5 años de antigüedad (vs. 46,7 % en Calderería), perdiendo el saber preventivo; (3) Homeostasis del riesgo: el uso de EPP cayó 82 % → 61 % tras una campaña sin rediseño de incentivos; (4) Límites/membresía y red: 12 contratistas operan fuera del comité SST y 2 montadores nuevos están aislados (0 lazos) en izaje de vigas.</div>
+      </details>
+    </div></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: CASO PRÁCTICO ANDESUR -->
+    <section id="panel-caso-andesur" class="tab-panel">
+      <div class="hero">
+        <span class="badge">CAPÍTULO 13 · TALLER INTEGRADOR · RÚBRICA 100 PUNTOS</span>
+        <h1>Caso Práctico: Metalúrgica Andesur S.A. (Ambato)</h1>
+        <p>Presupuesto: USD 42.000/año · Plazo: 12 meses · Restricción ética: cero despidos — rediseñar el sistema, no culpar a la gente.</p>
+      </div>
+
+      <div class="card no-print" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+        <div><strong>Autoevaluación Rúbrica:</strong> <span id="rubricTotal" class="mono" style="font-weight:800;color:#1d4ed8;">0 / 100 pts</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" onclick="loadExampleCase()">Cargar ejemplo resuelto</button>
+          <button type="button" class="btn emerald" onclick="downloadCaseReport()">Descargar Informe HTML</button>
+          <button type="button" class="btn secondary" onclick="resetCase()">Limpiar taller</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Fase 1 · Identificación, Resumen Ejecutivo y Checklist de 12 Características</h2>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <label>Integrantes<input type="text" id="f_team" oninput="saveCase()" placeholder="Equipo de 3-4 estudiantes" /></label>
+          <label>Curso / Paralelo<input type="text" id="f_course" value="Ingeniería Industrial · 4.º Semestre" oninput="saveCase()" /></label>
+          <label>Fecha<input type="text" id="f_date" value="2026-12-04" oninput="saveCase()" /></label>
+        </div>
+        <label>1. Resumen ejecutivo (10 pts)<textarea id="f_exec" rows="3" oninput="saveCase()"></textarea></label>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead><tr><th>#</th><th>Característica</th><th>Evidencia en Andesur</th><th>Estado</th></tr></thead>
+            <tbody><tr>
+      <td class="mono"><strong>1</strong></td>
+      <td><strong>Apertura / ciclos</strong><div class="muted small">Flujo</div></td>
+      <td>La mala reputación local de Estructuras («allí te queman») reduce los candidatos de calidad.</td>
+      <td>
+        <select id="chk_1" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>2</strong></td>
+      <td><strong>Entropía negativa</strong><div class="muted small">Flujo</div></td>
+      <td>Solo 18 % con &gt;5 años en Estructuras (vs. 46,7 % en Calderería): el saber del oficio se pierde con cada baja.</td>
+      <td>
+        <select id="chk_2" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>3</strong></td>
+      <td><strong>Codificación</strong><div class="muted small">Flujo</div></td>
+      <td>Casi-accidentes: 0,5/mes en Estructuras vs. 4,2/mes en Calderería (8 veces más).</td>
+      <td>
+        <select id="chk_3" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>4</strong></td>
+      <td><strong>Homeostasis</strong><div class="muted small">Dinámica</div></td>
+      <td>Uso de EPP cayó de 82 % a 61 % en 6 semanas tras la campaña de seguridad.</td>
+      <td>
+        <select id="chk_4" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>5</strong></td>
+      <td><strong>Emergencia / holismo</strong><div class="muted small">Estructural</div></td>
+      <td>Equipos estables producen 112 u/día frente a 97 u/día de los rotados (+15,5 %).</td>
+      <td>
+        <select id="chk_5" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>6</strong></td>
+      <td><strong>Jerarquía de niveles</strong><div class="muted small">Estructural</div></td>
+      <td>El síntoma (18 % de rotación en Estructuras) coincide con la política corporativa de bonus por producción.</td>
+      <td>
+        <select id="chk_6" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>7</strong></td>
+      <td><strong>Límites / membresía</strong><div class="muted small">Estructural</div></td>
+      <td>Mantenimiento tercerizado: 12 personas de contratista operan dentro de la planta sin comité ni integración.</td>
+      <td>
+        <select id="chk_7" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>8</strong></td>
+      <td><strong>Diferenciación / integración</strong><div class="muted small">Estructural</div></td>
+      <td>Estructuras y Calderería compiten por grúas y espacio sin comité de coordinación.</td>
+      <td>
+        <select id="chk_8" onchange="saveCase()">
+          <option value="critico" >Crítico</option>
+          <option value="deficiente" selected>Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>9</strong></td>
+      <td><strong>Tensión de fuerzas</strong><div class="muted small">Dinámica</div></td>
+      <td>Producción (entregar a tiempo) vs. mantenimiento preventivo de equipos.</td>
+      <td>
+        <select id="chk_9" onchange="saveCase()">
+          <option value="critico" >Crítico</option>
+          <option value="deficiente" selected>Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>10</strong></td>
+      <td><strong>Morfostasis / morfogénesis</strong><div class="muted small">Dinámica</div></td>
+      <td>«Aquí siempre se soldó así»: rechazo operativo al nuevo procedimiento WPS.</td>
+      <td>
+        <select id="chk_10" onchange="saveCase()">
+          <option value="critico" >Crítico</option>
+          <option value="deficiente" selected>Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>11</strong></td>
+      <td><strong>Causalidad circular</strong><div class="muted small">Dinámica</div></td>
+      <td>Supervisores sancionan el reporte de incidentes → ocultamiento → más sanciones.</td>
+      <td>
+        <select id="chk_11" onchange="saveCase()">
+          <option value="critico" selected>Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" >Aceptable</option>
+        </select>
+      </td>
+    </tr>
+<tr>
+      <td class="mono"><strong>12</strong></td>
+      <td><strong>Historicidad</strong><div class="muted small">Dinámica</div></td>
+      <td>Accidente grave de 2019 en Calderería: desde entonces mantiene reporte alto (4,2/mes) y cultura preventiva.</td>
+      <td>
+        <select id="chk_12" onchange="saveCase()">
+          <option value="critico" >Crítico</option>
+          <option value="deficiente" >Deficiente</option>
+          <option value="aceptable" selected>Aceptable</option>
+        </select>
+      </td>
+    </tr></tbody>
+          </table>
+        </div>
+        <label style="display:block;margin-top:10px;">2. Priorización de las 3 características de mayor palanca (20 pts)<textarea id="f_top3" rows="3" oninput="saveCase()"></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>Fase 2 · Análisis Multinivel y Cálculos Verificados</h2>
+        <label style="display:block;margin-bottom:10px;">3. Análisis multinivel con flechas causales (10 pts)<textarea id="f_multi" rows="4" oninput="saveCase()"></textarea></label>
+        <label style="display:block;">4. Cálculos verificados y escenario completo de ROI (15 pts)<textarea id="f_quant" rows="4" oninput="saveCase()"></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>Fase 3 · Plan de 12 Meses (Fig. 13.1), Frontera Contratista y Normativa</h2>
+        <div class="grid-3" style="margin-bottom:12px;"><div class="subcard">
+      <div class="kicker mono">M1 – M2</div>
+      <strong>Diagnóstico base y mapa de red</strong>
+      <div class="muted small">Codificación + Emergencia · Subsistema de Mantenimiento Social</div>
+      <p>Checklist de 12 características, encuesta Q12/eNPS segmentada por planta y sociograma de cuadrillas.</p>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">M3 – M4</div>
+      <strong>Codificar retroalimentación sin castigo</strong>
+      <div class="muted small">Codificación + Causalidad circular · Subsistema de Mantenimiento + Gerencial</div>
+      <p>Tablero semanal de casi-accidentes con amnistía formal y retorno visible supervisor-cuadrilla en ≤ 48 h.</p>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">M5 – M6</div>
+      <strong>Fronteras y membresía SST</strong>
+      <div class="muted small">Límites y membresía · Subsistema de Apoyo + Mantenimiento SST</div>
+      <p>Integración de los 12 contratistas de mantenimiento al Comité Paritario DE 255 e inducción conjunta de izaje.</p>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">M7 – M8</div>
+      <strong>Integración entre plantas</strong>
+      <div class="muted small">Diferenciación e integración + Tensión · Subsistema Gerencial + Adaptativo</div>
+      <p>Comité semanal Estructuras-Calderería, calendario compartido de grúas y rol integrador para arbitrar mantenimiento.</p>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">M9 – M10</div>
+      <strong>Sinergia y transmisión del saber</strong>
+      <div class="muted small">Holismo / Sinergia + Entropía negativa · Subsistema de Mantenimiento Social</div>
+      <p>Estabilización de cuadrillas, eliminación de aislados (0 lazos) y mentoría senior-junior sobre el WPS.</p>
+    </div>
+<div class="subcard">
+      <div class="kicker mono">M11 – M12</div>
+      <strong>Medición final y ajuste del sistema</strong>
+      <div class="muted small">Equilibrio dinámico + ROI social · Subsistema Gerencial</div>
+      <p>Cierre anual de IF/IG, eNPS, rotación (15%→10%), EPP ≥ 75 % y auditoría del ROI completo.</p>
+    </div></div>
+        <label style="display:block;margin-bottom:10px;">5. Plan de palancas con hitos a 3-6-9-12 meses (20 pts)<textarea id="f_plan" rows="4" oninput="saveCase()"></textarea></label>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <label>5.1 Tratamiento frontera contratista (12 personas)<textarea id="f_contr" rows="3" oninput="saveCase()"></textarea></label>
+          <label>5.2 Secuencia bilateral círculo reporte-castigo<textarea id="f_circ" rows="3" oninput="saveCase()"></textarea></label>
+        </div>
+        <label style="display:block;">6. Verificación normativa ecuatoriana e ISO (10 pts)<textarea id="f_norm" rows="3" oninput="saveCase()"></textarea></label>
+      </div>
+
+      <div class="card">
+        <h2>Fase 4 · Tablero de Metas y Rúbrica Oficial (Tabla 13.1 · 100 Puntos)</h2>
+        <label style="display:block;margin-bottom:10px;">7. Tablero, umbrales, frecuencias y metas anuales (10 pts)<textarea id="f_dash" rows="3" oninput="saveCase()"></textarea></label>
+        <label style="display:block;margin-bottom:14px;">8. Postura ética (Deming 94/6) y referencias (5 pts)<textarea id="f_eth" rows="3" oninput="saveCase()"></textarea></label>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Sección</th><th>Contenido esperado</th><th class="center">Máx.</th><th class="center">Puntaje</th></tr></thead>
+            <tbody><tr>
+      <td><strong>1. Resumen ejecutivo</strong></td>
+      <td>Media página: diagnóstico en una frase, tres palancas prioritarias y retorno esperado.</td>
+      <td class="mono center">10</td>
+      <td class="center"><input type="number" id="rub_r1" min="0" max="10" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>2. Checklist de 12 características</strong></td>
+      <td>Calificación con evidencia por característica (crítico/deficiente/aceptable) y priorización argumentada.</td>
+      <td class="mono center">20</td>
+      <td class="center"><input type="number" id="rub_r2" min="0" max="20" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>3. Análisis multinivel</strong></td>
+      <td>Flechas causa-efecto entre niveles (persona / cuadrilla / planta / corporación) correctas y argumentadas.</td>
+      <td class="mono center">10</td>
+      <td class="center"><input type="number" id="rub_r3" min="0" max="10" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>4. Cálculos verificados</strong></td>
+      <td>Canales, sinergia, IF/IG, rotación, eNPS y ROI reproducibles incluyendo escenario completo.</td>
+      <td class="mono center">15</td>
+      <td class="center"><input type="number" id="rub_r4" min="0" max="15" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>5. Plan de palancas con hitos</strong></td>
+      <td>Cada palanca ligada a una característica y subsistema; hitos a 3-6-9-12 meses; frontera contratista y círculo reporte-castigo.</td>
+      <td class="mono center">20</td>
+      <td class="center"><input type="number" id="rub_r5" min="0" max="20" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>6. Verificación normativa</strong></td>
+      <td>Checklist legal ecuatoriano con artículos (DE 255, art. 434 CT, Res. CD 513 IESS, ISO 45001) y tratamiento de contratistas.</td>
+      <td class="mono center">10</td>
+      <td class="center"><input type="number" id="rub_r6" min="0" max="10" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>7. Tablero y metas</strong></td>
+      <td>Indicadores, umbrales de alerta, frecuencias, responsables y metas numéricas anuales.</td>
+      <td class="mono center">10</td>
+      <td class="center"><input type="number" id="rub_r7" min="0" max="10" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr>
+<tr>
+      <td><strong>8. Presentación y referencias</strong></td>
+      <td>Redacción profesional, citas APA correctas, anexos de cálculo y postura ética no culpabilizadora (Deming 94/6).</td>
+      <td class="mono center">5</td>
+      <td class="center"><input type="number" id="rub_r8" min="0" max="5" value="0" oninput="updateRubricTotal()" style="width:68px;text-align:center;" /></td>
+    </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var VALID_TABS = ["resumen","flujo-equilibrio","estructura-integracion","aplicacion-sst","calculadoras-quiz","caso-andesur"];
+    var BRANCHES = [{"id":1,"title":"Rama 1 · Estructurales","tag":"Cap. 4 y 5","color":"rose","items":["Holismo y sinergia (2+2=5 vs. 2+2=3)","Emergencia (Durkheim: hechos sociales)","Jerarquía: subsistema / suprasistema","Límites y membresía (frontera del riesgo)","Diferenciación e integración (Lawrence-Lorsch)"],"diagnosticQuestion":"¿Qué propiedad estructural está fallando (frontera mal definida, silos o nivel equivocado)?"},{"id":2,"title":"Rama 2 · De Flujo (Katz y Kahn)","tag":"Cap. 2","color":"amber","items":["Sistema abierto: entrada, transformación, salida","Ciclos de eventos (salida hoy = entrada mañana)","Entropía negativa (renovar energía social)","Retroalimentación y codificación selectiva","Homeostasis y equifinalidad"],"diagnosticQuestion":"¿Qué flujo está fallando (entrada deteriorada, erosión de saber o ceguera sin codificadores)?"},{"id":3,"title":"Rama 3 · Dinámicas y Temporales","tag":"Cap. 3","color":"indigo","items":["Tensión entre fuerzas opuestas","Morfostasis y morfogénesis (Buckley)","Causalidad circular (respuesta circular, Follett)","Historicidad y contingencia (equilibrio puntuado)","Complejidad y acoplamiento (Perrow)"],"diagnosticQuestion":"¿Qué dinámica está activa (homeostasis defendiendo el statu quo o círculo vicioso)?"},{"id":4,"title":"Rama 4 · Distintivas de lo Social","tag":"Cap. 1 y 8","color":"emerald","items":["Personas como sistemas abiertos biológicos","Rol como unidad mínima (Boulding)","Normas, valores y sanciones (Homans)","Lenguaje, símbolos e ideología","Comunicación autopoiética (Luhmann) y doble interacto (Weick)"],"diagnosticQuestion":"¿Qué rasgo propiamente social explica la conducta (roles, normas informales, comunicación)?"},{"id":5,"title":"Rama 5 · Aplicación Organizacional","tag":"Cap. 5 y 6","color":"blue","items":["Cinco subsistemas de Katz y Kahn y AGIL de Parsons","Mecanismos de integración de Lawrence y Lorsch","SSM de Checkland (problemas blandos, CATWOE)","Ackoff: disolver problemas (idealized design)","Deming y el 94/6: el sistema sobre el individuo"],"diagnosticQuestion":"¿Qué palanca organizacional rediseña el sistema en lugar de culpar a las personas?"},{"id":6,"title":"Rama 6 · Aplicación a la SST","tag":"Cap. 7","color":"cyan","items":["Accidente como emergencia (Heinrich 300:29:1 → Reason → STAMP)","Homeostasis del riesgo (Wilde: caída EPP 82%→61%)","Acoplamiento e interacciones complejas (Perrow)","Clima y cultura de seguridad (Zohar, Guldenmund)","Marco ISO 45001/45003, DE 255, art. 434 CT y CD 513"],"diagnosticQuestion":"¿Con qué indicador y norma se verifica que el sistema de control previene el daño?"}];
+    var NODES = [{"id":"M1","label":"M1 · Senior","role":"Montador senior (líder informal)","x":250,"y":145,"degree":7,"status":"leader","note":"Concentra 7 de 9 lazos posibles (C = 0,78). Ancla técnica del oficio y mentor clave."},{"id":"M2","label":"M2 · Grúa","role":"Operador de puente grúa","x":145,"y":70,"degree":4,"status":"connected","note":"Enlace operativo con el senior y 3 montadores; requiere protocolo común con contratistas."},{"id":"M3","label":"M3 · Señalero","role":"Señalero de izaje","x":355,"y":70,"degree":4,"status":"connected","note":"Coordina maniobras de vigas; crítico para evitar accidentes de frontera."},{"id":"M4","label":"M4 · Soldador A","role":"Soldador estructural","x":110,"y":175,"degree":3,"status":"connected","note":"Conectado al senior, grúa y soldador B; aplica procedimiento WPS."},{"id":"M5","label":"M5 · Soldador B","role":"Soldador estructural","x":175,"y":245,"degree":3,"status":"connected","note":"Parte del núcleo cohesionado de la cuadrilla."},{"id":"M6","label":"M6 · Armador A","role":"Armador de vigas","x":325,"y":245,"degree":3,"status":"connected","note":"Trabaja en dupla con Armador B y consulta decisiones al Senior."},{"id":"M7","label":"M7 · Armador B","role":"Armador de vigas","x":395,"y":175,"degree":2,"status":"connected","note":"Conectado al Senior y Armador A."},{"id":"M8","label":"M8 · Ayudante","role":"Ayudante técnico","x":250,"y":45,"degree":2,"status":"connected","note":"Conectado al Senior y al operador de grúa."},{"id":"M9","label":"M9 · Nuevo 1","role":"Ingreso reciente (aislado)","x":60,"y":265,"degree":0,"status":"isolated","note":"0 lazos (C = 0,00): sin canal de corrección mutua en montaje de vigas con grúa."},{"id":"M10","label":"M10 · Nuevo 2","role":"Ingreso reciente (aislado)","x":440,"y":265,"degree":0,"status":"isolated","note":"0 lazos (C = 0,00): perfil clásico del error no corregido; requiere mentoría en pareja."}];
+    var GLOSSARY = [{"term":"Sistema social","category":"Fundamentos","definition":"Conjunto de personas en posiciones interrelacionadas que desempeñan roles regidos por normas y valores, comunican dentro de límites de membresía y producen propiedades de nivel superior."},{"term":"Sistema abierto","category":"Flujo","definition":"Sistema que intercambia energía e información con su entorno y se mantiene en estado estable mediante flujo continuo (Bertalanffy)."},{"term":"Características estructurales","category":"Estructural","definition":"Holismo, emergencia, jerarquía de niveles, límites/membresía, diferenciación e integración: propiedades de arquitectura del sistema."},{"term":"Características de flujo","category":"Flujo","definition":"Apertura, ciclos de eventos, entropía negativa, retroalimentación/codificación, homeostasis y equifinalidad (Katz y Kahn)."},{"term":"Emergencia","category":"Estructural","definition":"Propiedades del sistema que no existen en sus componentes por separado y surgen de su organización (Durkheim: hechos sociales)."},{"term":"Sinergia / disergia","category":"Estructural","definition":"El todo produce más (2+2=5) o menos (2+2=3) que la suma de las partes, según el diseño de las interacciones."},{"term":"Jerarquía de sistemas","category":"Estructural","definition":"Todo sistema es subsistema de otros y suprasistema de otros: persona-grupo-organización-sociedad."},{"term":"Límite (frontera) del sistema","category":"Estructural","definition":"Criterio de pertenencia que separa miembros de no miembros; en SST debe definirse por el riesgo, no por la nómina."},{"term":"Diferenciación","category":"Estructural","definition":"Especialización de subsistemas con metas, tiempos y estructuras propias (Lawrence y Lorsch)."},{"term":"Integración","category":"Estructural","definition":"Calidad de colaboración entre unidades interdependientes: jerarquía, procedimientos, enlace, comités, integradores."},{"term":"Entropía negativa","category":"Flujo","definition":"Importación de más energía de la que se disipa: renovación de confianza, saber y compromiso del sistema social."},{"term":"Codificación","category":"Flujo","definition":"Capacidad del sistema de traducir señales del entorno en información procesable; sin indicadores sociales, el sistema es ciego."},{"term":"Homeostasis dinámica","category":"Dinámica","definition":"Conservación activa del estado operacional frente a perturbaciones (Cannon; Katz y Kahn)."},{"term":"Homeostasis del riesgo","category":"Dinámica","definition":"Compensación conductual del riesgo percibido: más seguridad percibida, conducta más arriesgada (Wilde)."},{"term":"Morfostasis / morfogénesis","category":"Dinámica","definition":"Procesos que conservan la estructura frente a los que la transforman (Buckley)."},{"term":"Causalidad circular","category":"Dinámica","definition":"La conducta de cada parte es causa y efecto de la otra: «respuesta circular» de Follett."},{"term":"Equifinalidad","category":"Flujo","definition":"El mismo estado final puede alcanzarse desde condiciones iniciales distintas y por caminos distintos (Bertalanffy)."},{"term":"Historicidad / contingencia","category":"Dinámica","definition":"El sistema lleva su historia incorporada y su forma adecuada depende del entorno: no hay «la mejor» organización."},{"term":"Rol","category":"Fundamentos","definition":"Conducta esperada asociada a una posición; unidad de análisis del sistema social (Boulding)."},{"term":"Sistema de actividad","category":"Aplicación y SST","definition":"Unidad acotada de sujeto, herramientas, objeto, reglas, comunidad y división del trabajo (Engeström)."},{"term":"Doble interacto","category":"Fundamentos","definition":"Ciclo acto-respuesta-ajuste con que Weick describe el organizar como proceso comunicacional."},{"term":"Autopoiesis social","category":"Fundamentos","definition":"Reproducción del sistema social produciendo comunicación a partir de comunicación (Luhmann)."},{"term":"Accidente normal","category":"Aplicación y SST","definition":"Accidente propiedad de sistemas de interacciones complejas y acoplamiento ajustado (Perrow)."},{"term":"Accidente como emergencia","category":"Aplicación y SST","definition":"Concepción de Leveson (STAMP): el accidente emerge de un sistema de control mal diseñado, no de una falla de componentes."}];
+    var QUIZ = [{"id":1,"question":"La característica que explica que una organización dependa de lo que no controla (mercado laboral, regulación, proveedores) es:","options":[{"key":"a","text":"Homeostasis"},{"key":"b","text":"Apertura al entorno"},{"key":"c","text":"Equifinalidad"},{"key":"d","text":"Morfostasis"}],"correctKey":"b","justification":"La apertura importa energía del entorno y crea dependencia de lo que no se controla."},{"id":2,"question":"«El sistema solo reacciona ante las señales para las que tiene codificadores» explica:","options":[{"key":"a","text":"La resistencia al cambio"},{"key":"b","text":"Que una gerencia sin indicadores de clima sea ciega a la mitad social"},{"key":"c","text":"La sinergia de equipo"},{"key":"d","text":"La equifinalidad"}],"correctKey":"b","justification":"Codificación: sin receptores selectivos la señal existe en el entorno pero no existe para el sistema."},{"id":3,"question":"Que los equipos estables produzcan 15,5 % más que los rotados es evidencia de:","options":[{"key":"a","text":"Entropía negativa"},{"key":"b","text":"Holismo / sinergia"},{"key":"c","text":"Homeostasis"},{"key":"d","text":"Diferenciación"}],"correctKey":"b","justification":"Holismo: la productividad emerge de la interacción estable del equipo (2+2=5), no del individuo aislado."},{"id":4,"question":"La caída del uso de EPP de 82 % a 61 % tras una campaña de seguridad ilustra:","options":[{"key":"a","text":"Morfogénesis"},{"key":"b","text":"Equifinalidad"},{"key":"c","text":"Homeostasis del riesgo (compensación)"},{"key":"d","text":"Entropía social"}],"correctKey":"c","justification":"Wilde: la conducta compensa el riesgo percibido; la campaña redujo la percepción de riesgo sin cambiar consecuencias."},{"id":5,"question":"Según Deming, la proporción aproximada de problemas de desempeño atribuibles al sistema (causas comunes) es:","options":[{"key":"a","text":"6 %"},{"key":"b","text":"50 %"},{"key":"c","text":"94 %"},{"key":"d","text":"100 %"}],"correctKey":"c","justification":"Deming: ≈ 94 % provienen de causas comunes del sistema y ≈ 6 % de causas especiales de las personas."},{"id":6,"question":"En Lawrence y Lorsch, a mayor incertidumbre del entorno de una función:","options":[{"key":"a","text":"Menor diferenciación"},{"key":"b","text":"Mayor diferenciación y mayor necesidad de integración"},{"key":"c","text":"Menor integración"},{"key":"d","text":"No hay relación"}],"correctKey":"b","justification":"Lawrence y Lorsch: a mayor incertidumbre del entorno, mayor diferenciación funcional y mayor necesidad de integración elaborada."},{"id":7,"question":"El modelo STAMP de Leveson concibe el accidente como:","options":[{"key":"a","text":"Cadena de dominós"},{"key":"b","text":"Falla del último operador"},{"key":"c","text":"Emergencia de un sistema de control mal diseñado"},{"key":"d","text":"Mala suerte estadística"}],"correctKey":"c","justification":"STAMP concibe el accidente como una propiedad emergente de un sistema de control mal diseñado, no de una falla aislada."},{"id":8,"question":"Para la seguridad industrial, la frontera del sistema de prevención debe definirse por:","options":[{"key":"a","text":"La nómina de la empresa"},{"key":"b","text":"El riesgo compartido en el trabajo (incluidos contratistas)"},{"key":"c","text":"La razón social"},{"key":"d","text":"El contrato civil"}],"correctKey":"b","justification":"La frontera del riesgo integra a los contratistas dentro del sistema de trabajo (ISO 45001, DE 255)."}];
+    var RUBRIC = [{"id":"r1","number":1,"title":"Resumen ejecutivo","expectedContent":"Media página: diagnóstico en una frase, tres palancas prioritarias y retorno esperado.","maxPoints":10},{"id":"r2","number":2,"title":"Checklist de 12 características","expectedContent":"Calificación con evidencia por característica (crítico/deficiente/aceptable) y priorización argumentada.","maxPoints":20},{"id":"r3","number":3,"title":"Análisis multinivel","expectedContent":"Flechas causa-efecto entre niveles (persona / cuadrilla / planta / corporación) correctas y argumentadas.","maxPoints":10},{"id":"r4","number":4,"title":"Cálculos verificados","expectedContent":"Canales, sinergia, IF/IG, rotación, eNPS y ROI reproducibles incluyendo escenario completo.","maxPoints":15},{"id":"r5","number":5,"title":"Plan de palancas con hitos","expectedContent":"Cada palanca ligada a una característica y subsistema; hitos a 3-6-9-12 meses; frontera contratista y círculo reporte-castigo.","maxPoints":20},{"id":"r6","number":6,"title":"Verificación normativa","expectedContent":"Checklist legal ecuatoriano con artículos (DE 255, art. 434 CT, Res. CD 513 IESS, ISO 45001) y tratamiento de contratistas.","maxPoints":10},{"id":"r7","number":7,"title":"Tablero y metas","expectedContent":"Indicadores, umbrales de alerta, frecuencias, responsables y metas numéricas anuales.","maxPoints":10},{"id":"r8","number":8,"title":"Presentación y referencias","expectedContent":"Redacción profesional, citas APA correctas, anexos de cálculo y postura ética no culpabilizadora (Deming 94/6).","maxPoints":5}];
+    var EXAMPLE_CASE = {"teamMembers":"Equipo 1 · C. Morales, D. Paredes, L. Villacís, A. Benítez","courseGroup":"Ingeniería Industrial y Seguridad Industrial · 4.º Semestre","deliveryDate":"2026-12-04","executiveDiagnosis":"El deterioro de Planta Estructuras (18,0 % de rotación, 4 de 5 accidentes con baja y −15,5 % de productividad relativa frente a Calderería) no responde a imprudencia individual sino a fallos de diseño del sistema social local: ceguera de codificación (0,5 casi-accidentes/mes), erosión de memoria técnica (18 % \u003e5 años), frontera contratista abierta (12 personas sin comité) y un bono corporativo que induce homeostasis del riesgo. Con USD 42.000/año en 12 meses y cero despidos, las tres palancas prioritarias (codificación sin castigo, estabilización de cuadrillas con mentoría y rediseño de fronteras/incentivos) proyectan un ROI entre −5,7 % conservador y +277,1 % en escenario alto solo por rotación, ampliamente positivo al sumar días de carga evitados y sinergia operativa.","topThreeCharacteristics":"1) Codificación y Causalidad circular (0,5 reportes/mes oculta la base de Heinrich y alimenta el círculo sanción-ocultamiento); 2) Emergencia / Holismo y Entropía negativa (estabilizar cuadrillas recupera +15,5 % de sinergia y frena la pérdida de oficio); 3) Límites / Membresía y Jerarquía de niveles (integrar a los 12 contratistas bajo DE 255/ISO 45001 y recalibrar el bono corporativo por producción).","checklistRatings":{"1":"critico","2":"critico","3":"critico","4":"critico","5":"critico","6":"critico","7":"critico","8":"deficiente","9":"deficiente","10":"deficiente","11":"critico","12":"aceptable"},"checklistNotes":"Siete características se ubican en estado crítico en Estructuras (Apertura/ciclos, Entropía negativa, Codificación, Homeostasis, Emergencia/holismo, Jerarquía de niveles, Límites/membresía y Causalidad circular), tres en estado deficiente (Diferenciación/integración, Tensión de fuerzas y Morfostasis/morfogénesis) y únicamente Historicidad muestra capitalización preventiva positiva en Planta Calderería (accidente 2019 convertido en aprendizaje institucional).","multilevelAnalysis":"Suprasistema (Corporación) → Política de bonus vinculada solo a volumen de toneladas entregadas sin ponderar SST ni mantenimiento. → Subsistema Planta (Estructuras): Supervisores presionan entregas, difieren mantenimiento preventivo y castigan reportes de incidentes por temor a frenar la línea. → Subsistema Cuadrilla: Se disuelven equipos estables (perdiendo el +15,5 % de sinergia), el uso de EPP cae de 82 % a 61 % en 6 semanas por compensación de riesgo (Wilde) y 2 nuevos montadores quedan aislados (0 lazos). → Nivel Persona: Agotamiento, salidas voluntarias (27 bajas = 18 %) y 4 accidentes con baja. La causa raíz reside en el suprasistema y el síntoma se expresa en la planta.","quantitativeRecalc":"Canales: C = 240×239/2 = 28.680 vs. 1.225 jerárquicos (reducción 95,7 %). Sinergia: S = (112−97)/97 × 100 = +15,5 % (equivale a ≈20 operarios sin contratar en Estructuras). IF/IG (HH = 541.440): IF = 1,85; IG = 23,27 (5 accidentes, 63 días perdidos; media 12,6 días/accidente). Rotación: 36/240 = 15,0 % (Estructuras 18,0 %, Calderería 10,0 %); costo anual con USD 6.600/año = USD 118.800 (0,5×) a USD 475.200 (2,0×). eNPS (n=198): (52−62)/198 × 100 = −5,1. Red montaje (n=10, m=14): D = 0,31; Senior C = 7/9 = 0,78; 2 aislados C = 0. ROI social (meta 15%→10% = 12 bajas evitadas, costo plan USD 42.000): ahorro rotación USD 39.600 (conservador, ROI −5,7 %) a USD 158.400 (alto, ROI +277,1 %). Escenario completo: al añadir 2 accidentes evitados (≈25,2 días de carga + prima IESS CD 513) y solo una fracción del +15,5 % de sinergia en Estructuras, el plan se autofinancia ampliamente desde el primer año.","planPalancas":"M1–M2 (Subsistema Mantenimiento Social): línea base Q12/eNPS por planta y sociograma de cuadrillas. M3–M4 (Codificación + Causalidad circular): tablero semanal de casi-accidentes y doble interacto supervisor-cuadrilla con retorno en ≤48 h. M5–M6 (Límites): protocolo unificado de contratistas en Comité Paritario DE 255. M7–M8 (Integración, Lawrence-Lorsch): comité semanal Estructuras-Calderería, calendario compartido de grúas e integrador con autoridad para arbitrar mantenimiento. M9–M10 (Sinergia y Morfogénesis anclada): cuadrillas estables, mentoría senior-junior (eliminar los 2 aislados) y co-validación del procedimiento WPS con los soldadores senior. M11–M12 (Gerencial): recalibración del bono corporativo (70 % producción / 30 % seguridad y mantenimiento) y auditoría final de ROI.","contractorBoundaryPlan":"Extensión explícita de la frontera del SG-SST a los 12 técnicos de mantenimiento contratista: (1) participación con voz en el Comité Paritario de Seguridad (DE 255); (2) inducción conjunta obligatoria de códigos de señales de puente grúa y bloqueo LOTO antes de operar; (3) inclusión en la matriz de riesgos de interfaz y en las auditorías trimestrales bajo cláusula de contratistas de ISO 45001:2018.","circularityIntervention":"Intervención bilateral sobre la respuesta circular de Follett: Lado A (Supervisores y Gerencia): emisión de política escrita de amnistía y cultura justa (Reason) que prohíbe sancionar reportes de casi-accidentes, y formación en doble interacto (escucha + acción). Lado B (Cuadrillas): buzón/registro ágil en piso de planta con publicación semanal de al menos 3 mejoras físicas ejecutadas en ≤48 h a partir de reportes, haciendo visible que reportar protege al equipo.","normativeChecklist":"1) DE 255 (2024): Comité Paritario obligatorio tanto en Planta Estructuras (150 trabajadores ≥ 50) como en Planta Calderería (90 trabajadores ≥ 50), con extensión de coordinación a los 12 contratistas. 2) Art. 434 Código del Trabajo: Reglamento de Higiene y Seguridad vigente y socializado (aplica \u003e10 trabajadores; Andesur tiene 240). 3) Resolución CD 513 del IESS: aviso de accidentes dentro de los plazos reglamentarios y seguimiento de siniestralidad para optimización de aportes. 4) ISO 45001:2018 e ISO 45003:2021: control de cambios (WPS), participación medible y gestión de peligros psicosociales. 5) Ley Orgánica contra el Acoso Laboral (2017): canal confidencial frente a tratos punitivos.","dashboardTargets":"Rotación total: 15,0 % → 10,0 % (mensual, alerta \u003e2 %/mes, Resp: Talento Humano). Reportes Estructuras: 0,5 → ≥3,0 casi-accidentes/mes (semanal, alerta \u003c1/100 trab., Resp: Jefe SST). eNPS: −5,1 → ≥+10 (semestral, alerta \u003c−20 por unidad, Resp: Talento Humano). Uso efectivo de EPP observado: 61 % → ≥75 % sostenido (semanal, alerta caída \u003e10 pp/mes, Resp: Supervisores + Comité Paritario). Aislados en montaje: 2 → 0 y D ≥ 0,50 (semestral, Resp: Jefe de Planta). Contratistas en interfaz: 100 % cumplimiento trimestral (Resp: Compras/SST).","referencesAndEthics":"Postura ética explícita (Deming 94/6): este plan rechaza culpabilizar a los operarios de Planta Estructuras; su rotación, subreporte y siniestralidad son emergencias de un diseño local defectuoso y no defectos morales de las personas. Referencias: Bertalanffy (1968); Buckley (1967); Checkland (1981); Deming (1982); Durkheim (1895); Engeström (1987); Katz y Kahn (1966); Lawrence y Lorsch (1967); Leveson (2012); Luhmann (1984); Parsons (1951); Perrow (1984); Weick (1969); Wilde (1994); Zohar (1980); Ecuador DE 255 (2024), CT art. 434 y Res. CD 513 IESS.","selfScores":{"r1":10,"r2":20,"r3":10,"r4":15,"r5":20,"r6":10,"r7":10,"r8":5}};
+    var CASE_STORAGE_KEY = 'unidad3_caracteristicas_sistemas_sociales_offline_v1';
+
+    function goTab(tabId) {
+      if (VALID_TABS.indexOf(tabId) === -1) tabId = 'resumen';
+      var panels = document.querySelectorAll('.tab-panel');
+      for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+      var target = document.getElementById('panel-' + tabId);
+      if (target) target.classList.add('active');
+      var btns = document.querySelectorAll('.tab-btn');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tabId);
+      }
+      var nextHash = '#/' + tabId;
+      if (window.location.hash !== nextHash) {
+        try { window.history.pushState(null, '', nextHash); } catch (e) { window.location.hash = nextHash; }
+      }
+      var disp = document.getElementById('urlDisplay');
+      if (disp) disp.textContent = window.location.href.split('#')[0] + nextHash;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncHash() {
+      var raw = (window.location.hash || '').replace(/^#\/?/, '').split('/')[0];
+      goTab(VALID_TABS.indexOf(raw) !== -1 ? raw : 'resumen');
+    }
+
+    function copyCurrentUrl() {
+      var text = document.getElementById('urlDisplay').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      }
+    }
+
+    function selectBranch(id) {
+      var b = BRANCHES[0];
+      for (var i = 0; i < BRANCHES.length; i++) {
+        if (BRANCHES[i].id === id) b = BRANCHES[i];
+      }
+      var btns = document.querySelectorAll('[data-branch]');
+      for (var j = 0; j < btns.length; j++) {
+        btns[j].classList.toggle('active', Number(btns[j].getAttribute('data-branch')) === id);
+      }
+      var itemsHtml = '';
+      for (var k = 0; k < b.items.length; k++) {
+        itemsHtml += '<li>' + b.items[k] + '</li>';
+      }
+      document.getElementById('branchDetail').innerHTML =
+        '<div class="kicker">' + b.title + ' · ' + b.tag + '</div>' +
+        '<ul style="margin:6px 0 8px 18px;font-size:13px;">' + itemsHtml + '</ul>' +
+        '<div class="note"><strong>Pregunta diagnóstica:</strong> ' + b.diagnosticQuestion + '</div>';
+    }
+
+    function selectNode(id) {
+      var n = NODES[0];
+      for (var i = 0; i < NODES.length; i++) {
+        if (NODES[i].id === id) n = NODES[i];
+      }
+      var c = (n.degree / 9).toFixed(2);
+      document.getElementById('nodeDetail').innerHTML =
+        '<div class="kicker">' + n.label + '</div>' +
+        '<strong>' + n.role + '</strong>' +
+        '<p class="mono">Grado g(i) = ' + n.degree + ' lazos · Centralidad C = ' + c + '</p>' +
+        '<div class="note">' + n.note + '</div>';
+    }
+
+    function recalcAll() {
+      var n = Math.max(2, Number(document.getElementById('c_n').value) || 0);
+      var hier = Math.max(1, Number(document.getElementById('c_hier').value) || 0);
+      var totC = n * (n - 1) / 2;
+      var red = totC > 0 ? (1 - hier / totC) * 100 : 0;
+      document.getElementById('out_chan_red').textContent = red.toFixed(1) + '%';
+      document.getElementById('out_chan_txt').textContent = totC.toLocaleString() + ' canales directos vs. ' + hier.toLocaleString() + ' jerárquicos';
+
+      var est = Math.max(1, Number(document.getElementById('s_est').value) || 1);
+      var rotP = Math.max(1, Number(document.getElementById('s_rot').value) || 1);
+      var syn = ((est - rotP) / rotP) * 100;
+      document.getElementById('out_syn').textContent = (syn >= 0 ? '+' : '') + syn.toFixed(1) + '%';
+
+      var hh = Math.max(1, Number(document.getElementById('if_hh').value) || 1);
+      var acc = Math.max(0, Number(document.getElementById('if_acc').value) || 0);
+      var days = Math.max(0, Number(document.getElementById('if_days').value) || 0);
+      document.getElementById('out_ifig').textContent = ((acc * 200000) / hh).toFixed(2) + ' / ' + ((days * 200000) / hh).toFixed(2);
+
+      var exits = Math.max(0, Number(document.getElementById('r_exits').value) || 0);
+      var head = Math.max(1, Number(document.getElementById('r_head').value) || 1);
+      var sal = Math.max(0, Number(document.getElementById('r_sal').value) || 0);
+      document.getElementById('out_rot').textContent = ((exits / head) * 100).toFixed(1) + '%';
+      document.getElementById('out_rot_cost').textContent =
+        'Costo reemplazo: USD ' + Math.round(exits * sal * 12 * 0.5).toLocaleString() + ' (0.5x) a USD ' + Math.round(exits * sal * 12 * 2).toLocaleString() + ' (2.0x)';
+
+      var ep = Math.max(0, Number(document.getElementById('e_p').value) || 0);
+      var epa = Math.max(0, Number(document.getElementById('e_pa').value) || 0);
+      var ed = Math.max(0, Number(document.getElementById('e_d').value) || 0);
+      var et = ep + epa + ed;
+      var enps = et > 0 ? ((ep - ed) / et) * 100 : 0;
+      document.getElementById('out_enps').textContent = (enps > 0 ? '+' : '') + enps.toFixed(1);
+
+      var nn = Math.max(2, Number(document.getElementById('n_n').value) || 2);
+      var nm = Math.max(0, Number(document.getElementById('n_m').value) || 0);
+      var ng = Math.max(0, Number(document.getElementById('n_g').value) || 0);
+      var dVal = (2 * nm) / (nn * (nn - 1));
+      var cVal = ng / (nn - 1);
+      document.getElementById('out_net').textContent = dVal.toFixed(2) + ' / ' + cVal.toFixed(2);
+
+      var rex = Math.max(0, Number(document.getElementById('roi_exits').value) || 0);
+      var rsal = Math.max(0, Number(document.getElementById('roi_sal').value) || 0);
+      var rcost = Math.max(1, Number(document.getElementById('roi_cost').value) || 1);
+      var rextra = Math.max(0, Number(document.getElementById('roi_extra').value) || 0);
+      var sLow = rex * rsal * 0.5 + rextra;
+      var sHigh = rex * rsal * 2.0 + rextra;
+      var rLow = ((sLow - rcost) / rcost) * 100;
+      var rHigh = ((sHigh - rcost) / rcost) * 100;
+      document.getElementById('out_roi').textContent =
+        'Conservador (0.5x): USD ' + Math.round(sLow).toLocaleString() + ' (ROI ' + rLow.toFixed(1) + '%) · Alto (2.0x): USD ' + Math.round(sHigh).toLocaleString() + ' (ROI ' + (rHigh >= 0 ? '+' : '') + rHigh.toFixed(1) + '%)';
+    }
+
+    function renderGlossary() {
+      var q = (document.getElementById('glossarySearch').value || '').toLowerCase();
+      var html = '';
+      for (var i = 0; i < GLOSSARY.length; i++) {
+        var g = GLOSSARY[i];
+        if (!q || g.term.toLowerCase().indexOf(q) !== -1 || g.definition.toLowerCase().indexOf(q) !== -1) {
+          html += '<div class="subcard"><div class="kicker">' + g.category + '</div><strong>' + g.term + '</strong><p>' + g.definition + '</p></div>';
+        }
+      }
+      document.getElementById('glossaryGrid').innerHTML = html;
+    }
+
+    function gradeQuiz() {
+      var ok = 0;
+      for (var i = 0; i < QUIZ.length; i++) {
+        var q = QUIZ[i];
+        var checked = document.querySelector('input[name="q_' + q.id + '"]:checked');
+        var val = checked ? checked.value : '';
+        var fb = document.getElementById('qfb_' + q.id);
+        fb.style.display = 'block';
+        if (val === q.correctKey) {
+          ok++;
+          fb.style.background = '#ecfdf5';
+          fb.style.color = '#065f46';
+          fb.textContent = 'Correcto (' + q.correctKey + '): ' + q.justification;
+        } else {
+          fb.style.background = '#fef2f2';
+          fb.style.color = '#991b1b';
+          fb.textContent = 'Clave oficial (' + q.correctKey + '): ' + q.justification;
+        }
+      }
+      document.getElementById('quizScore').textContent = 'Puntaje: ' + ok + ' / 8 (' + Math.round((ok / 8) * 100) + '%)';
+    }
+
+    function updateRubricTotal() {
+      var sum = 0;
+      for (var i = 0; i < RUBRIC.length; i++) {
+        var el = document.getElementById('rub_' + RUBRIC[i].id);
+        var v = Math.max(0, Math.min(RUBRIC[i].maxPoints, Number(el.value) || 0));
+        sum += v;
+      }
+      document.getElementById('rubricTotal').textContent = sum + ' / 100 pts';
+      saveCase();
+    }
+
+    function saveCase() {
+      var data = {
+        team: document.getElementById('f_team').value,
+        course: document.getElementById('f_course').value,
+        date: document.getElementById('f_date').value,
+        exec: document.getElementById('f_exec').value,
+        top3: document.getElementById('f_top3').value,
+        multi: document.getElementById('f_multi').value,
+        quant: document.getElementById('f_quant').value,
+        plan: document.getElementById('f_plan').value,
+        contr: document.getElementById('f_contr').value,
+        circ: document.getElementById('f_circ').value,
+        norm: document.getElementById('f_norm').value,
+        dash: document.getElementById('f_dash').value,
+        eth: document.getElementById('f_eth').value
+      };
+      try { window.localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function loadExampleCase() {
+      document.getElementById('f_team').value = EXAMPLE_CASE.teamMembers;
+      document.getElementById('f_course').value = EXAMPLE_CASE.courseGroup;
+      document.getElementById('f_date').value = EXAMPLE_CASE.deliveryDate;
+      document.getElementById('f_exec').value = EXAMPLE_CASE.executiveDiagnosis;
+      document.getElementById('f_top3').value = EXAMPLE_CASE.topThreeCharacteristics;
+      document.getElementById('f_multi').value = EXAMPLE_CASE.multilevelAnalysis;
+      document.getElementById('f_quant').value = EXAMPLE_CASE.quantitativeRecalc;
+      document.getElementById('f_plan').value = EXAMPLE_CASE.planPalancas;
+      document.getElementById('f_contr').value = EXAMPLE_CASE.contractorBoundaryPlan;
+      document.getElementById('f_circ').value = EXAMPLE_CASE.circularityIntervention;
+      document.getElementById('f_norm').value = EXAMPLE_CASE.normativeChecklist;
+      document.getElementById('f_dash').value = EXAMPLE_CASE.dashboardTargets;
+      document.getElementById('f_eth').value = EXAMPLE_CASE.referencesAndEthics;
+      for (var i = 0; i < RUBRIC.length; i++) {
+        document.getElementById('rub_' + RUBRIC[i].id).value = RUBRIC[i].maxPoints;
+      }
+      updateRubricTotal();
+    }
+
+    function resetCase() {
+      var ids = ['f_team','f_exec','f_top3','f_multi','f_quant','f_plan','f_contr','f_circ','f_norm','f_dash','f_eth'];
+      for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).value = '';
+      for (var j = 0; j < RUBRIC.length; j++) document.getElementById('rub_' + RUBRIC[j].id).value = 0;
+      updateRubricTotal();
+    }
+
+    function downloadCaseReport() {
+      var txt = '<!doctype html><html lang="es"><head><meta charset="UTF-8"><title>Informe Andesur</title></head><body style="font-family:Segoe UI,Arial,sans-serif;max-width:860px;margin:20px auto;line-height:1.5;">' +
+        '<h1>Informe Caso Metalúrgica Andesur S.A.</h1>' +
+        '<p><strong>Equipo:</strong> ' + document.getElementById('f_team').value + ' · <strong>Autoevaluación:</strong> ' + document.getElementById('rubricTotal').textContent + '</p>' +
+        '<h2>1. Resumen ejecutivo</h2><p>' + document.getElementById('f_exec').value + '</p>' +
+        '<h2>2. Priorización de 3 características</h2><p>' + document.getElementById('f_top3').value + '</p>' +
+        '<h2>3. Análisis multinivel</h2><p>' + document.getElementById('f_multi').value + '</p>' +
+        '<h2>4. Cálculos verificados y ROI</h2><p>' + document.getElementById('f_quant').value + '</p>' +
+        '<h2>5. Plan de palancas (12 meses)</h2><p>' + document.getElementById('f_plan').value + '</p>' +
+        '<h3>5.1 Frontera contratista</h3><p>' + document.getElementById('f_contr').value + '</p>' +
+        '<h3>5.2 Causalidad circular</h3><p>' + document.getElementById('f_circ').value + '</p>' +
+        '<h2>6. Verificación normativa</h2><p>' + document.getElementById('f_norm').value + '</p>' +
+        '<h2>7. Tablero y metas</h2><p>' + document.getElementById('f_dash').value + '</p>' +
+        '<h2>8. Ética y referencias</h2><p>' + document.getElementById('f_eth').value + '</p></body></html>';
+      var blob = new Blob([txt], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'informe_caso_metalurgica_andesur.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener('hashchange', syncHash);
+    selectBranch(1);
+    selectNode('M1');
+    recalcAll();
+    renderGlossary();
+    syncHash();
+  </script>
+</body>
+</html>
