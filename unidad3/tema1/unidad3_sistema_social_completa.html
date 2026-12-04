@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unidad Temática 3: El Sistema Social de la Organización — HTML Interactivo</title>
+<style>
+  :root {
+    --navy: #112240;
+    --navy-soft: #1e293b;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+    --emerald: #047857;
+    --amber: #b45309;
+    --red: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 18px;
+    height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-size: 15px; font-weight: 800; color: var(--navy); text-decoration: none; white-space: nowrap; }
+  .nav-tabs { display: flex; align-items: center; gap: 16px; overflow-x: auto; }
+  .nav-link {
+    font-size: 13px; font-weight: 600; color: #475569; text-decoration: none;
+    padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: 0.15s;
+  }
+  .nav-link:hover { color: #0f172a; }
+  .nav-link.active { color: var(--navy); border-bottom-color: var(--blue); font-weight: 700; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 8px; padding: 8px 13px; font-size: 12px; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--navy);
+    transition: 0.15s; white-space: nowrap;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-primary:hover { background: #1e293b; }
+  .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-blue:hover { background: #1e40af; }
+  .urlbar {
+    background: #f1f5f9; border-bottom: 1px solid var(--border);
+    font-size: 12px; color: #475569;
+  }
+  .urlbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 8px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 48px; }
+  .hero {
+    background: var(--navy); color: #fff; border-radius: 12px; padding: 24px;
+    margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(15,23,42,0.12);
+  }
+  .hero .kicker {
+    display: inline-block; background: var(--blue); color: #fff;
+    padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 820px; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card-rda { border-left: 5px solid #2563eb; }
+  .card h2 { margin: 0 0 10px; font-size: 17px; color: #0f172a; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; color: #0f172a; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .kpi { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px;
+    border-radius: 6px; background: #eff6ff; color: #1d4ed8;
+  }
+  .badge-emerald { background: #ecfdf5; color: #047857; }
+  .badge-amber { background: #fffbeb; color: #b45309; }
+  .badge-red { background: #fef2f2; color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: #0f172a; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .pill-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .pill-btn {
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; color: #334155; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .pill-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .bar-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; background: var(--blue); }
+  label.field-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-family: inherit; font-size: 13px; color: #0f172a; background: #fff;
+  }
+  textarea { min-height: 78px; resize: vertical; }
+  .phase-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .phase-btn {
+    text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; cursor: pointer; transition: 0.15s;
+  }
+  .phase-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .phase-btn .p-sub { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin-bottom: 6px;
+    border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px;
+  }
+  .quiz-opt.selected { border-color: var(--blue); background: #eff6ff; font-weight: 600; }
+  .quiz-opt.correct { border-color: #059669; background: #ecfdf5; color: #065f46; font-weight: 700; }
+  .quiz-opt.wrong { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .soc-wrap { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow-x: auto; }
+  .footer {
+    border-top: 1px solid var(--border); background: #fff; padding: 16px 18px;
+    font-size: 12px; color: var(--muted); text-align: center;
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#/resumen" class="brand" data-nav="resumen">Unidad Temática 3</a>
+      <nav class="nav-tabs" id="mainNav" aria-label="Pestañas temáticas"></nav>
+      <button type="button" class="btn btn-primary" id="printPageBtn">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <div class="urlbar no-print">
+    <div class="urlbar-inner">
+      <div><strong>URL independiente:</strong> <code class="mono" id="currentUrlLabel"></code></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn" id="copyUrlBtn">Copiar enlace</button>
+        <span style="color:#64748b;">UPSE · El Sistema Social de la Organización · Archivo autónomo offline</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="appRoot"></main>
+
+  <footer class="footer no-print">
+    Unidad Temática 3: El Sistema Social de la Organización · Universidad Estatal Península de Santa Elena (UPSE) · Basado íntegramente en el documento académico oficial (38 págs.)
+  </footer>
+
+<script>
+(function() {
+  const DATA = {"tabs":[{"id":"resumen","path":"#/resumen","shortLabel":"Vista General","fullTitle":"El Sistema Social de la Organización","subtitle":"Roles, normas, estructuras y relaciones: su influencia en la dinámica del comportamiento laboral, la cultura organizacional y la cultura de seguridad.","code":"UNIDAD TEMÁTICA 3"},{"id":"roles-normas","path":"#/roles-normas","shortLabel":"Sistemas y Roles","fullTitle":"3.1 Sistemas Abiertos, Roles y Dinámica de Normas","subtitle":"Bertalanffy, Boulding, Katz y Kahn, enfoque sociotécnico, Hawthorne, teoría del rol (Linton, Merton, Kahn, escala Rizzo) y poder normativo grupal (Sherif, Asch, Cialdini, Tuckman, Lewin, Vaughan).","code":"CAPÍTULOS 1–4"},{"id":"estructuras-relaciones","path":"#/estructuras-relaciones","shortLabel":"Estructuras y Redes","fullTitle":"3.2 Estructuras Organizacionales y Redes de Relaciones","subtitle":"Estructura formal vs. informal (Barnard), configuraciones de Mintzberg, culturas de Handy, conflicto organizacional (Rahim / Thomas-Kilmann), sociometría (Moreno), Granovetter, Burt y Gallup Q12.","code":"CAPÍTULOS 5–6"},{"id":"cultura-seguridad","path":"#/cultura-seguridad","shortLabel":"Cultura y SST","fullTitle":"3.3 Cultura Organizacional, Cultura de Seguridad y Motivación","subtitle":"Tres niveles de Schein, OCAI de Cameron y Quinn, Denison, dimensiones de Hofstede para Ecuador, INSAG-4, curva de Bradley, cultura informada de Reason, seguridad psicológica y motivación.","code":"CAPÍTULOS 7–8"},{"id":"calculadoras-quiz","path":"#/calculadoras-quiz","shortLabel":"Fórmulas y Quiz","fullTitle":"3.4 Calculadoras Cuantitativas, Glosario y Autoevaluación","subtitle":"Expediente social de Confecciones Amanecer, las cinco fórmulas paso a paso (OCAI, sociometría, rotación, eNPS, IF/IG), glosario técnico de 26 términos y autoevaluación del Capítulo 14.","code":"CAPÍTULOS 10, 11, 13 Y 14"},{"id":"caso-estudio","path":"#/caso-estudio/fase-1","shortLabel":"Caso 4 Fases","fullTitle":"3.5 Caso de Estudio Integrador en 4 Fases (Confecciones Amanecer)","subtitle":"Taller práctico desarrollado por el estudiante sobre el expediente real de Confecciones Amanecer Cía. Ltda. (Atuntaqui, 180 trabajadores), con las 5 consignas del Capítulo 12 y rúbrica oficial de 12 puntos.","code":"CAPÍTULO 12 · 4 FASES"}],"boulding":[{"roman":"I","level":1,"name":"Estructuras estáticas","example":"El marco, la anatomía","feature":"Geografía y anatomía básica del universo; relaciones estáticas."},{"roman":"II","level":2,"name":"Mecanismos simples","example":"El reloj","feature":"Movimiento predeterminado y necesario (mecánica clásica). Administración científica tradicional."},{"roman":"III","level":3,"name":"Sistemas cibernéticos","example":"El termostato","feature":"Transmisión de información y control hacia un estado de equilibrio."},{"roman":"IV","level":4,"name":"Sistemas abiertos","example":"La célula","feature":"Automantenimiento estructural y flujo continuo de energía/materia (vida)."},{"roman":"V","level":5,"name":"Genético-sociales","example":"La planta","feature":"División del trabajo entre células diferenciadas y plan de crecimiento."},{"roman":"VI","level":6,"name":"Nivel animal","example":"Fauna superior","feature":"Movilidad, conducta teleológica (orientada a fines) y receptores especializados."},{"roman":"VII","level":7,"name":"Nivel humano","example":"El individuo","feature":"Autoconciencia, lenguaje simbólico y sentido del tiempo."},{"roman":"VIII","level":8,"name":"Organizaciones sociales","example":"Empresa / Planta industrial","feature":"Unidad básica = EL ROL: conjunto de roles atados por canales de comunicación y valores.","highlight":true},{"roman":"IX","level":9,"name":"Sistemas trascendentales","example":"Los últimos e inescrutables","feature":"Preguntas sistemáticas sin respuesta definitiva."}],"subsystems":[{"name":"1. Producción o Técnico","function":"Transforma entradas en bienes o servicios.","plantExample":"Corte, confección, acabados y operación de máquinas en planta.","widthPct":34},{"name":"2. De Apoyo","function":"Provee insumos, maneja transacciones y relaciones ambientales.","plantExample":"Compras, bodega, mantenimiento, área legal y relaciones públicas.","widthPct":50},{"name":"3. De Mantenimiento","function":"Incorpora, socializa, retiene y recompensa a las personas en sus roles.","plantExample":"Talento humano, capacitación, inducción, seguridad laboral y remuneraciones.","widthPct":68},{"name":"4. Adaptativo","function":"Vigila los cambios del entorno y propone innovaciones para sobrevivir.","plantExample":"I+D, ingeniería de mejora continua, auditorías y planificación estratégica.","widthPct":84},{"name":"5. Gerencial","function":"Coordina los demás subsistemas, resuelve conflictos entre niveles y media con el entorno.","plantExample":"Gerencia general, directorio y estructura de toma de decisiones.","widthPct":100}],"roots":[{"id":"hawthorne","author":"Elton Mayo · Roethlisberger \u0026 Dickson","year":"1924–1932","title":"Estudios de Hawthorne (Western Electric, Cicero)","coreIdea":"La organización es un sistema social; la atención al trabajador es energía social y el grupo informal regula la producción mediante normas propias.","evidenceOrModel":"4 fases: iluminación (1924-27), montaje de relés (1927-32), 21.126 entrevistas no directivas (1928-30) y Bank Wiring Room (1931-32: 14 obreros fijaron un tope informal sancionando al rate buster y al chiseler).","safetyImplication":"Ningún incentivo individual compensa la sanción social del grupo: si el turno valida un atajo inseguro, el trabajador lo adopta para evitar exclusión."},{"id":"barnard","author":"Chester Barnard","year":"1938","title":"Organización Formal, Informal y Zona de Indiferencia","coreIdea":"La organización formal («actividades conscientemente coordinadas») necesita la organización informal para operar: comunicación, cohesión y protección de la integridad individual.","evidenceOrModel":"3 elementos formales (comunicación, disposición a cooperar, propósito común), teoría de la aceptación de la autoridad (zona de indiferencia) y equilibrio incentivos-contribuciones.","safetyImplication":"Una norma de seguridad solo rige si cae dentro de la zona de aceptación del trabajador y circula por la red informal de líderes naturales."},{"id":"parsons","author":"Talcott Parsons","year":"1951–1961","title":"Arquitectura Rol-Norma-Valor y Esquema AGIL","coreIdea":"El ROL es el concepto esencial inferior de una jerarquía ascendente: rol → colectividad → norma → valor.","evidenceOrModel":"Cuatro funciones imprescindibles (AGIL): Adaptación (recursos/dinero), Consecución de Metas (poder), Integración (influencia) y Latencia (compromiso de valor).","safetyImplication":"Una empresa enfocada solo en Adaptación (producción/ventas) colapsa si descuida Integración (procedimientos coordinados) y Latencia (cultura de seguridad)."},{"id":"weick","author":"Karl Weick","year":"1969 / 1995","title":"Organizar como Proceso y Sensemaking","coreIdea":"No existe «organización» como objeto estático sino «organizar» como verbo: gramática validada por consenso para reducir equivocidad.","evidenceOrModel":"Ciclo evolutivo Actuación → Selección → Retención y parábola de los soldados perdidos en los Alpes (un mapa compartido que restaura la acción vale más que la parálisis).","safetyImplication":"Ante un casi-accidente, el sentido colectivo (sensemaking) que el equipo construye determina si el fallo se oculta o se convierte en receta preventiva."},{"id":"senge","author":"Peter Senge · Norbert Wiener","year":"1948 / 1990","title":"Cibernética, Arquetipos y Organización que Aprende","coreIdea":"Bucles reforzadores, compensadores y demoras explican por qué las soluciones rápidas fallan; cinco disciplinas sostienen el aprendizaje colectivo.","evidenceOrModel":"Arquetipos: «Desplazamiento de la carga» (recurrir solo a EPP sin rediseñar la tarea) y «Límites al crecimiento» (presionar producción hasta que fatiga, rotación y accidentes frenan el sistema).","safetyImplication":"Una organización que aprende convierte cada incidente en información del sistema en lugar de buscar culpables individuales."}],"mintzberg":[{"id":"empresarial","name":"Empresarial (Simple)","keyPart":"Cumbre estratégica","mechanism":"Supervisión directa","example":"Pyme familiar donde el dueño decide compras, personal y producción.","sstDesign":"Todo depende de la atención directa del dueño (mecanismo primario de Schein). Un sistema burocrático de permisos solo genera papel archivado.","handyEquivalent":"Zeus (Cultura del Poder)"},{"id":"maquinal","name":"Burocracia Maquinal","keyPart":"Tecnoestructura","mechanism":"Estandarización de procesos","example":"Planta industrial de proceso continuo o manufactura textil certificada (Confecciones Amanecer en transición).","sstDesign":"La seguridad se controla mediante procedimientos, permisos de trabajo, auditorías e ingeniería de métodos desde la tecnoestructura.","handyEquivalent":"Apolo (Cultura del Rol)"},{"id":"profesional","name":"Burocracia Profesional","keyPart":"Núcleo de operaciones","mechanism":"Estandarización de destrezas","example":"Hospitales, universidades y centros de ensayos técnicos especializados.","sstDesign":"Se apoya en la certificación profesional, protocolos clínicos/técnicos y autonomía responsable de especialistas.","handyEquivalent":"Dioniso / Apolo mixto"},{"id":"divisional","name":"Forma Divisional","keyPart":"Línea media","mechanism":"Estandarización de resultados","example":"Grupos industriales multi-planta con gerencias autónomas por unidad.","sstDesign":"Control mediante indicadores consolidados (IF, IG, eNPS, Q12) exigidos a cada gerente de planta sin perder estándares corporativos.","handyEquivalent":"Mercado / Apolo descentralizado"},{"id":"adhocracia","name":"Adhocracia Innovadora","keyPart":"Staff de apoyo y núcleo","mechanism":"Ajuste mutuo","example":"Constructora por proyectos complejos, ingeniería a medida o firmas tecnológicas.","sstDesign":"La estandarización rígida es ilusoria; la seguridad depende del ajuste mutuo, competencia del núcleo y reuniones diarias en campo.","handyEquivalent":"Atenea (Cultura de la Tarea)"},{"id":"misionera","name":"Misionera (1983)","keyPart":"Ideología (6.ª parte)","mechanism":"Estandarización de normas","example":"Organizaciones guiadas por una misión y creencias fuertemente internalizadas.","sstDesign":"La seguridad opera como valor ético compartido e interdependiente donde el grupo corrige desviaciones espontáneamente.","handyEquivalent":"Clan / Misión compartida"}],"handy":[{"god":"Zeus","type":"Cultura del Poder","metaphor":"Telaraña centrada en una figura dominante","strength":"Comunicación rápida, informal y decisiones ágiles en pymes.","risk":"Dependencia absoluta del centro; dificultad al crecer por encima de 50-100 personas.","sstTip":"Lograr compromiso visible del dueño; si el dueño ignora la seguridad, nadie la cumple."},{"god":"Apolo","type":"Cultura del Rol","metaphor":"Templo griego funcional sostenido por columnas","strength":"Orden lógico, previsibilidad, reglas claras y procedimientos estables.","risk":"Rigidez burocrática y lentitud ante cambios del entorno.","sstTip":"Asegurar que los procedimientos no se queden en papel y que SST tenga autoridad real en el organigrama."},{"god":"Atenea","type":"Cultura de la Tarea","metaphor":"Red matricial de equipos por proyecto","strength":"Adaptabilidad, enfoque en resultados y talento al servicio del problema.","risk":"Desintegración al terminar el proyecto y dificultad para mantener disciplina rutinaria.","sstTip":"No imponer mecanismos rígidos de Apolo; trabajar con equipos multidisciplinarios y ajuste mutuo."},{"god":"Dioniso","type":"Cultura de la Persona","metaphor":"Constelación de estrellas autónomas","strength":"Alta especialización profesional (bufetes, consultoras, cooperativas).","risk":"Difícil coordinación («gobernanza de gatos») cuando se exigen normas colectivas.","sstTip":"Apelar a la evidencia técnica, autonomía responsable y estándares profesionales entre pares."}],"conflicts":[{"id":"competir","tkiName":"Competir","rahimName":"Dominante","assertiveness":"Alta","cooperation":"Baja","whenToUse":"Emergencias, decisiones críticas impopulares o defensa de principios no negociables.","sstExample":"Detener inmediatamente una máquina sin guarda o una tarea en altura sin arnés ante peligro inminente."},{"id":"colaborar","tkiName":"Colaborar","rahimName":"Integrador","assertiveness":"Alta","cooperation":"Alta","whenToUse":"Cuando ambos intereses son demasiado importantes para ceder y se busca compromiso real.","sstExample":"Diseñar participativamente una regla de oro del turno o rediseñar un puesto entre producción y SST."},{"id":"comprometerse","tkiName":"Comprometerse","rahimName":"Compromiso","assertiveness":"Media","cooperation":"Media","whenToUse":"Metas de importancia moderada con restricción de tiempo o poderes equilibrados.","sstExample":"Acordar un cronograma escalonado de mantenimiento preventivo sin sacrificar protecciones críticas."},{"id":"evitar","tkiName":"Evitar","rahimName":"Evitador","assertiveness":"Baja","cooperation":"Baja","whenToUse":"Asuntos triviales, cuando conviene enfriar ánimos o recabar más datos antes de decidir.","sstExample":"Evitar discusiones personales menores sobre preferencias estéticas que no afectan la seguridad."},{"id":"acomodarse","tkiName":"Acomodarse","rahimName":"Complaciente","assertiveness":"Baja","cooperation":"Alta","whenToUse":"Cuando el otro tiene mejor solución técnica o preservar la relación es prioritario.","sstExample":"Aceptar el horario de capacitación sugerido por el equipo de turno para facilitar su asistencia."}],"socNodes":[{"id":"maria","label":"María (Líder)","roleTag":"Estrella sociométrica","degree":7,"x":430,"y":155,"kind":"leader","note":"Centralidad de grado C'd = 7/11 = 0,636 (64% de la sección). Punto de arranque obligatorio para difundir la doble verificación en máquinas de corte."},{"id":"op1","label":"Ana","roleTag":"Subgrupo A","degree":4,"x":400,"y":80,"kind":"normal","note":"Conectada directamente con María y el núcleo superior del turno."},{"id":"op2","label":"Rosa","roleTag":"Puente interno","degree":4,"x":335,"y":45,"kind":"normal","note":"Conecta el subgrupo de corte principal con operarias de apoyo."},{"id":"op3","label":"Lucía","roleTag":"Subgrupo A","degree":4,"x":255,"y":35,"kind":"normal","note":"Alta visibilidad en la zona de tendido y corte."},{"id":"op4","label":"Elena","roleTag":"Subgrupo B","degree":3,"x":175,"y":55,"kind":"normal","note":"Enlace hacia las operarias más nuevas del área."},{"id":"op5","label":"Carmen","roleTag":"Subgrupo B","degree":3,"x":115,"y":100,"kind":"normal","note":"Conectada con Elena, Lucía y la periferia oeste."},{"id":"op6","label":"Sofía","roleTag":"Subgrupo B","degree":3,"x":90,"y":165,"kind":"normal","note":"Mantiene comunicación con María y compañeras de mesa."},{"id":"op7","label":"Paty","roleTag":"Enlace sur","degree":2,"x":395,"y":230,"kind":"normal","note":"Lazo directo con María y Sofía."},{"id":"op8","label":"Diana","roleTag":"Enlace sur","degree":2,"x":175,"y":270,"kind":"normal","note":"Conectada a través de Rosa y María."},{"id":"op9","label":"Vero","roleTag":"Enlace sur","degree":2,"x":255,"y":280,"kind":"normal","note":"Vínculo con Ana y el grupo norte."},{"id":"ais1","label":"Aislada 1 (Karla)","roleTag":"Aislada (grado 1)","degree":1,"x":115,"y":225,"kind":"isolated","note":"Grado 1 (C'd = 0,091). Riesgo operativo alto: nadie la observa ni pide ayuda en tareas de corte. Requiere compañera fija asignada."},{"id":"ais2","label":"Aislada 2 (Inés)","roleTag":"Aislada (grado 1)","degree":1,"x":340,"y":270,"kind":"isolated","note":"Grado 1 (C'd = 0,091). Vínculo único; prioridad de integración en pareja de seguridad y sesiones de decisión grupal."}],"socEdges":[["maria","op1"],["maria","op2"],["maria","op3"],["maria","op5"],["maria","op6"],["maria","op7"],["maria","op8"],["op1","op2"],["op1","op3"],["op1","op9"],["op2","op8"],["op2","ais2"],["op3","op4"],["op3","op9"],["op4","op5"],["op4","op6"],["op5","ais1"]],"hofstede":[{"code":"PDI","name":"Distancia de Poder","ecuador":78,"usa":40,"japan":54,"sstImplication":"PDI 78 (muy alta): el trabajador tiende a no contradecir al supervisor aunque vea una condición insegura. La jerarquía aceptada silencia alertas si no hay seguridad psicológica."},{"code":"IDV","name":"Individualismo","ecuador":8,"usa":91,"japan":46,"sstImplication":"IDV 8 en dataset clásico (24 actual): país altamente colectivista. El grupo de pares es la palanca más poderosa: el cuidado mutuo interdependiente (Bradley) es culturalmente natural."},{"code":"MAS","name":"Motivación al Logro (MAS)","ecuador":63,"usa":62,"japan":95,"sstImplication":"MAS 63: orientación relevante al logro y reconocimiento; alinear metas e incentivos con seguridad (no solo con volumen) evita el conflicto de rol."},{"code":"UAI","name":"Evitación de Incertidumbre","ecuador":67,"usa":46,"japan":92,"sstImplication":"UAI 67: la ambigüedad genera ansiedad y se prefieren reglas claras. Al mover cultura de Jerarquía a Clan, no se debe destruir la disciplina de procedimientos escritos."},{"code":"LTO","name":"Orientación a Largo Plazo","ecuador":24,"usa":26,"japan":88,"sstImplication":"LTO 24: fuerte foco en resultados inmediatos. Exige mostrar victorias rápidas medibles (eNPS, Q12, ahorros de rotación) para sostener el apoyo directivo al cambio cultural."}],"bradley":[{"stage":1,"name":"1. Reactiva","motto":"«Los accidentes ocurren; eso les pasa a otros»","driver":"Instinto natural. La seguridad solo importa después de que ocurre una lesión grave.","incidentTrend":"Tasa de incidentes muy alta e impredecible.","ecuadorBridge":"Ausencia de procedimientos claros agrava la ansiedad (UAI 67) y normaliza atajos."},{"stage":2,"name":"2. Dependiente","motto":"«La organización cuida; cumplo si me vigilan»","driver":"Supervisión, reglas impuestas y temor al castigo (Teoría X de McGregor). El supervisor es dueño de la seguridad.","incidentTrend":"Descenso inicial que se estanca en meseta cuando falta el supervisor.","ecuadorBridge":"Estado actual típico de Amanecer (OCAI Jerarquía 42 + PDI 78): la gente obedece pero calla riesgos."},{"stage":3,"name":"3. Independiente","motto":"«Yo me cuido por convicción propia»","driver":"Conocimiento técnico, práctica personal, internalización y autorresponsabilidad.","incidentTrend":"Reducción sostenida de incidentes propios, pero aún hay riesgo en tareas compartidas.","ecuadorBridge":"Se fortalece con claridad de rol (escala Rizzo), capacitación práctica y reglas claras (UAI 67)."},{"stage":4,"name":"4. Interdependiente","motto":"«Nos cuidamos entre todos»","driver":"Equipos con norma injuntiva protectora (Cialdini), seguridad psicológica (Edmondson) y cultura justa (Reason).","incidentTrend":"Tendencia sostenida hacia cero lesiones (meta IF \u003c 1).","ecuadorBridge":"Aprovecha directamente el colectivismo ecuatoriano (IDV 8-24) superando la barrera del PDI 78 mediante liderazgo de servicio."}],"glossary":[{"term":"Sistema abierto","definition":"Sistema que intercambia energía y materia con su entorno, se mantiene en estado estable y puede crecer en orden (entropía negativa) (Bertalanffy, 1968).","chapter":"Cap. 1"},{"term":"Equifinalidad","definition":"Propiedad de los sistemas abiertos: el mismo estado final puede alcanzarse desde condiciones iniciales distintas y por caminos distintos.","chapter":"Cap. 1"},{"term":"Rol","definition":"La expresión dinámica del estatus; la unidad básica del sistema social (Linton, 1936; Boulding, 1956).","chapter":"Cap. 3"},{"term":"Conjunto de roles (role-set)","definition":"El conjunto de contrapartes que fijan expectativas sobre quien ocupa una posición (Merton, 1957).","chapter":"Cap. 3"},{"term":"Episodio de rol","definition":"Ciclo de envío de rol, respuesta de la persona focal y efecto sobre los emisores (Kahn et al., 1964).","chapter":"Cap. 3"},{"term":"Conflicto de rol","definition":"Percepción de expectativas incompatibles o difícilmente cumplibles a la vez; se mide con la escala de Rizzo et al. (1970).","chapter":"Cap. 3"},{"term":"Ambigüedad de rol","definition":"Indefinición sobre la conducta esperada en el rol; predictora de tensión y de intención de abandono.","chapter":"Cap. 3"},{"term":"Norma social","definition":"Regla compartida que define la conducta aceptable; se forma por información social ante la ambigüedad (Sherif, 1936).","chapter":"Cap. 4"},{"term":"Norma descriptiva / injuntiva","definition":"Lo que comúnmente se hace / lo que comúnmente se aprueba; solo guían cuando están salientes (Cialdini et al., 1990).","chapter":"Cap. 4"},{"term":"Conformidad","definition":"Ajuste de la conducta o el juicio a la presión del grupo; promedio de un tercio de respuestas en Asch (1956).","chapter":"Cap. 4"},{"term":"Cohesión","definition":"Fuerza de los vínculos del grupo; amplifica la norma dominante, favorable o desfavorable (Schachter, 1951).","chapter":"Cap. 4"},{"term":"Estructura informal","definition":"Red espontánea de relaciones y normas que opera junto a la formal y es necesaria para su funcionamiento (Barnard, 1938).","chapter":"Cap. 5"},{"term":"Sistema sociotécnico","definition":"Los subsistemas técnico y social deben optimizarse conjuntamente (Trist y Bamforth, 1951).","chapter":"Cap. 1"},{"term":"Configuración estructural","definition":"Predominio de una parte y un mecanismo de coordinación: empresarial, maquinal, profesional, divisional, adhocracia, misionera (Mintzberg, 1979-1983).","chapter":"Cap. 5"},{"term":"Centralidad de grado / intermediación / cercanía","definition":"Métricas de red: conexión directa, control del flujo y rapidez de acceso (Freeman; Wasserman y Faust).","chapter":"Cap. 6"},{"term":"Lazo débil / agujero estructural","definition":"El puente entre círculos que aporta información novedosa (Granovetter, 1973); la separación entre contactos no redundantes que el intermediario conecta (Burt, 1992).","chapter":"Cap. 6"},{"term":"Cultura organizacional","definition":"Patrón de supuestos básicos compartidos que define percibir, pensar y sentir (Schein, 1985).","chapter":"Cap. 7"},{"term":"OCAI","definition":"Instrumento de Cameron y Quinn (1999): seis preguntas, 100 puntos entre clan, adhocracia, mercado y jerarquía; actual vs deseada.","chapter":"Cap. 7"},{"term":"Distancia de poder (PDI)","definition":"Dimensión de Hofstede: aceptación de la desigualdad jerárquica; Ecuador 78 (dataset clásico).","chapter":"Cap. 7"},{"term":"Cultura de seguridad","definition":"Conjunto de características y actitudes que dan a la seguridad la atención prioritaria que merece (OIEA, INSAG-4, 1991).","chapter":"Cap. 8"},{"term":"Cultura informada","definition":"Cultura de seguridad basada en reporte justo, flexibilidad y aprendizaje (Reason, 1997).","chapter":"Cap. 8"},{"term":"Seguridad psicológica","definition":"Creencia compartida de que el equipo es seguro para el riesgo interpersonal: admitir error, pedir ayuda, disentir (Edmondson, 1999).","chapter":"Cap. 8"},{"term":"Engagement / Q12","definition":"Conexión emocional y funcional del empleado con el trabajo, medida con 12 ítems (Gallup); cuartil superior: −63 % incidentes, −78 % ausentismo.","chapter":"Cap. 6 / 8"},{"term":"eNPS","definition":"% promotores (9-10) − % detractores (0-6) en la pregunta de recomendación como lugar de trabajo.","chapter":"Cap. 11"},{"term":"Normalización de la desviación","definition":"Institucionalización del atajo como «la manera real de trabajar» al repetirse sin catástrofe (Vaughan, 1996).","chapter":"Cap. 4"},{"term":"Tasa de rotación","definition":"Bajas del período / plantel promedio × 100; su costo de reemplazo: 0,5-2,0 salarios anuales (Gallup).","chapter":"Cap. 11"}],"quiz":[{"id":1,"question":"Según Boulding (1956), la unidad básica de una organización social (nivel VIII de su jerarquía) es:","options":["La persona","El rol","La tarea","El departamento"],"correctIndex":1,"explanation":"Boulding señala que la unidad del nivel VIII no es la persona completa sino el ROL: la parte de la persona que concierne a la organización, unida por canales de comunicación.","reference":"Cap. 1.2 (Pág. 4) · Clave oficial: b"},{"id":2,"question":"La propiedad por la que un sistema abierto alcanza el mismo estado final desde condiciones iniciales distintas se llama:","options":["Homeostasis","Entropía negativa","Equifinalidad","Diferenciación"],"correctIndex":2,"explanation":"Bertalanffy (1968) define la equifinalidad como la capacidad de un sistema abierto de llegar al mismo resultado final desde diferentes estados iniciales y por distintos caminos.","reference":"Cap. 1.1 (Pág. 3) · Clave oficial: c"},{"id":3,"question":"En el experimento de Asch, con un solo aliado que responde correctamente, la conformidad:","options":["No cambia","Se duplica","Cae drásticamente (~5 %)","Desaparece por completo"],"correctIndex":2,"explanation":"Basta un único disidente o aliado que objetive la respuesta correcta para que la conformidad caiga de ~32-37 % a alrededor del 5 %.","reference":"Cap. 4.2 (Pág. 11) · Clave oficial: c"},{"id":4,"question":"La matriz cohesión × normas indica que un grupo muy cohesivo con normas desfavorables:","options":["Produce al máximo","Produce al nivel del estándar","Restringe producción y defiende el atajo","Se disuelve"],"correctIndex":2,"explanation":"Según Schachter (1951) y la evidencia de Hawthorne (Bank Wiring Room), la cohesión amplifica la norma dominante: si es desfavorable, restringe producción y protege atajos.","reference":"Cap. 4.4 (Pág. 12) · Clave oficial: c"},{"id":5,"question":"En el estudio de Lewin sobre cambio de hábitos alimenticios, la decisión de grupo rindió frente a la conferencia:","options":["Igual","Al doble","Cinco veces más (52 % vs 10 %)","Menos, por la presión social"],"correctIndex":2,"explanation":"En el estudio de Lewin (1943), sirvieron vísceras el 52 % (23 de 44) del grupo con decisión participativa frente al 10 % (4 de 41) de quienes solo escucharon la charla.","reference":"Cap. 4.5 (Pág. 12) · Clave oficial: c"},{"id":6,"question":"La escala de Rizzo, House y Lirtzman (1970) mide:","options":["Clima y satisfacción","Conflicto y ambigüedad de rol","Cohesión grupal","Centralidad de red"],"correctIndex":1,"explanation":"Es el instrumento psicométrico estándar con 6 ítems de claridad/ambigüedad de rol (máx. 42 pts) y 8 ítems de conflicto de rol (máx. 56 pts) en escala Likert de 7 puntos.","reference":"Cap. 3.3 (Pág. 10) · Clave oficial: b"},{"id":7,"question":"El subsistema organizacional que coordina los demás, resuelve conflictos y media con el entorno es el:","options":["Técnico","De mantenimiento","Adaptativo","Gerencial"],"correctIndex":3,"explanation":"En el modelo de cinco subsistemas de Katz y Kahn (1978), el subsistema gerencial coordina el resto de subsistemas, arbitra conflictos entre niveles y media con el entorno.","reference":"Cap. 1.3 (Pág. 5) · Clave oficial: d"},{"id":8,"question":"En Hofstede, la puntuación de Ecuador en distancia de poder (dataset clásico) es:","options":["24","54","78","91"],"correctIndex":2,"explanation":"Ecuador registra PDI = 78 (una de las distancias de poder más altas del mundo), frente a 40 de Estados Unidos y 54 de Japón.","reference":"Cap. 7.4 (Pág. 20) · Clave oficial: c"},{"id":9,"question":"El nivel más profundo de la cultura en el modelo de Schein corresponde a:","options":["Los artefactos","Los valores declarados","Los supuestos básicos","Los rituales"],"correctIndex":2,"explanation":"Los supuestos básicos compartidos representan lo que el grupo da realmente por sentado; cuando contradicen los carteles (artefactos) o políticas (valores declarados), los supuestos ganan.","reference":"Cap. 7.1 (Pág. 18) · Clave oficial: c"},{"id":10,"question":"Según el meta-análisis Q12 de Gallup (11.ª ed., 2024), las unidades del cuartil superior de engagement registran, frente a las del inferior:","options":["40 % menos incidentes","63 % menos incidentes","78 % menos incidentes","23 % menos incidentes"],"correctIndex":1,"explanation":"El undécimo meta-análisis Q12 (2024) sobre 183.806 unidades reporta 63 % menos incidentes de seguridad y 78 % menos ausentismo en el cuartil superior de engagement.","reference":"Cap. 6.5 y 8.6 (Pág. 17 y 23) · Clave oficial: b"}],"rubric":[{"id":"teoria","name":"1. Uso correcto de la teoría","criteria0":"Sin autores ni conceptos de la unidad o aplicados erróneamente.","criteria1":"Cita autores (Mintzberg, Schein, Lewin) de forma descriptiva sin articularlos.","criteria2":"Aplica con rigor Mintzberg, Handy, Kahn, Rizzo, Lewin, Schein, Cialdini, Bradley y Gallup."},{"id":"calculo","name":"2. Cálculo sin errores y con unidades","criteria0":"Cálculos ausentes o con errores graves en rotación, ahorros o índices.","criteria1":"Fórmulas planteadas con resultados parciales o sin unidades claras (USD, %, HH).","criteria2":"Cálculos verificados paso a paso (33 bajas = USD 138,6k–554,4k; ahorro a 12% = USD 46,2k–184,8k; IF \u003c 1)."},{"id":"coherencia","name":"3. Coherencia sistémica","criteria0":"Trata roles, normas, estructura y relaciones como elementos aislados.","criteria1":"Conecta 2 o 3 componentes sin vincularlos con la cultura ni la seguridad.","criteria2":"Integra los 4 componentes (roles, normas, estructura, relaciones) con el cambio cultural y SST."},{"id":"viabilidad","name":"4. Viabilidad y costo (Caso de negocio)","criteria0":"Propuestas genéricas sin presupuesto ni análisis costo-beneficio.","criteria1":"Estima presupuesto anual sin compararlo con ahorros de rotación/siniestralidad.","criteria2":"Demuestra valor presente positivo comparando programa (USD 25k–35k) frente a ahorros verificados."},{"id":"plan","name":"5. Plan con responsables y plazos","criteria0":"Actividades sin responsables, sin cronograma ni indicadores de seguimiento.","criteria1":"Incluye plazos generales pero faltan responsables concretos o metas medibles.","criteria2":"Plan escalonado a 2 años con actividades, teoría, responsables, plazos y KPIs verificables."},{"id":"calidad","name":"6. Calidad del informe","criteria0":"Redacción incompleta, desordenada y sin evidencias del expediente.","criteria1":"Estructura comprensible pero faltan datos del expediente Amanecer.","criteria2":"Informe claro, estructurado, basado en evidencia cuantitativa y listo para el directorio."}],"initialCase":{"studentName":"","courseGroup":"","submissionDate":"2026-12-04","f1MintzbergConfig":"","f1HandyCulture":"","f1StructuralConflictAnalysis":"","f1ReportingLineProposal":"","f1RolesMatrix":[{"role":"Gerente General","expectationsReceived":"","detectedConflictOrAmbiguity":"","structuralFix":""},{"role":"Jefe de Producción","expectationsReceived":"","detectedConflictOrAmbiguity":"","structuralFix":""},{"role":"Técnico SST (medio tiempo)","expectationsReceived":"","detectedConflictOrAmbiguity":"","structuralFix":""},{"role":"Supervisores de turno","expectationsReceived":"","detectedConflictOrAmbiguity":"","structuralFix":""},{"role":"Comité Paritario","expectationsReceived":"","detectedConflictOrAmbiguity":"","structuralFix":""},{"role":"Trabajadores (Corte/Confección)","expectationsReceived":"","detectedConflictOrAmbiguity":"","structuralFix":""}],"f1RizzoPlan":"","f2OcaiBreachInterpretation":"","f2LewinGroupDecisions":"","f2ScheinEmbeddingMechanisms":"","f2BradleyAndHofstedePlan":"","f3SociogramStartNode":"","f3IsolatedProtectionPlan":"","f3CialdiniMessages":"","f3DeviancePrevention":"","f4CurrentTurnoverCostCalc":"","f4TargetSavingsCalc":"","f4GallupRoiBusinessCase":"","f4ActionPlan":[{"activity":"","theoryBasis":"Mintzberg / Kahn / Rizzo","responsible":"Gerencia General","deadline":"2026-06-30","kpi":""},{"activity":"","theoryBasis":"OCAI / Lewin / Schein / Bradley","responsible":"Talento Humano + SST","deadline":"2026-12-15","kpi":""},{"activity":"","theoryBasis":"Moreno / Cialdini / Gallup Q12","responsible":"Jefes de área + Comité Paritario","deadline":"2027-06-30","kpi":""}],"f4RubricScores":{"teoria":1,"calculo":1,"coherencia":1,"viabilidad":1,"plan":1,"calidad":1},"f4ExecutiveConclusion":""},"exampleCase":{"studentName":"Estudiante Modelo — Ingeniería Industrial / SST","courseGroup":"Cuarto Semestre · Paralelo A (UPSE)","submissionDate":"2026-12-04","f1MintzbergConfig":"Burocracia maquinal en proceso con cumbre empresarial simple (mecanismo efectivo: supervisión directa)","f1HandyCulture":"Apolo (Cultura del Rol en planta) combinada con Zeus (Cultura del Poder en la cumbre del dueño)","f1StructuralConflictAnalysis":"El técnico de SST a medio tiempo reporta directamente al Jefe de Producción, cuyo desempeño y bono dependen del volumen producido. Esto produce un conflicto de rol estructural (Kahn, 1964): producción presiona velocidad mientras SST exige verificar permisos y detener máquinas inseguras. Según Jackson y Schuler (1985), este conflicto eleva la tensión (r = 0,47), reduce la satisfacción (r = −0,48) y dispara la intención de abandono (r = 0,34).","f1ReportingLineProposal":"Reubicar al Técnico SST (ampliado a tiempo completo) como staff con reporte directo a la Gerencia General y línea de coordinación funcional con el Comité Paritario, otorgándole autoridad formal para detener tareas ante riesgo inminente (modo Competir de Thomas-Kilmann).","f1RolesMatrix":[{"role":"Gerente General","expectationsReceived":"Rentabilidad, cumplimiento legal y liderazgo visible en seguridad.","detectedConflictOrAmbiguity":"Declara «somos una familia» pero decide todo centralizadamente (Zeus) y no mide SST.","structuralFix":"Incluir IF, IG, Q12 y eNPS en el tablero gerencial semanal (mecanismo primario de Schein)."},{"role":"Jefe de Producción","expectationsReceived":"Cumplir cuotas de corte/confección sin incidentes.","detectedConflictOrAmbiguity":"Conflicto entre volumen y tiempos de parada preventiva al supervisar a SST.","structuralFix":"Separar línea jerárquica de SST y vincular 25 % de su evaluación a seguridad y Q12."},{"role":"Técnico SST (medio tiempo)","expectationsReceived":"Agilizar permisos (producción) vs. endurecer controles (Comité Paritario / Ministerio).","detectedConflictOrAmbiguity":"Conflicto de rol estructural agudo y falta de autoridad para detener tareas.","structuralFix":"Pasar a tiempo completo bajo Gerencia General con autoridad expresa sobre permisos críticos."},{"role":"Supervisores de turno","expectationsReceived":"Vigilar disciplina, resolver fallas y acompañar a 180 operarios.","detectedConflictOrAmbiguity":"Ambigüedad sobre su rol como formadores/facilitadores vs. capataces de control.","structuralFix":"Formar en liderazgo de servicio y conversación Q12 (los jefes explican 70 % del engagement)."},{"role":"Comité Paritario","expectationsReceived":"Representar trabajadores e inspeccionar condiciones de riesgo.","detectedConflictOrAmbiguity":"Ambigüedad operativa y escaso seguimiento a recomendaciones.","structuralFix":"Reuniones mensuales con acta vinculante y acceso directo al tablero del expediente social."},{"role":"Trabajadores (Corte/Confección)","expectationsReceived":"Cumplir estándares de producción y reportar condiciones inseguras.","detectedConflictOrAmbiguity":"Temor a represalias al reportar (PDI 78) y Q12 bajo en Corte (3,1) y Confección (3,3).","structuralFix":"Garantizar cultura justa sin castigo al error honesto y participación en rediseño de puestos."}],"f1RizzoPlan":"Aplicar la escala de Rizzo, House y Lirtzman (1970) —6 ítems de claridad (máx. 42) y 8 de conflicto (máx. 56) en escala Likert 1–7— como línea base en el mes 1 (especialmente en Corte y Confección) y re-evaluar a los 6 y 12 meses para verificar reducción del estrés de rol.","f2OcaiBreachInterpretation":"La cultura actual es Jerarquía (42/100) y Mercado (26/100), mientras la deseada pide Clan (36/100, brecha +18) y Adhocracia (22/100, brecha +8), con una caída deseada de −18 en Jerarquía. Meta realista a 2 años: mover 8–10 puntos totales (Jerarquía 42 → ~32; Clan 18 → ~28) sin destruir la disciplina procedimental que requiere Ecuador (UAI 67).","f2LewinGroupDecisions":"Sustituir charlas magistrales unilaterales por talleres de decisión grupal por turno (Lewin, 1943: 52 % vs. 10 % de efectividad; Coch y French, 1948: 0 % abandono en rediseño participativo) para co-crear las reglas de oro de corte y confección.","f2ScheinEmbeddingMechanisms":"Activar mecanismos primarios de Schein: (1) qué mide el gerente (abrir reuniones con incidentes y Q12 antes que producción); (2) reacción ante casi-accidentes (agradecer el reporte bajo cultura justa de Reason); (3) criterios de reconocimiento y promoción ligados a conducta segura.","f2BradleyAndHofstedePlan":"Transitar en la Curva de Bradley de Dependiente (cumplimiento solo bajo vigilancia) a Independiente e Interdependiente aprovechando el colectivismo ecuatoriano (IDV 8–24) mediante cuidado mutuo entre pares, neutralizando la distancia de poder (PDI 78) con seguridad psicológica (Edmondson) y conservando protocolos escritos claros (UAI 67).","f3SociogramStartNode":"Iniciar la difusión de la doble verificación en máquinas de corte con María (estrella sociométrica, grado 7, centralidad C'd = 7/11 = 0,636; conectada con el 64 % de la sección) y con las operarias puente de grado 4 (Ana, Rosa y Lucía) para maximizar alcance en la red de densidad D = 0,258.","f3IsolatedProtectionPlan":"Intervenir prioritariamente con las dos trabajadoras aisladas de grado 1 (C'd = 0,091): asignarles compañera fija de verificación cruzada (sistema buddy), incluirlas en las sesiones de decisión grupal de Lewin y realizar seguimiento semanal por el supervisor para eliminar el riesgo de trabajar sin respaldo.","f3CialdiniMessages":"Eliminar carteles con norma descriptiva negativa («muchos se cortan por no verificar»). Sustituir por comunicación focalizada en norma injuntiva («En Corte nos cuidamos: nadie enciende la cuchilla sin doble verificación») y norma descriptiva positiva verificada («El 92 % del turno completó su doble verificación esta semana»).","f3DeviancePrevention":"Auditar semanalmente la brecha entre la norma oficial y la norma real del turno para frenar la normalización de la desviación (Vaughan, 1996), premiando el reporte temprano de atajos o fallas de guarda bajo cultura informada de Reason.","f4CurrentTurnoverCostCalc":"Tasa actual 2025 = 33 / 180 × 100 = 18,3 % (sobre promedio Deloitte Ecuador 14,5 %). Salario anual promedio = USD 700 × 12 = USD 8.400. Costo de reemplazo (0,5 a 2,0 salarios anuales, Gallup) = 33 × USD 8.400 × (0,5 a 2,0) = USD 138.600 a USD 554.400 anuales.","f4TargetSavingsCalc":"Ahorro al bajar rotación de 18,3 % a 12,0 %: (18,3 % − 12,0 %) × 180 = 11,34 ≈ 11 bajas evitadas al año. Ahorro directo anual = 11 × USD 8.400 × (0,5 a 2,0) = USD 46.200 (escenario conservador) hasta USD 184.800 (escenario alto).","f4GallupRoiBusinessCase":"Inversión del plan anual del sistema social (encuesta Q12, formación de supervisores, sistema de reporte justo y 40 h de facilitación): USD 25.000–35.000. Solo el ahorro conservador por rotación (USD 46.200) ya paga el programa completo en el primer año. Adicionalmente, mover equipos al cuartil superior Q12 reduce incidentes en −63 % (llevando IF de 2,22 a \u003c 1 y días de cargo de 96 a \u003c 36) y ausentismo en −78 %, elevando el eNPS de −14,8 a territorio positivo (\u003e +10).","f4ActionPlan":[{"activity":"Reubicar Técnico SST bajo Gerencia + aplicar línea base Escala Rizzo y Q12","theoryBasis":"Mintzberg / Kahn / Rizzo (1970)","responsible":"Gerencia General y TH","deadline":"2026-06-30","kpi":"Reporte SST directo + 100% encuesta Rizzo/Q12"},{"activity":"Talleres de decisión grupal en Corte/Confección + difusión con María (grado 7) y parejas para aisladas","theoryBasis":"Lewin / Moreno / Cialdini / Reason","responsible":"Técnico SST + Comité Paritario","deadline":"2026-12-15","kpi":"Q12 Corte ≥ 3,8 · 100% doble verificación · IF \u003c 1,5"},{"activity":"Re-medición OCAI, eNPS y rotación + consolidación de cultura interdependiente","theoryBasis":"OCAI / Schein / Curva de Bradley / Gallup","responsible":"Gerencia + Supervisores","deadline":"2027-06-30","kpi":"Rotación ≤ 12% · eNPS \u003e +5 · Clan ~28 / Jerarquía ~32"}],"f4RubricScores":{"teoria":2,"calculo":2,"coherencia":2,"viabilidad":2,"plan":2,"calidad":2},"f4ExecutiveConclusion":"El sistema social de Confecciones Amanecer no es un complemento «blando» sino la infraestructura que determina su rotación (18,3 %), su desconexión (eNPS −14,8) y su siniestralidad (IF 2,22). Corregir la línea de reporte de SST, activar decisiones de grupo con los líderes informales del sociograma y gestionar el engagement Q12 con una inversión de USD 25.000–35.000 genera ahorros mínimos de USD 46.200 anuales y sienta una cultura de seguridad interdependiente sostenible."}};
+  const STORAGE_KEY = 'unidad3_sistema_social_amanecer_4fases_standalone_v1';
+  const VALID_TABS = ['resumen', 'roles-normas', 'estructuras-relaciones', 'cultura-seguridad', 'calculadoras-quiz', 'caso-estudio'];
+
+  const state = {
+    tab: 'resumen',
+    phase: 1,
+    selectedRootId: DATA.roots[0].id,
+    rizzoClarity: 24,
+    rizzoConflict: 39,
+    schachterCell: 'alta-desfavorable',
+    cialdiniMode: 'injuntiva',
+    selectedMintzberg: DATA.mintzberg[1].id,
+    selectedConflict: DATA.conflicts[1].id,
+    selectedSocNode: 'maria',
+    selectedBradley: 2,
+    calc: {
+      ocaiActClan: 18, ocaiActAdh: 14, ocaiActMkt: 26, ocaiActJer: 42,
+      ocaiDesClan: 36, ocaiDesAdh: 22, ocaiDesMkt: 18, ocaiDesJer: 24,
+      socN: 12, socM: 17, socDeg: 7,
+      rotPlantel: 180, rotBajas: 33, rotSalario: 700, rotMetaPct: 12, rotMult: 1.0,
+      enpsProm: 38, enpsPas: 45, enpsDet: 59,
+      sstLesiones: 4, sstDias: 96, sstHH: 360000
+    },
+    glossaryQuery: '',
+    quizAnswers: {},
+    quizSubmitted: false,
+    studentCase: loadCase()
+  };
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function loadCase() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return Object.assign(clone(DATA.initialCase), JSON.parse(raw));
+    } catch (e) {}
+    return clone(DATA.initialCase);
+  }
+
+  function saveCase() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.studentCase)); } catch (e) {}
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function parseRoute() {
+    const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
+    if (!raw) return { tab: 'resumen', phase: 1 };
+    const segs = raw.split('/').filter(Boolean);
+    const tab = VALID_TABS.indexOf(segs[0]) >= 0 ? segs[0] : 'resumen';
+    let phase = 1;
+    if (tab === 'caso-estudio' && segs[1]) {
+      const m = segs[1].match(/^fase-([1-4])$/);
+      if (m) phase = Number(m[1]);
+    }
+    return { tab: tab, phase: phase };
+  }
+
+  function hashFor(tab, phase) {
+    return tab === 'caso-estudio' ? '#/caso-estudio/fase-' + (phase || 1) : '#/' + tab;
+  }
+
+  function navigate(tab, phase) {
+    state.tab = tab;
+    if (phase) state.phase = phase;
+    const h = hashFor(state.tab, state.phase);
+    if (window.location.hash !== h) {
+      window.location.hash = h;
+    } else {
+      render();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderNav() {
+    const nav = document.getElementById('mainNav');
+    nav.innerHTML = DATA.tabs.map(function(t) {
+      const active = state.tab === t.id ? ' active' : '';
+      return '<a href="' + hashFor(t.id, t.id === 'caso-estudio' ? state.phase : 1) + '" class="nav-link' + active + '" data-nav="' + t.id + '">' + esc(t.shortLabel) + '</a>';
+    }).join('');
+    const url = window.location.href.split('#')[0] + hashFor(state.tab, state.phase);
+    document.getElementById('currentUrlLabel').textContent = url;
+  }
+
+  function heroHtml(code, title, subtitle) {
+    return '<div class="hero">' +
+      '<span class="kicker">' + esc(code) + '</span>' +
+      '<h1>' + esc(title) + '</h1>' +
+      '<p>' + esc(subtitle) + '</p>' +
+    '</div>';
+  }
+
+  function renderOverview() {
+    const tabMeta = DATA.tabs[0];
+    return heroHtml(tabMeta.code, tabMeta.fullTitle, tabMeta.subtitle) +
+      '<div class="card card-rda">' +
+        '<h2>Resultados de Aprendizaje Clave (RdA)</h2>' +
+        '<ul style="margin:0;padding-left:20px;font-size:13.5px;color:#334155;">' +
+          '<li style="margin-bottom:6px;"><strong>3.1 Sistemas y Roles:</strong> Analiza la organización como sistema social abierto (Bertalanffy, Boulding, Katz y Kahn), el episodio de rol (Linton, Merton, Kahn, Rizzo) y el poder normativo grupal (Sherif, Asch, Cialdini, Tuckman, Lewin, Vaughan).</li>' +
+          '<li style="margin-bottom:6px;"><strong>3.2 Estructuras y Redes:</strong> Contrasta la estructura formal e informal (Barnard), configuraciones de Mintzberg, culturas de Handy, gestión del conflicto (Thomas-Kilmann / Rahim), sociometría (Moreno), Granovetter, Burt y Gallup Q12.</li>' +
+          '<li style="margin-bottom:6px;"><strong>3.3 Cultura y Seguridad:</strong> Evalúa niveles de Schein, perfil OCAI, dimensiones de Hofstede para Ecuador (PDI 78, IDV 8/24, UAI 67), curva de Bradley, cultura informada (Reason), seguridad psicológica (Edmondson) y motivación.</li>' +
+          '<li><strong>3.4 Cuantificación y Caso Integrador:</strong> Aplica las 5 fórmulas cuantitativas (OCAI, sociometría, rotación, eNPS, IF/IG) y resuelve en 4 fases el expediente de Confecciones Amanecer Cía. Ltda.</li>' +
+        '</ul>' +
+      '</div>' +
+
+      '<div class="grid grid-4" style="margin-bottom:16px;">' +
+        '<div class="kpi"><div class="kpi-val mono">Nivel VIII</div><div class="kpi-lbl">Boulding (1956) · Unidad básica = EL ROL</div></div>' +
+        '<div class="kpi"><div class="kpi-val mono">−63% / −78%</div><div class="kpi-lbl">Gallup Q12 (2024): incidentes y ausentismo</div></div>' +
+        '<div class="kpi"><div class="kpi-val mono">PDI 78 · IDV 8</div><div class="kpi-lbl">Hofstede Ecuador · Jerarquía y colectivismo</div></div>' +
+        '<div class="kpi"><div class="kpi-val mono">18,3% · −14,8</div><div class="kpi-lbl">Expediente Amanecer: rotación y eNPS</div></div>' +
+      '</div>' +
+
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3>3.1 Sistemas, Roles y Normas</h3><span class="badge">Cap. 1–4</span></div>' +
+          '<p class="muted">De la metáfora del reloj al sistema abierto sociotécnico (Trist y Bamforth), el conflicto/ambigüedad de rol (escala Rizzo) y la normalización de la desviación (Vaughan).</p>' +
+          '<button class="btn" data-nav="roles-normas">Abrir Sistemas y Roles →</button>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3>3.2 Estructuras y Relaciones</h3><span class="badge badge-emerald">Cap. 5–6</span></div>' +
+          '<p class="muted">Configuraciones de Mintzberg, culturas de Handy (Zeus, Apolo, Atenea, Dioniso), modos de conflicto, sociograma interactivo de Corte (n=12, m=17) y engagement Q12.</p>' +
+          '<button class="btn" data-nav="estructuras-relaciones">Abrir Estructuras y Redes →</button>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3>3.3 Cultura, SST y Motivación</h3><span class="badge badge-amber">Cap. 7–8</span></div>' +
+          '<p class="muted">Schein, OCAI (Actual vs Deseada en Amanecer), Hofstede Ecuador vs EE.UU./Japón, Curva de Bradley, cultura informada de Reason, seguridad psicológica y motivación.</p>' +
+          '<button class="btn" data-nav="cultura-seguridad">Abrir Cultura y SST →</button>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3>3.4 Fórmulas, Quiz y Caso 4 Fases</h3><span class="badge badge-red">Cap. 10–14</span></div>' +
+          '<p class="muted">Calculadoras interactivas del Cap. 11, glosario de 26 términos, autoevaluación oficial de 10 preguntas y taller completo en 4 fases sobre Confecciones Amanecer.</p>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button class="btn" data-nav="calculadoras-quiz">Fórmulas y Quiz →</button>' +
+            '<button class="btn btn-primary" data-nav="caso-estudio">Caso en 4 Fases →</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2>Mapa Sistémico Integrador (Capítulo 9)</h2>' +
+        '<p class="muted" style="margin-bottom:12px;">Secuencia causal que enlaza los cuatro componentes del sistema social con los resultados del expediente de Confecciones Amanecer:</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:700;">' +
+          '<span style="background:#eff6ff;color:#1e3a8a;padding:8px 12px;border-radius:8px;border:1px solid #bfdbfe;">1. Entorno + Cultura Nacional (PDI 78, IDV 8, UAI 67)</span>' +
+          '<span>→</span>' +
+          '<span style="background:#f8fafc;color:#0f172a;padding:8px 12px;border-radius:8px;border:1px solid #cbd5e1;">2. Estructura Formal/Informal (Mintzberg + Handy)</span>' +
+          '<span>→</span>' +
+          '<span style="background:#fffbeb;color:#92400e;padding:8px 12px;border-radius:8px;border:1px solid #fde68a;">3. Roles (Rizzo) + Normas (Asch/Cialdini/Lewin)</span>' +
+          '<span>→</span>' +
+          '<span style="background:#ecfdf5;color:#065f46;padding:8px 12px;border-radius:8px;border:1px solid #a7f3d0;">4. Red Sociométrica (Moreno) + Engagement Q12</span>' +
+          '<span>→</span>' +
+          '<span style="background:#112240;color:#fff;padding:8px 12px;border-radius:8px;">5. Cultura (Schein/OCAI) + SST (Bradley/Reason) → IF, Rotación, eNPS</span>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2>Matriz Analítica Comparativa de Componentes del Sistema Social</h2>' +
+        '<div style="overflow-x:auto;"><table><thead><tr>' +
+          '<th>Componente</th><th>Autores Clave</th><th>Instrumento / Métrica</th><th>Evidencia en Confecciones Amanecer</th>' +
+        '</tr></thead><tbody>' +
+          '<tr><td><strong>Sistema abierto y subsistemas</strong></td><td>Bertalanffy, Boulding, Katz y Kahn, Trist y Bamforth</td><td>Nivel VIII (rol), 5 subsistemas, optimización sociotécnica</td><td>Planta textil (180 personas) con alta presión técnica y rezago en subsistema de mantenimiento.</td></tr>' +
+          '<tr><td><strong>Roles y estrés de rol</strong></td><td>Linton, Merton, Kahn, Rizzo (1970), Jackson y Schuler (1985)</td><td>Escala Rizzo (6 claridad / 8 conflicto, Likert 1–7)</td><td>Técnico SST (½ tiempo) reporta al Jefe de Producción → conflicto estructural agudo.</td></tr>' +
+          '<tr><td><strong>Normas y cambio grupal</strong></td><td>Sherif, Asch, Schachter, Cialdini, Tuckman, Lewin, Vaughan</td><td>Decisión grupal (52% vs 10%), norma injuntiva vs descriptiva</td><td>Atajos normalizados en corte y mensajes prescriptivos que no alteran la norma real del turno.</td></tr>' +
+          '<tr><td><strong>Estructuras y redes</strong></td><td>Barnard, Mintzberg, Handy, Moreno, Granovetter, Burt, Gallup</td><td>Sociograma (D = 0,258; C′d), Gallup Q12 (12 ítems)</td><td>María (grado 7, C′d = 0,636), 2 aisladas (grado 1), Q12 Corte = 3,1 y eNPS = −14,8.</td></tr>' +
+          '<tr><td><strong>Cultura y SST</strong></td><td>Schein, Cameron y Quinn (OCAI), Hofstede, Bradley, Reason, Edmondson</td><td>OCAI 100 pts, PDI/IDV/UAI, IF (2,22) e IG (53,3)</td><td>OCAI Jerarquía 42 vs Clan 18 (deseado Clan 36); 4 accidentes con pérdida de tiempo (96 días).</td></tr>' +
+        '</tbody></table></div>' +
+      '</div>';
+  }
+
+  function renderRolesNorms() {
+    const tabMeta = DATA.tabs[1];
+    const root = DATA.roots.find(function(r) { return r.id === state.selectedRootId; }) || DATA.roots[0];
+    const clarityPct = Math.round((state.rizzoClarity / 42) * 100);
+    const conflictPct = Math.round((state.rizzoConflict / 56) * 100);
+    const riskLevel = (state.rizzoConflict >= 36 || state.rizzoClarity <= 24) ? 'Alto estrés de rol (riesgo de tensión r=0,47 y abandono r=0,34)' :
+      (state.rizzoConflict >= 26 || state.rizzoClarity <= 31) ? 'Estrés moderado — requiere clarificación de expectativas' :
+      'Rol saludable — alta claridad y conflicto controlado';
+
+    const schMap = {
+      'alta-favorable': { title: 'Alta Cohesión × Norma Favorable', res: 'Máximo desempeño seguro: el grupo autorregula el cumplimiento y protege activamente al compañero (cultura interdependiente).' },
+      'baja-favorable': { title: 'Baja Cohesión × Norma Favorable', res: 'Desempeño moderado-positivo: los individuos cumplen de forma aislada, sin respaldo colectivo en turnos críticos.' },
+      'alta-desfavorable': { title: 'Alta Cohesión × Norma Desfavorable', res: 'Zona crítica (Bank Wiring Room / Vaughan): el grupo restringe producción y encubre atajos sancionando al disidente.' },
+      'baja-desfavorable': { title: 'Baja Cohesión × Norma Desfavorable', res: 'Desempeño bajo y disperso: desapego individual, ausentismo elevado y escaso compromiso con reglas.' }
+    };
+    const sch = schMap[state.schachterCell];
+
+    return heroHtml(tabMeta.code, tabMeta.fullTitle, tabMeta.subtitle) +
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<h2>Jerarquía de Sistemas de Boulding (1956)</h2>' +
+          '<p class="muted" style="margin-bottom:10px;">Las organizaciones sociales pertenecen al <strong>Nivel VIII</strong>, cuya unidad básica no es la persona sino el <strong>ROL</strong>.</p>' +
+          '<div style="display:flex;flex-direction:column;gap:6px;">' +
+            DATA.boulding.map(function(b) {
+              return '<div style="display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid ' + (b.highlight ? '#1d4ed8' : '#e2e8f0') + ';background:' + (b.highlight ? '#eff6ff' : '#fff') + ';">' +
+                '<span class="mono" style="font-weight:800;min-width:28px;color:' + (b.highlight ? '#1d4ed8' : '#64748b') + ';">' + esc(b.roman) + '</span>' +
+                '<div style="font-size:12.5px;"><strong>' + esc(b.name) + '</strong> (' + esc(b.example) + ')<div class="muted" style="font-size:12px;">' + esc(b.feature) + '</div></div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h2>Cinco Subsistemas de Katz y Kahn (1978)</h2>' +
+          '<p class="muted" style="margin-bottom:12px;">Un sistema abierto requiere equilibrio entre sus 5 subsistemas y optimización sociotécnica conjunta (Trist y Bamforth, 1951).</p>' +
+          DATA.subsystems.map(function(s) {
+            return '<div style="margin-bottom:12px;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;"><span>' + esc(s.name) + '</span><span class="mono muted">' + s.widthPct + '%</span></div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + s.widthPct + '%;"></div></div>' +
+              '<div style="font-size:12px;color:#475569;margin-top:4px;">' + esc(s.function) + ' <em>Planta:</em> ' + esc(s.plantExample) + '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2>Raíces Empíricas del Sistema Social (Capítulo 2)</h2>' +
+        '<div class="pill-tabs">' +
+          DATA.roots.map(function(r) {
+            return '<button type="button" class="pill-btn' + (r.id === root.id ? ' active' : '') + '" data-root="' + esc(r.id) + '">' + esc(r.author) + ' (' + esc(r.year) + ')</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;">' +
+          '<h3>' + esc(root.title) + '</h3>' +
+          '<p style="margin:6px 0;font-size:13.5px;"><strong>Idea central:</strong> ' + esc(root.coreIdea) + '</p>' +
+          '<p style="margin:6px 0;font-size:13.5px;"><strong>Evidencia / modelo:</strong> ' + esc(root.evidenceOrModel) + '</p>' +
+          '<p style="margin:6px 0;font-size:13.5px;color:#1e3a8a;"><strong>Implicación para SST y comportamiento laboral:</strong> ' + esc(root.safetyImplication) + '</p>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<h2>Simulador Escala Rizzo, House y Lirtzman (1970)</h2>' +
+          '<p class="muted" style="margin-bottom:12px;">6 ítems de claridad (máx. 42) y 8 de conflicto de rol (máx. 56) en escala Likert 1–7. Meta-análisis Jackson y Schuler (1985): conflicto → tensión (r = 0,47), satisfacción (r = −0,48), intención de abandono (r = 0,34).</p>' +
+          '<div style="margin-bottom:12px;">' +
+            '<label class="field-label">Claridad de rol (6–42 pts): <span class="mono">' + state.rizzoClarity + ' / 42 (' + clarityPct + '%)</span></label>' +
+            '<input type="range" min="6" max="42" value="' + state.rizzoClarity + '" id="rizzoClaritySlider" style="width:100%;" />' +
+          '</div>' +
+          '<div style="margin-bottom:12px;">' +
+            '<label class="field-label">Conflicto de rol (8–56 pts): <span class="mono">' + state.rizzoConflict + ' / 56 (' + conflictPct + '%)</span></label>' +
+            '<input type="range" min="8" max="56" value="' + state.rizzoConflict + '" id="rizzoConflictSlider" style="width:100%;" />' +
+          '</div>' +
+          '<div style="padding:12px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;font-weight:700;color:#1e3a8a;">' + esc(riskLevel) + '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h2>Poder Normativo: Asch, Schachter y Cialdini (Cap. 4)</h2>' +
+          '<p class="muted" style="margin-bottom:8px;"><strong>Conformidad (Asch, 1956):</strong> Sin aliado = 32–37% error por presión; con <strong>1 solo aliado</strong> cae a <strong>~5%</strong>. <strong>Decisión grupal (Lewin, 1943):</strong> 52% vs 10% en charla.</p>' +
+          '<label class="field-label" style="margin-top:8px;">Matriz Cohesión × Normas (Schachter, 1951):</label>' +
+          '<div class="pill-tabs">' +
+            [['alta-favorable','Alta × Favorable'],['baja-favorable','Baja × Favorable'],['alta-desfavorable','Alta × Desfavorable'],['baja-desfavorable','Baja × Desfavorable']].map(function(pair) {
+              return '<button type="button" class="pill-btn' + (state.schachterCell === pair[0] ? ' active' : '') + '" data-sch="' + pair[0] + '">' + pair[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="padding:10px 12px;border-radius:8px;background:#f8fafc;border:1px solid var(--border);font-size:12.5px;margin-bottom:12px;">' +
+            '<strong>' + esc(sch.title) + ':</strong> ' + esc(sch.res) +
+          '</div>' +
+          '<label class="field-label">Comparador de mensajes (Cialdini et al., 1990):</label>' +
+          '<div class="pill-tabs">' +
+            '<button type="button" class="pill-btn' + (state.cialdiniMode === 'negativa' ? ' active' : '') + '" data-cial="negativa">Descriptiva negativa (Error)</button>' +
+            '<button type="button" class="pill-btn' + (state.cialdiniMode === 'injuntiva' ? ' active' : '') + '" data-cial="injuntiva">Injuntiva + Descriptiva positiva (Correcto)</button>' +
+          '</div>' +
+          '<div style="padding:10px 12px;border-radius:8px;font-size:12.5px;border:1px solid ' + (state.cialdiniMode === 'injuntiva' ? '#a7f3d0' : '#fecaca') + ';background:' + (state.cialdiniMode === 'injuntiva' ? '#ecfdf5' : '#fef2f2') + ';">' +
+            (state.cialdiniMode === 'injuntiva'
+              ? '<strong>Mensaje recomendado:</strong> «En Corte nos cuidamos: nadie enciende la cuchilla sin doble verificación. El 92% del turno la completó esta semana.» (Activa norma injuntiva aprobada y prueba social positiva).'
+              : '<strong>Mensaje contraproducente:</strong> «Muchos operarios se cortan por saltarse la verificación.» (Normaliza la desviación al informar que la conducta insegura es frecuente).') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderStructuresRelations() {
+    const tabMeta = DATA.tabs[2];
+    const cfg = DATA.mintzberg.find(function(m) { return m.id === state.selectedMintzberg; }) || DATA.mintzberg[1];
+    const conf = DATA.conflicts.find(function(c) { return c.id === state.selectedConflict; }) || DATA.conflicts[1];
+    const selNode = DATA.socNodes.find(function(n) { return n.id === state.selectedSocNode; }) || DATA.socNodes[0];
+
+    const nodeMap = {};
+    DATA.socNodes.forEach(function(n) { nodeMap[n.id] = n; });
+
+    const svgEdges = DATA.socEdges.map(function(e) {
+      const a = nodeMap[e[0]], b = nodeMap[e[1]];
+      const hi = (e[0] === selNode.id || e[1] === selNode.id);
+      return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (hi ? '#1d4ed8' : '#cbd5e1') + '" stroke-width="' + (hi ? '2.6' : '1.4') + '" />';
+    }).join('');
+
+    const svgNodes = DATA.socNodes.map(function(n) {
+      const r = n.kind === 'leader' ? 19 : n.kind === 'isolated' ? 13 : 14;
+      const fill = n.kind === 'leader' ? '#1d4ed8' : n.kind === 'isolated' ? '#dc2626' : '#112240';
+      const stroke = n.id === selNode.id ? '#f59e0b' : '#ffffff';
+      return '<g data-soc="' + esc(n.id) + '" style="cursor:pointer;">' +
+        '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (n.id === selNode.id ? '3.5' : '2') + '" />' +
+        '<text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + n.degree + '</text>' +
+        '<text x="' + n.x + '" y="' + (n.y + r + 13) + '" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">' + esc(n.label.split(' ')[0]) + '</text>' +
+      '</g>';
+    }).join('');
+
+    return heroHtml(tabMeta.code, tabMeta.fullTitle, tabMeta.subtitle) +
+      '<div class="card">' +
+        '<h2>Seis Configuraciones Estructurales de Mintzberg (1979–1983)</h2>' +
+        '<div class="pill-tabs">' +
+          DATA.mintzberg.map(function(m) {
+            return '<button type="button" class="pill-btn' + (m.id === cfg.id ? ' active' : '') + '" data-mintz="' + esc(m.id) + '">' + esc(m.name) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="grid grid-3" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px;">' +
+          '<div><div class="muted">Parte clave</div><strong>' + esc(cfg.keyPart) + '</strong><div class="muted" style="margin-top:6px;">Mecanismo</div><strong>' + esc(cfg.mechanism) + '</strong></div>' +
+          '<div><div class="muted">Ejemplo organizacional</div><div style="font-size:13px;">' + esc(cfg.example) + '</div><div class="muted" style="margin-top:6px;">Equivalente Handy</div><strong>' + esc(cfg.handyEquivalent) + '</strong></div>' +
+          '<div><div class="muted">Diseño de SST adecuado</div><div style="font-size:13px;color:#1e3a8a;font-weight:600;">' + esc(cfg.sstDesign) + '</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<h2>Cuatro Dioses de la Gestión (Charles Handy)</h2>' +
+          '<div class="grid grid-2">' +
+            DATA.handy.map(function(h) {
+              return '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + esc(h.god) + '</strong><span class="badge">' + esc(h.type) + '</span></div>' +
+                '<div class="muted" style="font-size:12px;margin:4px 0;">' + esc(h.metaphor) + '</div>' +
+                '<div style="font-size:12px;"><strong>SST:</strong> ' + esc(h.sstTip) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h2>Modos de Manejo del Conflicto (Thomas-Kilmann / Rahim)</h2>' +
+          '<div class="pill-tabs">' +
+            DATA.conflicts.map(function(c) {
+              return '<button type="button" class="pill-btn' + (c.id === conf.id ? ' active' : '') + '" data-conf="' + esc(c.id) + '">' + esc(c.tkiName) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:13px;">' +
+            '<div style="margin-bottom:6px;"><strong>' + esc(conf.tkiName) + '</strong> (Rahim: ' + esc(conf.rahimName) + ') · Asertividad: ' + esc(conf.assertiveness) + ' · Cooperación: ' + esc(conf.cooperation) + '</div>' +
+            '<div style="margin-bottom:6px;"><strong>Cuándo usarlo:</strong> ' + esc(conf.whenToUse) + '</div>' +
+            '<div style="color:#1e3a8a;"><strong>Aplicación en SST:</strong> ' + esc(conf.sstExample) + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2>Sociograma Interactivo — Sección de Corte de Confecciones Amanecer (Figura 6.1)</h2>' +
+        '<p class="muted" style="margin-bottom:12px;">Red real del caso: <strong class="mono">n = 12</strong> operarias, <strong class="mono">m = 17</strong> vínculos, densidad <strong class="mono">D = 0,258</strong>. Haga clic en cualquier nodo para inspeccionar su centralidad de grado (C′d) y acción recomendada.</p>' +
+        '<div class="grid grid-2">' +
+          '<div class="soc-wrap">' +
+            '<svg viewBox="0 0 520 320" width="100%" style="max-width:520px;display:block;margin:0 auto;">' +
+              svgEdges + svgNodes +
+            '</svg>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">' +
+            '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;">' +
+              '<span class="badge ' + (selNode.kind === 'isolated' ? 'badge-red' : selNode.kind === 'leader' ? '' : 'badge-emerald') + '">' + esc(selNode.roleTag) + '</span>' +
+              '<h3 style="margin-top:8px;">' + esc(selNode.label) + '</h3>' +
+              '<div class="mono" style="font-size:13px;margin-bottom:8px;">Grado: <strong>' + selNode.degree + '</strong> · Centralidad normalizada C′d = ' + selNode.degree + '/11 = <strong>' + (selNode.degree / 11).toFixed(3) + '</strong></div>' +
+              '<p style="margin:0;font-size:13px;color:#334155;">' + esc(selNode.note) + '</p>' +
+            '</div>' +
+            '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:14px;font-size:12.5px;color:#1e3a8a;">' +
+              '<strong>Puentes y Engagement (Granovetter, Burt y Gallup Q12):</strong> Los lazos débiles conectan círculos distintos; los agujeros estructurales amplían información no redundante. Según Gallup (2024), el jefe inmediato explica el <strong>70%</strong> de la varianza del engagement, y el cuartil superior Q12 registra <strong>−63% incidentes</strong> y <strong>−78% ausentismo</strong>.' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderCultureSafety() {
+    const tabMeta = DATA.tabs[3];
+    const br = DATA.bradley.find(function(b) { return b.stage === state.selectedBradley; }) || DATA.bradley[1];
+
+    const ocaiRows = [
+      { name: 'Clan (Colaborar)', act: 18, des: 36 },
+      { name: 'Adhocracia (Crear)', act: 14, des: 22 },
+      { name: 'Mercado (Competir)', act: 26, des: 18 },
+      { name: 'Jerarquía (Controlar)', act: 42, des: 24 }
+    ];
+
+    return heroHtml(tabMeta.code, tabMeta.fullTitle, tabMeta.subtitle) +
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<h2>Tres Niveles de Cultura (Edgar Schein, 1985)</h2>' +
+          '<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">' +
+            '<div style="padding:10px 12px;border-radius:8px;background:#f8fafc;border-left:4px solid #64748b;"><strong>1. Artefactos (Visible):</strong> Uniformes, carteles de seguridad, organigrama, EPP visible. Fácil de ver, difícil de descifrar sin conocer los supuestos.</div>' +
+            '<div style="padding:10px 12px;border-radius:8px;background:#eff6ff;border-left:4px solid #1d4ed8;"><strong>2. Valores Declarados (Consciente):</strong> Políticas, misión, «la seguridad es primero», «somos una familia».</div>' +
+            '<div style="padding:10px 12px;border-radius:8px;background:#112240;color:#fff;border-left:4px solid #f59e0b;"><strong>3. Supuestos Básicos Compartidos (Profundo):</strong> Creencias inconscientes que realmente gobiernan la conducta. Cuando chocan con los carteles, <em>siempre ganan los supuestos</em>.</div>' +
+          '</div>' +
+          '<p class="muted" style="margin-top:10px;"><strong>Mecanismos primarios de arraigo:</strong> a qué presta atención/mide el líder, cómo reacciona ante crisis o incidentes, cómo asigna recursos, qué modela y a quién premia o asciende.</p>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h2>Perfil OCAI — Confecciones Amanecer (Actual vs. Deseada)</h2>' +
+          '<p class="muted" style="margin-bottom:10px;">Suma = 100 puntos (Cameron y Quinn, 1999). Meta realista: mover 8–10 pts/año (Jerarquía 42 → ~32; Clan 18 → ~28).</p>' +
+          ocaiRows.map(function(row) {
+            const gap = row.des - row.act;
+            return '<div style="margin-bottom:10px;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">' +
+                '<span>' + esc(row.name) + '</span>' +
+                '<span class="mono">Actual ' + row.act + ' · Deseada ' + row.des + ' · Brecha ' + (gap > 0 ? '+' : '') + gap + '</span>' +
+              '</div>' +
+              '<div class="bar-track" style="margin-top:4px;height:8px;"><div class="bar-fill" style="width:' + (row.act * 2) + '%;background:#112240;"></div></div>' +
+              '<div class="bar-track" style="margin-top:3px;height:8px;"><div class="bar-fill" style="width:' + (row.des * 2) + '%;background:#059669;"></div></div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2>Dimensiones Culturales de Hofstede: Ecuador vs. EE.UU. y Japón (Cap. 7.4)</h2>' +
+        '<div style="overflow-x:auto;"><table><thead><tr>' +
+          '<th>Dimensión</th><th class="mono">Ecuador</th><th class="mono">EE.UU.</th><th class="mono">Japón</th><th>Implicación en SST y Liderazgo en Ecuador</th>' +
+        '</tr></thead><tbody>' +
+          DATA.hofstede.map(function(h) {
+            return '<tr>' +
+              '<td><strong>' + esc(h.code) + '</strong> · ' + esc(h.name) + '</td>' +
+              '<td class="mono" style="font-weight:800;color:#1d4ed8;">' + h.ecuador + '</td>' +
+              '<td class="mono">' + h.usa + '</td>' +
+              '<td class="mono">' + h.japan + '</td>' +
+              '<td>' + esc(h.sstImplication) + '</td>' +
+            '</tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+      '</div>' +
+
+      '<div class="grid grid-2">' +
+        '<div class="card">' +
+          '<h2>Curva de Bradley y Cultura de Seguridad (Cap. 8)</h2>' +
+          '<div class="pill-tabs">' +
+            DATA.bradley.map(function(b) {
+              return '<button type="button" class="pill-btn' + (b.stage === br.stage ? ' active' : '') + '" data-bradley="' + b.stage + '">' + esc(b.name) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:13px;">' +
+            '<div style="font-weight:800;color:#112240;margin-bottom:6px;">' + esc(br.motto) + '</div>' +
+            '<p style="margin:4px 0;"><strong>Motor:</strong> ' + esc(br.driver) + '</p>' +
+            '<p style="margin:4px 0;"><strong>Tendencia de incidentes:</strong> ' + esc(br.incidentTrend) + '</p>' +
+            '<p style="margin:4px 0;color:#1e3a8a;"><strong>Puente en Ecuador:</strong> ' + esc(br.ecuadorBridge) + '</p>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<h2>Cultura Informada (Reason, 1997) y Seguridad Psicológica</h2>' +
+          '<ul style="margin:0 0 10px;padding-left:18px;font-size:13px;color:#334155;">' +
+            '<li><strong>Cultura de reporte:</strong> las personas reportan casi-accidentes sin temor.</li>' +
+            '<li><strong>Cultura justa:</strong> distingue el error humano honesto de la violación temeraria.</li>' +
+            '<li><strong>Cultura flexible:</strong> cede autoridad al experto técnico durante crisis.</li>' +
+            '<li><strong>Cultura de aprendizaje:</strong> transforma datos en rediseño real del trabajo.</li>' +
+          '</ul>' +
+          '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#065f46;">' +
+            '<strong>Edmondson (1999) y Proyecto Aristóteles (Google):</strong> La seguridad psicológica fue el predictor N.° 1 de eficacia de equipos, por encima del talento individual. En SST permite frenar una operación peligrosa incluso con PDI 78.' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderCalculatorsQuiz() {
+    const tabMeta = DATA.tabs[4];
+    const c = state.calc;
+    const ocaiActSum = c.ocaiActClan + c.ocaiActAdh + c.ocaiActMkt + c.ocaiActJer;
+    const ocaiDesSum = c.ocaiDesClan + c.ocaiDesAdh + c.ocaiDesMkt + c.ocaiDesJer;
+    const socDen = c.socN > 1 ? (2 * c.socM) / (c.socN * (c.socN - 1)) : 0;
+    const socCd = c.socN > 1 ? c.socDeg / (c.socN - 1) : 0;
+
+    const rotPct = c.rotPlantel > 0 ? (c.rotBajas / c.rotPlantel) * 100 : 0;
+    const salAnual = c.rotSalario * 12;
+    const rotCosto = c.rotBajas * salAnual * c.rotMult;
+    const bajasEvitadas = Math.max(0, ((rotPct - c.rotMetaPct) / 100) * c.rotPlantel);
+    const ahorroAnual = bajasEvitadas * salAnual * c.rotMult;
+
+    const enpsTot = c.enpsProm + c.enpsPas + c.enpsDet;
+    const enpsScore = enpsTot > 0 ? ((c.enpsProm - c.enpsDet) / enpsTot) * 100 : 0;
+
+    const ifVal = c.sstHH > 0 ? (c.sstLesiones * 200000) / c.sstHH : 0;
+    const igVal = c.sstHH > 0 ? (c.sstDias * 200000) / c.sstHH : 0;
+
+    const q = state.glossaryQuery.trim().toLowerCase();
+    const filteredGlossary = DATA.glossary.filter(function(g) {
+      return !q || g.term.toLowerCase().indexOf(q) >= 0 || g.definition.toLowerCase().indexOf(q) >= 0;
+    });
+
+    let correctCount = 0;
+    DATA.quiz.forEach(function(item) {
+      if (state.quizAnswers[item.id] === item.correctIndex) correctCount++;
+    });
+
+    return heroHtml(tabMeta.code, tabMeta.fullTitle, tabMeta.subtitle) +
+      '<div class="card">' +
+        '<h2>Calculadoras Cuantitativas del Capítulo 11 (Precargadas con Confecciones Amanecer)</h2>' +
+        '<div class="grid grid-2">' +
+          '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;">' +
+            '<h3>11.1 Brechas OCAI (Actual vs. Deseada)</h3>' +
+            '<div class="grid grid-2" style="gap:8px;margin-bottom:8px;">' +
+              '<div><label class="field-label">Clan Actual / Deseada</label><div style="display:flex;gap:6px;"><input type="number" data-calc="ocaiActClan" value="' + c.ocaiActClan + '"/><input type="number" data-calc="ocaiDesClan" value="' + c.ocaiDesClan + '"/></div></div>' +
+              '<div><label class="field-label">Adhocracia Act / Des</label><div style="display:flex;gap:6px;"><input type="number" data-calc="ocaiActAdh" value="' + c.ocaiActAdh + '"/><input type="number" data-calc="ocaiDesAdh" value="' + c.ocaiDesAdh + '"/></div></div>' +
+              '<div><label class="field-label">Mercado Act / Des</label><div style="display:flex;gap:6px;"><input type="number" data-calc="ocaiActMkt" value="' + c.ocaiActMkt + '"/><input type="number" data-calc="ocaiDesMkt" value="' + c.ocaiDesMkt + '"/></div></div>' +
+              '<div><label class="field-label">Jerarquía Act / Des</label><div style="display:flex;gap:6px;"><input type="number" data-calc="ocaiActJer" value="' + c.ocaiActJer + '"/><input type="number" data-calc="ocaiDesJer" value="' + c.ocaiDesJer + '"/></div></div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:12.5px;background:#f8fafc;padding:10px;border-radius:8px;">' +
+              'Sumas: Actual = <strong>' + ocaiActSum + '</strong> · Deseada = <strong>' + ocaiDesSum + '</strong><br/>' +
+              'Brechas: Clan ' + (c.ocaiDesClan - c.ocaiActClan >= 0 ? '+' : '') + (c.ocaiDesClan - c.ocaiActClan) +
+              ' · Adh ' + (c.ocaiDesAdh - c.ocaiActAdh >= 0 ? '+' : '') + (c.ocaiDesAdh - c.ocaiActAdh) +
+              ' · Mkt ' + (c.ocaiDesMkt - c.ocaiActMkt >= 0 ? '+' : '') + (c.ocaiDesMkt - c.ocaiActMkt) +
+              ' · Jer ' + (c.ocaiDesJer - c.ocaiActJer >= 0 ? '+' : '') + (c.ocaiDesJer - c.ocaiActJer) +
+            '</div>' +
+          '</div>' +
+
+          '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;">' +
+            '<h3>11.2 Sociometría: Densidad (D) y Centralidad (C′d)</h3>' +
+            '<div class="grid grid-3" style="gap:8px;margin-bottom:8px;">' +
+              '<div><label class="field-label">Nodos (n)</label><input type="number" data-calc="socN" value="' + c.socN + '"/></div>' +
+              '<div><label class="field-label">Vínculos (m)</label><input type="number" data-calc="socM" value="' + c.socM + '"/></div>' +
+              '<div><label class="field-label">Grado (d)</label><input type="number" data-calc="socDeg" value="' + c.socDeg + '"/></div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:12.5px;background:#f8fafc;padding:10px;border-radius:8px;">' +
+              'Densidad D = 2m / [n(n−1)] = <strong>' + socDen.toFixed(3) + '</strong><br/>' +
+              'Centralidad C′d = d / (n−1) = <strong>' + socCd.toFixed(3) + '</strong> (' + (socCd * 100).toFixed(1) + '%)' +
+            '</div>' +
+          '</div>' +
+
+          '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;">' +
+            '<h3>11.3 Rotación, Costo de Reemplazo y Ahorro</h3>' +
+            '<div class="grid grid-3" style="gap:8px;margin-bottom:8px;">' +
+              '<div><label class="field-label">Plantel</label><input type="number" data-calc="rotPlantel" value="' + c.rotPlantel + '"/></div>' +
+              '<div><label class="field-label">Bajas/año</label><input type="number" data-calc="rotBajas" value="' + c.rotBajas + '"/></div>' +
+              '<div><label class="field-label">Salario/mes</label><input type="number" data-calc="rotSalario" value="' + c.rotSalario + '"/></div>' +
+              '<div><label class="field-label">Meta (%)</label><input type="number" step="0.5" data-calc="rotMetaPct" value="' + c.rotMetaPct + '"/></div>' +
+              '<div><label class="field-label">Factor (0.5–2)</label><input type="number" step="0.1" data-calc="rotMult" value="' + c.rotMult + '"/></div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:12.5px;background:#f8fafc;padding:10px;border-radius:8px;">' +
+              'Tasa actual = <strong>' + rotPct.toFixed(1) + '%</strong> · Costo = <strong>USD ' + Math.round(rotCosto).toLocaleString('es-EC') + '</strong><br/>' +
+              'Bajas evitadas ≈ <strong>' + bajasEvitadas.toFixed(1) + '</strong> · Ahorro anual = <strong>USD ' + Math.round(ahorroAnual).toLocaleString('es-EC') + '</strong>' +
+            '</div>' +
+          '</div>' +
+
+          '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;">' +
+            '<h3>11.4 eNPS y 11.5 Índices IF / IG (base 200.000 h)</h3>' +
+            '<div class="grid grid-3" style="gap:8px;margin-bottom:8px;">' +
+              '<div><label class="field-label">Promotores</label><input type="number" data-calc="enpsProm" value="' + c.enpsProm + '"/></div>' +
+              '<div><label class="field-label">Pasivos</label><input type="number" data-calc="enpsPas" value="' + c.enpsPas + '"/></div>' +
+              '<div><label class="field-label">Detractores</label><input type="number" data-calc="enpsDet" value="' + c.enpsDet + '"/></div>' +
+              '<div><label class="field-label">Lesiones (N)</label><input type="number" data-calc="sstLesiones" value="' + c.sstLesiones + '"/></div>' +
+              '<div><label class="field-label">Días cargo</label><input type="number" data-calc="sstDias" value="' + c.sstDias + '"/></div>' +
+              '<div><label class="field-label">Horas-hombre</label><input type="number" data-calc="sstHH" value="' + c.sstHH + '"/></div>' +
+            '</div>' +
+            '<div class="mono" style="font-size:12.5px;background:#f8fafc;padding:10px;border-radius:8px;">' +
+              'eNPS (n=' + enpsTot + ') = <strong>' + (enpsScore > 0 ? '+' : '') + enpsScore.toFixed(1) + '</strong><br/>' +
+              'IF = <strong>' + ifVal.toFixed(2) + '</strong> · IG = <strong>' + igVal.toFixed(1) + '</strong>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2>Glosario Técnico Oficial (26 Términos — Tabla 13.1)</h2>' +
+        '<input type="text" id="glossaryInput" placeholder="Buscar término o autor (ej. equifinalidad, Rizzo, Cialdini, PDI)..." value="' + esc(state.glossaryQuery) + '" style="max-width:440px;margin-bottom:12px;" />' +
+        '<div style="max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:8px;">' +
+          '<table><thead><tr><th>Término</th><th>Definición</th><th>Ref.</th></tr></thead><tbody>' +
+            filteredGlossary.map(function(g) {
+              return '<tr><td><strong>' + esc(g.term) + '</strong></td><td>' + esc(g.definition) + '</td><td class="mono">' + esc(g.chapter) + '</td></tr>';
+            }).join('') +
+          '</tbody></table>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+          '<div><h2 style="margin:0;">Autoevaluación Oficial (Capítulo 14 — 10 Preguntas)</h2><p class="muted" style="margin:2px 0 0;">Clave verificada contra la Tabla 14.1 del documento universitario.</p></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            (state.quizSubmitted ? '<span class="badge ' + (correctCount >= 7 ? 'badge-emerald' : 'badge-amber') + '">Puntaje: ' + correctCount + ' / 10</span>' : '') +
+            '<button type="button" class="btn btn-primary" id="gradeQuizBtn">Calificar Quiz</button>' +
+            '<button type="button" class="btn" id="resetQuizBtn">Reiniciar</button>' +
+          '</div>' +
+        '</div>' +
+        DATA.quiz.map(function(item) {
+          const picked = state.quizAnswers[item.id];
+          return '<div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;">' +
+            '<div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">' + item.id + '. ' + esc(item.question) + '</div>' +
+            item.options.map(function(opt, idx) {
+              let cls = 'quiz-opt';
+              if (state.quizSubmitted) {
+                if (idx === item.correctIndex) cls += ' correct';
+                else if (picked === idx) cls += ' wrong';
+              } else if (picked === idx) {
+                cls += ' selected';
+              }
+              return '<button type="button" class="' + cls + '" data-q="' + item.id + '" data-opt="' + idx + '">' + String.fromCharCode(97 + idx) + ') ' + esc(opt) + '</button>';
+            }).join('') +
+            (state.quizSubmitted ? '<div style="font-size:12px;color:#334155;margin-top:6px;background:#f8fafc;padding:8px 10px;border-radius:6px;"><strong>Explicación:</strong> ' + esc(item.explanation) + ' <span class="muted">(' + esc(item.reference) + ')</span></div>' : '') +
+          '</div>';
+        }).join('') +
+      '</div>';
+  }
+
+  function renderCaseStudy() {
+    const tabMeta = DATA.tabs[5];
+    const sc = state.studentCase;
+    const totalScore = DATA.rubric.reduce(function(acc, r) { return acc + (Number(sc.f4RubricScores[r.id]) || 0); }, 0);
+    const hasZero = DATA.rubric.some(function(r) { return (Number(sc.f4RubricScores[r.id]) || 0) === 0; });
+    const passed = totalScore >= 8 && !hasZero;
+
+    const phases = [
+      { n: 1, title: 'Fase 1: Estructura y Roles', sub: 'Consignas 1 y 3 · Mintzberg, Handy, Rizzo' },
+      { n: 2, title: 'Fase 2: Cultura y SST', sub: 'Consigna 2 · OCAI, Lewin, Schein, Bradley' },
+      { n: 3, title: 'Fase 3: Red y Normas', sub: 'Consigna 4 · Sociograma, Cialdini, Vaughan' },
+      { n: 4, title: 'Fase 4: ROI, Plan y Rúbrica', sub: 'Consigna 5 · Ahorros, Q12 y 12 puntos' }
+    ];
+
+    let phaseBody = '';
+    if (state.phase === 1) {
+      phaseBody =
+        '<div class="card">' +
+          '<h2>Fase 1 — Diagnóstico Estructural y Matriz de Roles (Consignas 1 y 3)</h2>' +
+          '<div class="grid grid-2" style="margin-bottom:12px;">' +
+            '<div><label class="field-label">Configuración estructural (Mintzberg)</label><input type="text" data-case="f1MintzbergConfig" value="' + esc(sc.f1MintzbergConfig) + '" placeholder="Ej. Burocracia maquinal con cumbre empresarial..." /></div>' +
+            '<div><label class="field-label">Cultura predominante (Handy)</label><input type="text" data-case="f1HandyCulture" value="' + esc(sc.f1HandyCulture) + '" placeholder="Ej. Apolo en planta + Zeus en gerencia..." /></div>' +
+          '</div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Análisis del conflicto de rol estructural (Técnico SST reportando a Producción)</label><textarea data-case="f1StructuralConflictAnalysis">' + esc(sc.f1StructuralConflictAnalysis) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Propuesta de línea de reporte y autoridad SST</label><textarea data-case="f1ReportingLineProposal">' + esc(sc.f1ReportingLineProposal) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Plan de aplicación de la Escala Rizzo (1970)</label><textarea data-case="f1RizzoPlan">' + esc(sc.f1RizzoPlan) + '</textarea></div>' +
+          '<h3>Matriz de 6 Roles Clave (Kahn / Merton)</h3>' +
+          '<div style="overflow-x:auto;"><table><thead><tr><th>Rol</th><th>Expectativas recibidas</th><th>Conflicto / Ambigüedad</th><th>Ajuste estructural</th></tr></thead><tbody>' +
+            sc.f1RolesMatrix.map(function(row, i) {
+              return '<tr>' +
+                '<td><strong>' + esc(row.role) + '</strong></td>' +
+                '<td><input type="text" data-role-idx="' + i + '" data-role-field="expectationsReceived" value="' + esc(row.expectationsReceived) + '"/></td>' +
+                '<td><input type="text" data-role-idx="' + i + '" data-role-field="detectedConflictOrAmbiguity" value="' + esc(row.detectedConflictOrAmbiguity) + '"/></td>' +
+                '<td><input type="text" data-role-idx="' + i + '" data-role-field="structuralFix" value="' + esc(row.structuralFix) + '"/></td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+        '</div>';
+    } else if (state.phase === 2) {
+      phaseBody =
+        '<div class="card">' +
+          '<h2>Fase 2 — Plan de Cambio Cultural y Cultura de Seguridad (Consigna 2)</h2>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Interpretación de brechas OCAI (Jerarquía 42→24, Clan 18→36) y meta realista (8–10 pts/año)</label><textarea data-case="f2OcaiBreachInterpretation">' + esc(sc.f2OcaiBreachInterpretation) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Decisiones de grupo participativas (Lewin 52% vs 10% · Coch y French)</label><textarea data-case="f2LewinGroupDecisions">' + esc(sc.f2LewinGroupDecisions) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Mecanismos primarios de arraigo cultural (Schein)</label><textarea data-case="f2ScheinEmbeddingMechanisms">' + esc(sc.f2ScheinEmbeddingMechanisms) + '</textarea></div>' +
+          '<div><label class="field-label">Transición en Curva de Bradley y contexto Ecuador (PDI 78, IDV 8/24, UAI 67)</label><textarea data-case="f2BradleyAndHofstedePlan">' + esc(sc.f2BradleyAndHofstedePlan) + '</textarea></div>' +
+        '</div>';
+    } else if (state.phase === 3) {
+      phaseBody =
+        '<div class="card">' +
+          '<h2>Fase 3 — Red Informal, Sociograma y Normas (Consigna 4)</h2>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Nodo de inicio en el sociograma de Corte (María grado 7, C′d = 0,636) y difusión</label><textarea data-case="f3SociogramStartNode">' + esc(sc.f3SociogramStartNode) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Plan de protección e integración para las 2 trabajadoras aisladas (grado 1)</label><textarea data-case="f3IsolatedProtectionPlan">' + esc(sc.f3IsolatedProtectionPlan) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Rediseño de mensajes con normas injuntivas y descriptivas positivas (Cialdini)</label><textarea data-case="f3CialdiniMessages">' + esc(sc.f3CialdiniMessages) + '</textarea></div>' +
+          '<div><label class="field-label">Control de normalización de la desviación (Vaughan) y cultura informada (Reason)</label><textarea data-case="f3DeviancePrevention">' + esc(sc.f3DeviancePrevention) + '</textarea></div>' +
+        '</div>';
+    } else {
+      phaseBody =
+        '<div class="card">' +
+          '<h2>Fase 4 — Caso de Negocio, Plan de Acción y Rúbrica Oficial de 12 Puntos (Consigna 5)</h2>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Cálculo del costo actual de rotación (33 bajas, salario $700/mes, 0,5–2,0 salarios anuales)</label><textarea data-case="f4CurrentTurnoverCostCalc">' + esc(sc.f4CurrentTurnoverCostCalc) + '</textarea></div>' +
+          '<div style="margin-bottom:12px;"><label class="field-label">Cálculo de ahorro al bajar rotación de 18,3% a 12% (~11 bajas evitadas)</label><textarea data-case="f4TargetSavingsCalc">' + esc(sc.f4TargetSavingsCalc) + '</textarea></div>' +
+          '<div style="margin-bottom:14px;"><label class="field-label">Retorno de inversión (USD 25k–35k) e impacto Gallup Q12 (−63% incidentes, −78% ausentismo)</label><textarea data-case="f4GallupRoiBusinessCase">' + esc(sc.f4GallupRoiBusinessCase) + '</textarea></div>' +
+          '<h3>Plan de Acción Escalonado (Responsables, Plazos y KPIs)</h3>' +
+          '<div style="overflow-x:auto;margin-bottom:16px;"><table><thead><tr><th>Actividad</th><th>Base teórica</th><th>Responsable</th><th>Plazo</th><th>KPI</th></tr></thead><tbody>' +
+            sc.f4ActionPlan.map(function(a, i) {
+              return '<tr>' +
+                '<td><input type="text" data-act-idx="' + i + '" data-act-field="activity" value="' + esc(a.activity) + '"/></td>' +
+                '<td><input type="text" data-act-idx="' + i + '" data-act-field="theoryBasis" value="' + esc(a.theoryBasis) + '"/></td>' +
+                '<td><input type="text" data-act-idx="' + i + '" data-act-field="responsible" value="' + esc(a.responsible) + '"/></td>' +
+                '<td><input type="date" data-act-idx="' + i + '" data-act-field="deadline" value="' + esc(a.deadline) + '"/></td>' +
+                '<td><input type="text" data-act-idx="' + i + '" data-act-field="kpi" value="' + esc(a.kpi) + '"/></td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+            '<h3 style="margin:0;">Autoevaluación con Rúbrica Oficial (Cap. 12 — Mínimo 8/12 sin ceros)</h3>' +
+            '<span class="badge ' + (passed ? 'badge-emerald' : 'badge-red') + '">Total: ' + totalScore + ' / 12 · ' + (passed ? 'APROBADO' : 'POR REFORZAR') + '</span>' +
+          '</div>' +
+          '<div style="overflow-x:auto;margin-bottom:14px;"><table><thead><tr><th>Dimensión</th><th>0 pts</th><th>1 pt</th><th>2 pts</th><th>Nivel</th></tr></thead><tbody>' +
+            DATA.rubric.map(function(r) {
+              const v = Number(sc.f4RubricScores[r.id]) || 0;
+              return '<tr>' +
+                '<td><strong>' + esc(r.name) + '</strong></td>' +
+                '<td style="font-size:12px;">' + esc(r.criteria0) + '</td>' +
+                '<td style="font-size:12px;">' + esc(r.criteria1) + '</td>' +
+                '<td style="font-size:12px;">' + esc(r.criteria2) + '</td>' +
+                '<td><select data-rubric="' + esc(r.id) + '" style="width:74px;">' +
+                  '<option value="0"' + (v === 0 ? ' selected' : '') + '>0</option>' +
+                  '<option value="1"' + (v === 1 ? ' selected' : '') + '>1</option>' +
+                  '<option value="2"' + (v === 2 ? ' selected' : '') + '>2</option>' +
+                '</select></td>' +
+              '</tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+          '<div><label class="field-label">Conclusión Ejecutiva para el Directorio</label><textarea data-case="f4ExecutiveConclusion">' + esc(sc.f4ExecutiveConclusion) + '</textarea></div>' +
+        '</div>';
+    }
+
+    return heroHtml(tabMeta.code, tabMeta.fullTitle, tabMeta.subtitle) +
+      '<div class="card no-print">' +
+        '<div class="grid grid-3" style="margin-bottom:12px;">' +
+          '<div><label class="field-label">Estudiante / Equipo</label><input type="text" data-case="studentName" value="' + esc(sc.studentName) + '" placeholder="Nombre completo"/></div>' +
+          '<div><label class="field-label">Curso / Paralelo</label><input type="text" data-case="courseGroup" value="' + esc(sc.courseGroup) + '" placeholder="Ej. 4.° Semestre · UPSE"/></div>' +
+          '<div><label class="field-label">Fecha de entrega</label><input type="date" data-case="submissionDate" value="' + esc(sc.submissionDate) + '"/></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">' +
+          '<span class="muted">Expediente: 180 trabajadores · 33 bajas (18,3%) · Salario $700 · eNPS −14,8 · IF 2,22 · IG 53,3 · OCAI Jerarquía 42 / Clan 18</span>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<button type="button" class="btn" id="loadExampleCaseBtn">Cargar ejemplo resuelto</button>' +
+            '<button type="button" class="btn" id="clearCaseBtn">Limpiar</button>' +
+            '<button type="button" class="btn btn-blue" id="exportStudentReportBtn">Descargar Informe HTML</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="phase-strip no-print">' +
+        phases.map(function(p) {
+          return '<button type="button" class="phase-btn' + (state.phase === p.n ? ' active' : '') + '" data-phase="' + p.n + '">' +
+            '<div style="font-weight:800;font-size:13px;">' + esc(p.title) + '</div>' +
+            '<div class="p-sub">' + esc(p.sub) + '</div>' +
+          '</button>';
+        }).join('') +
+      '</div>' +
+      phaseBody;
+  }
+
+  function exportStudentHtmlReport() {
+    const sc = state.studentCase;
+    const total = DATA.rubric.reduce(function(a, r) { return a + (Number(sc.f4RubricScores[r.id]) || 0); }, 0);
+    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><title>Informe Caso 4 Fases — Confecciones Amanecer</title>' +
+      '<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1e293b;line-height:1.55;}h1,h2{color:#112240;}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;}th{background:#f1f5f9;}.box{border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:14px;}</style></head><body>' +
+      '<div style="background:#112240;color:#fff;padding:20px;border-radius:10px;margin-bottom:18px;">' +
+        '<h1 style="color:#fff;margin:0 0 6px;">Informe Caso Integrador: Confecciones Amanecer Cía. Ltda.</h1>' +
+        '<div>Estudiante: ' + esc(sc.studentName || 'Sin registrar') + ' · Curso: ' + esc(sc.courseGroup || 'UPSE') + ' · Fecha: ' + esc(sc.submissionDate) + ' · Rúbrica: ' + total + '/12</div>' +
+      '</div>' +
+      '<div class="box"><h2>Fase 1: Estructura y Roles</h2><p><strong>Mintzberg:</strong> ' + esc(sc.f1MintzbergConfig) + '</p><p><strong>Handy:</strong> ' + esc(sc.f1HandyCulture) + '</p><p><strong>Conflicto SST:</strong> ' + esc(sc.f1StructuralConflictAnalysis) + '</p><p><strong>Propuesta reporte:</strong> ' + esc(sc.f1ReportingLineProposal) + '</p><p><strong>Plan Rizzo:</strong> ' + esc(sc.f1RizzoPlan) + '</p></div>' +
+      '<div class="box"><h2>Fase 2: Cultura OCAI y Seguridad</h2><p><strong>Brechas OCAI:</strong> ' + esc(sc.f2OcaiBreachInterpretation) + '</p><p><strong>Lewin:</strong> ' + esc(sc.f2LewinGroupDecisions) + '</p><p><strong>Schein:</strong> ' + esc(sc.f2ScheinEmbeddingMechanisms) + '</p><p><strong>Bradley/Hofstede:</strong> ' + esc(sc.f2BradleyAndHofstedePlan) + '</p></div>' +
+      '<div class="box"><h2>Fase 3: Red Informal y Normas</h2><p><strong>Sociograma:</strong> ' + esc(sc.f3SociogramStartNode) + '</p><p><strong>Aisladas:</strong> ' + esc(sc.f3IsolatedProtectionPlan) + '</p><p><strong>Cialdini:</strong> ' + esc(sc.f3CialdiniMessages) + '</p><p><strong>Desviación (Vaughan):</strong> ' + esc(sc.f3DeviancePrevention) + '</p></div>' +
+      '<div class="box"><h2>Fase 4: Caso de Negocio y Conclusión</h2><p><strong>Costo rotación:</strong> ' + esc(sc.f4CurrentTurnoverCostCalc) + '</p><p><strong>Ahorro 12%:</strong> ' + esc(sc.f4TargetSavingsCalc) + '</p><p><strong>ROI y Q12:</strong> ' + esc(sc.f4GallupRoiBusinessCase) + '</p><p><strong>Conclusión:</strong> ' + esc(sc.f4ExecutiveConclusion) + '</p></div>' +
+      '</body></html>';
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'informe_caso_4fases_confecciones_amanecer.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('[data-nav]').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        navigate(el.getAttribute('data-nav'), 1);
+      });
+    });
+
+    document.querySelectorAll('[data-root]').forEach(function(el) {
+      el.addEventListener('click', function() { state.selectedRootId = el.getAttribute('data-root'); render(); });
+    });
+    const slC = document.getElementById('rizzoClaritySlider');
+    if (slC) slC.addEventListener('input', function(e) { state.rizzoClarity = Number(e.target.value); render(); });
+    const slK = document.getElementById('rizzoConflictSlider');
+    if (slK) slK.addEventListener('input', function(e) { state.rizzoConflict = Number(e.target.value); render(); });
+
+    document.querySelectorAll('[data-sch]').forEach(function(el) {
+      el.addEventListener('click', function() { state.schachterCell = el.getAttribute('data-sch'); render(); });
+    });
+    document.querySelectorAll('[data-cial]').forEach(function(el) {
+      el.addEventListener('click', function() { state.cialdiniMode = el.getAttribute('data-cial'); render(); });
+    });
+    document.querySelectorAll('[data-mintz]').forEach(function(el) {
+      el.addEventListener('click', function() { state.selectedMintzberg = el.getAttribute('data-mintz'); render(); });
+    });
+    document.querySelectorAll('[data-conf]').forEach(function(el) {
+      el.addEventListener('click', function() { state.selectedConflict = el.getAttribute('data-conf'); render(); });
+    });
+    document.querySelectorAll('[data-soc]').forEach(function(el) {
+      el.addEventListener('click', function() { state.selectedSocNode = el.getAttribute('data-soc'); render(); });
+    });
+    document.querySelectorAll('[data-bradley]').forEach(function(el) {
+      el.addEventListener('click', function() { state.selectedBradley = Number(el.getAttribute('data-bradley')); render(); });
+    });
+
+    document.querySelectorAll('[data-calc]').forEach(function(el) {
+      el.addEventListener('change', function() {
+        state.calc[el.getAttribute('data-calc')] = Number(el.value) || 0;
+        render();
+      });
+    });
+
+    const gInput = document.getElementById('glossaryInput');
+    if (gInput) {
+      gInput.addEventListener('input', function(e) {
+        const pos = e.target.selectionStart;
+        state.glossaryQuery = e.target.value;
+        render();
+        const next = document.getElementById('glossaryInput');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+
+    document.querySelectorAll('[data-q]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        if (state.quizSubmitted) return;
+        state.quizAnswers[Number(el.getAttribute('data-q'))] = Number(el.getAttribute('data-opt'));
+        render();
+      });
+    });
+    const gradeBtn = document.getElementById('gradeQuizBtn');
+    if (gradeBtn) gradeBtn.addEventListener('click', function() { state.quizSubmitted = true; render(); });
+    const resetBtn = document.getElementById('resetQuizBtn');
+    if (resetBtn) resetBtn.addEventListener('click', function() { state.quizAnswers = {}; state.quizSubmitted = false; render(); });
+
+    document.querySelectorAll('[data-phase]').forEach(function(el) {
+      el.addEventListener('click', function() { navigate('caso-estudio', Number(el.getAttribute('data-phase'))); });
+    });
+    document.querySelectorAll('[data-case]').forEach(function(el) {
+      el.addEventListener('input', function() {
+        state.studentCase[el.getAttribute('data-case')] = el.value;
+        saveCase();
+      });
+    });
+    document.querySelectorAll('[data-role-idx]').forEach(function(el) {
+      el.addEventListener('input', function() {
+        const i = Number(el.getAttribute('data-role-idx'));
+        const f = el.getAttribute('data-role-field');
+        state.studentCase.f1RolesMatrix[i][f] = el.value;
+        saveCase();
+      });
+    });
+    document.querySelectorAll('[data-act-idx]').forEach(function(el) {
+      el.addEventListener('input', function() {
+        const i = Number(el.getAttribute('data-act-idx'));
+        const f = el.getAttribute('data-act-field');
+        state.studentCase.f4ActionPlan[i][f] = el.value;
+        saveCase();
+      });
+    });
+    document.querySelectorAll('[data-rubric]').forEach(function(el) {
+      el.addEventListener('change', function() {
+        state.studentCase.f4RubricScores[el.getAttribute('data-rubric')] = Number(el.value);
+        saveCase();
+        render();
+      });
+    });
+
+    const exBtn = document.getElementById('loadExampleCaseBtn');
+    if (exBtn) exBtn.addEventListener('click', function() { state.studentCase = clone(DATA.exampleCase); saveCase(); render(); });
+    const clBtn = document.getElementById('clearCaseBtn');
+    if (clBtn) clBtn.addEventListener('click', function() { state.studentCase = clone(DATA.initialCase); saveCase(); render(); });
+    const expBtn = document.getElementById('exportStudentReportBtn');
+    if (expBtn) expBtn.addEventListener('click', exportStudentHtmlReport);
+  }
+
+  function render() {
+    renderNav();
+    const root = document.getElementById('appRoot');
+    if (state.tab === 'resumen') root.innerHTML = renderOverview();
+    else if (state.tab === 'roles-normas') root.innerHTML = renderRolesNorms();
+    else if (state.tab === 'estructuras-relaciones') root.innerHTML = renderStructuresRelations();
+    else if (state.tab === 'cultura-seguridad') root.innerHTML = renderCultureSafety();
+    else if (state.tab === 'calculadoras-quiz') root.innerHTML = renderCalculatorsQuiz();
+    else root.innerHTML = renderCaseStudy();
+    bindEvents();
+  }
+
+  document.getElementById('printPageBtn').addEventListener('click', function() { window.print(); });
+  document.getElementById('copyUrlBtn').addEventListener('click', function() {
+    const txt = document.getElementById('currentUrlLabel').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        const btn = document.getElementById('copyUrlBtn');
+        btn.textContent = 'Enlace copiado';
+        setTimeout(function() { btn.textContent = 'Copiar enlace'; }, 1800);
+      });
+    }
+  });
+
+  window.addEventListener('hashchange', function() {
+    const r = parseRoute();
+    state.tab = r.tab;
+    state.phase = r.phase;
+    render();
+  });
+
+  const initial = parseRoute();
+  state.tab = initial.tab;
+  state.phase = initial.phase;
+  if (!window.location.hash) {
+    window.location.hash = hashFor(state.tab, state.phase);
+  } else {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
