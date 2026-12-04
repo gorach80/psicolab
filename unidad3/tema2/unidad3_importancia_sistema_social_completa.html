@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unidad Temática 3: Importancia de una Organización como Sistema Social — HTML Interactivo</title>
+<style>
+  :root {
+    --navy: #112240;
+    --blue: #1d4ed8;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+  }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 18px;
+    height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-size: 15px; font-weight: 800; color: var(--navy); text-decoration: none; white-space: nowrap; }
+  .nav-tabs { display: flex; align-items: center; gap: 14px; overflow-x: auto; }
+  .nav-link {
+    font-size: 13px; font-weight: 600; color: #475569; text-decoration: none;
+    padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .nav-link.active { color: var(--navy); border-bottom-color: var(--blue); font-weight: 700; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--navy); white-space: nowrap;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-primary:hover { background: #1e293b; }
+  .urlbar { background: #f1f5f9; border-bottom: 1px solid var(--border); font-size: 12px; color: #475569; }
+  .urlbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 8px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px 48px; }
+  .hero {
+    background: var(--navy); color: #fff; border-radius: 12px; padding: 24px;
+    margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(15,23,42,0.12);
+  }
+  .kicker {
+    display: inline-block; background: var(--blue); color: #fff;
+    padding: 4px 12px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; font-weight: 800; color: #fff; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 820px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .card-rda { border-left: 5px solid #2563eb; }
+  .card h2 { margin: 0 0 10px; font-size: 17px; color: #0f172a; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; color: #0f172a; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .kpi { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .kpi-val { font-size: 21px; font-weight: 800; color: var(--navy); }
+  .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; color: #0f172a; font-size: 11.5px; text-transform: uppercase; }
+  .seg-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .seg-btn { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .seg-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .bar-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; background: var(--blue); }
+  label.fld { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 13px; color: #0f172a; background: #fff;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; padding: 8px 12px; margin-bottom: 6px;
+    border-radius: 8px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 12.5px;
+  }
+  .quiz-opt.selected { border-color: var(--blue); background: #eff6ff; font-weight: 600; }
+  .quiz-opt.correct { border-color: #059669; background: #ecfdf5; color: #065f46; font-weight: 700; }
+  .quiz-opt.wrong { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .footer { border-top: 1px solid var(--border); background: #fff; padding: 16px 18px; font-size: 12px; color: var(--muted); text-align: center; }
+  @media print { .no-print { display: none !important; } body { background: #fff; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a href="#/resumen" class="brand" data-nav="resumen">Unidad Temática 3</a>
+      <nav class="nav-tabs" id="mainNav" aria-label="Pestañas temáticas"></nav>
+      <button type="button" class="btn btn-primary" id="printPageBtn">Imprimir / PDF</button>
+    </div>
+  </header>
+  <div class="urlbar no-print">
+    <div class="urlbar-inner">
+      <div><strong>URL independiente:</strong> <code class="mono" id="currentUrlLabel"></code></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn" id="copyUrlBtn">Copiar enlace</button>
+        <span style="color:#64748b;">Importancia de la Organización como Sistema Social · Archivo autónomo offline</span>
+      </div>
+    </div>
+  </div>
+  <main class="container" id="appRoot"></main>
+  <footer class="footer no-print">
+    Unidad Temática 3: Importancia de una Organización como Sistema Social · Ingeniería Industrial y Seguridad Industrial · Material Universitario (46 págs.)
+  </footer>
+
+<script>
+(function() {
+  const DATA = {"tabs":[{"id":"resumen","path":"#/resumen","shortLabel":"Vista General","fullTitle":"Importancia de una Organización como Sistema Social","subtitle":"Cómo los roles, las normas, la justicia y las relaciones laborales determinan el comportamiento, la salud y el desempeño de las personas en el trabajo.","code":"UNIDAD TEMÁTICA 3"},{"id":"fundamentos-actitudes","path":"#/fundamentos-actitudes","shortLabel":"Fundamentos y Salud","fullTitle":"3.1 Fundamentos Sistémicos, Actitudes, Conductas y Salud Laboral","subtitle":"Bertalanffy, Boulding, Katz y Kahn, Barnard, Trist-Bamforth, Senge; cadena empírica (Adams, Blau, Colquitt, Rousseau, Meyer-Allen, Judge); OCB/CWB, Burnout CIE-11, Karasek-Whitehall II, Siegrist ERI y presenteísmo.","code":"CAPÍTULOS 1–3"},{"id":"relaciones-ecuador","path":"#/relaciones-ecuador","shortLabel":"Relaciones y Ecuador","fullTitle":"3.2 Relaciones Laborales y Marco Legal Ecuatoriano Vigente","subtitle":"Dunlop, marcos de Fox e Hyman, tres niveles de Kochan-Katz-McKersie, negociación de Walton-McKersie, OIT (C87/C98/C155) y normativa del Ecuador (CT, SBU 2026 USD 482, DE 255, CD 513, Ley Acoso 2017, ISO 45003).","code":"CAPÍTULOS 4–5"},{"id":"negocio-casos","path":"#/negocio-casos","shortLabel":"Negocio y Casos","fullTitle":"3.3 Caso de Negocio, Cuatro Casos Reales e Instrumental de Medición","subtitle":"Prima de confianza GPTW (≈4×), evidencia Gallup Q12 (−63 % incidentes, −78 % ausentismo), Hawthorne, cadena bananera, SBU 2026, Challenger, herramientas de medición y sociograma de fumigación (n=10).","code":"CAPÍTULOS 6–8"},{"id":"calculadoras-quiz","path":"#/calculadoras-quiz","shortLabel":"Fórmulas y Quiz","fullTitle":"3.4 Siete Fórmulas Paso a Paso, Dashboard, Glosario y Autoevaluación","subtitle":"Calculadoras verificadas (Adams, IF/IG, rotación, eNPS, Rizzo, red, ROI social), dashboard de Frutabella del Pacífico S.A., glosario oficial de 24 términos y evaluación de 12 preguntas.","code":"CAPÍTULOS 11, 12 Y 14"},{"id":"caso-frutabella","path":"#/caso-frutabella/fase-1","shortLabel":"Caso Frutabella","fullTitle":"3.5 Caso Práctico Integrador en 4 Fases — Frutabella del Pacífico S.A.","subtitle":"Taller estudiantil sobre la exportadora bananera (500 trabajadores, El Guabo y La Troncal, presupuesto USD 85.000/año, 18 meses), con las 6 tareas del Capítulo 13 y rúbrica oficial de 100 puntos.","code":"CAPÍTULO 13 · 4 FASES"}],"boulding":[{"roman":"I","level":1,"name":"Estructuras estáticas","example":"El marco, la anatomía","feature":"Relaciones espaciales fijas; mapa descriptivo estático."},{"roman":"II","level":2,"name":"Mecanismos de relojería","example":"El reloj","feature":"Movimiento predeterminado. Administración científica tradicional."},{"roman":"III","level":3,"name":"Sistemas cibernéticos","example":"El termostato","feature":"Control mediante retroalimentación hacia un punto de equilibrio."},{"roman":"IV","level":4,"name":"Sistemas abiertos","example":"La célula","feature":"Flujo continuo de energía/materia y automantenimiento (entropía negativa)."},{"roman":"V","level":5,"name":"Genético-sociales","example":"La planta","feature":"División de trabajo celular diferenciada con plan de crecimiento."},{"roman":"VI","level":6,"name":"Nivel animal","example":"Fauna superior","feature":"Movilidad, receptores especializados y conducta orientada a fines."},{"roman":"VII","level":7,"name":"Nivel humano","example":"El individuo","feature":"Autoconciencia, lenguaje simbólico y sentido temporal."},{"roman":"VIII","level":8,"name":"Organizaciones sociales","example":"Planta industrial / empresa","feature":"Unidad de análisis = EL ROL: conjunto de roles atados por canales de comunicación. Error frecuente: gestionarlo con herramientas de nivel II y III.","highlight":true},{"roman":"IX","level":9,"name":"Sistemas trascendentales","example":"Los inescrutables","feature":"Preguntas sistemáticas sin respuesta definitiva."}],"katzKahn":[{"num":"1","name":"Importación de energía","detail":"Personas, materiales, capital e información cruzan las fronteras del sistema."},{"num":"2","name":"Transformación (through-put)","detail":"La organización añade valor combinando subsistema técnico y humano."},{"num":"3","name":"Exportación","detail":"Las salidas solo sobreviven si el entorno (clientes, mercado, sociedad) las absorbe."},{"num":"4","name":"Ciclos de eventos","detail":"El resultado devuelto genera nueva energía: el trabajador formado se queda; el accidentado no vuelve."},{"num":"5","name":"Entropía negativa","detail":"Para no morir, la organización debe importar más energía social de la que consume."},{"num":"6","name":"Retroalimentación y codificación","detail":"El sistema solo reacciona a las señales para las que tiene codificadores: sin indicadores de clima, la gerencia es ciega a la mitad de su sistema."}],"meta":[{"id":"c1","source":"Colquitt et al. (2001, k=183)","dimension":"Justicia procedimental","outcome":"Satisfacción laboral","value":0.62,"note":"El proceso con que se deciden reglas y sanciones pesa tanto o más que el resultado."},{"id":"c2","source":"Colquitt et al. (2001, k=183)","dimension":"Justicia procedimental","outcome":"Confianza en la organización","value":0.61,"note":"Consistencia, imparcialidad y voz construyen confianza institucional."},{"id":"c3","source":"Colquitt et al. (2001, k=183)","dimension":"Justicia procedimental","outcome":"Compromiso organizacional","value":0.57,"note":"Las cuatro dimensiones de justicia explican el 45 % de satisfacción y 35 % de compromiso."},{"id":"c4","source":"Colquitt et al. (2001, k=183)","dimension":"Justicia distributiva","outcome":"Conductas de retiro","value":-0.5,"note":"La equidad en resultados (salario, cargas, ascensos) frena el retiro laboral."},{"id":"c5","source":"Zhao et al. (2007, k=51)","dimension":"Incumplimiento contrato psicológico","outcome":"Desconfianza","value":-0.65,"note":"Romper promesas destruye confianza (ρ = −0,65) y satisfacción (−0,54)."},{"id":"c6","source":"Zhao et al. (2007, k=51)","dimension":"Incumplimiento contrato psicológico","outcome":"Intención de rotar","value":0.42,"note":"Sube la intención (+0,42), aunque rotación real (+0,06) dependa de alternativas de mercado."},{"id":"c7","source":"Kurtessis et al. (2017, N=79.335)","dimension":"Soporte organizacional percibido","outcome":"Compromiso afectivo","value":0.69,"note":"El apoyo percibido es el mayor predictor del vínculo afectivo; reduce CWB org (−0,21)."},{"id":"c8","source":"Meyer et al. (2002) / Riketta","dimension":"Compromiso afectivo","outcome":"Intención de abandonar","value":-0.51,"note":"Solo el compromiso afectivo predice desempeño (+0,20); el de continuidad no predice."},{"id":"c9","source":"Judge et al. (2001, N=54.417)","dimension":"Satisfacción laboral","outcome":"Desempeño general","value":0.3,"note":"Relación más fuerte en la franja discrecional (calidad, reporte de riesgos y OCB)."}],"workLife":[{"name":"Carga de trabajo","score":2.1,"isSocialSystem":false,"diagnosis":"Sobrecarga crónica en picos de cosecha y fumigación sin recuperación."},{"name":"Control","score":2.4,"isSocialSystem":false,"diagnosis":"Baja latitud de decisión en fumigación; sin autoridad formal para detener reentrada."},{"name":"Recompensa","score":1.8,"isSocialSystem":true,"diagnosis":"Desequilibrio esfuerzo-recompensa y 58 % de contratistas sin contrato escrito."},{"name":"Comunidad","score":2.6,"isSocialSystem":true,"diagnosis":"27 % reporta conductas de acoso y 2 trabajadores aislados (0 lazos) en fumigación."},{"name":"Justicia","score":1.7,"isSocialSystem":true,"diagnosis":"Área más crítica: 61 % percibe baja justicia procedimental en sanciones y turnos."},{"name":"Valores","score":2.9,"isSocialSystem":true,"diagnosis":"Brecha entre el discurso de exportación segura y la práctica tolerada en campo."}],"karasek":[{"id":"alta-tension","name":"Alta Tensión (Job Strain)","demands":"Altas","control":"Bajo","effect":"Cuadrante de máximo riesgo psicosocial y cardiovascular: 1,5 a 1,8× mayor incidencia de enfermedad coronaria (Whitehall II, BMJ/Lancet 1997). Si coincide con ERI de Siegrist, HR = 1,41 (Dragano et al., 2017).","frutabellaNote":"Puesto de fumigación en Frutabella: presión de cosecha, exposición química, doble dependencia y sin facultad real de detener la reentrada.","riskTag":"Riesgo máximo"},{"id":"activo","name":"Trabajo Activo","demands":"Altas","control":"Alto","effect":"Promueve aprendizaje, dominio técnico, motivación intrínseca y crecimiento profesional sin generar desgaste crónico destructivo.","frutabellaNote":"Meta de rediseño para fumigación: mantener estándar operativo pero otorgar autoridad de detención, protocolos claros y participación en mejoras.","riskTag":"Aprendizaje y crecimiento"},{"id":"baja-tension","name":"Baja Tensión","demands":"Bajas","control":"Alto","effect":"Situación benigna con menor riesgo de estrés crónico; permite holgura para control preventivo.","frutabellaNote":"Equipos estables con procesos predecibles y autonomía controlada (ej. áreas consolidadas en La Troncal).","riskTag":"Situación benigna"},{"id":"pasivo","name":"Trabajo Pasivo","demands":"Bajas","control":"Bajo","effect":"Pérdida gradual de destrezas, apatía, desmotivación y desconexión frente a mejoras o alertas de seguridad.","frutabellaNote":"Tareas repetitivas sin rotación ni voz; genera bajo engagement y presenteísmo.","riskTag":"Pérdida de destrezas"}],"frames":[{"id":"unitarista","name":"Marco Unitarista","author":"Alan Fox (1966, 1974)","viewOfOrg":"Un equipo armonioso con un único propósito común y una sola fuente de autoridad legítima.","viewOfConflict":"El conflicto es patológico (mala comunicación o «agitadores externos») y debe suprimirse; el sindicato es un intruso.","incidentReading":"«Manipulación de agitadores; hay que identificar a los líderes del paro y sancionarlos disciplinariamente.»","ecuadorFit":"No coincide con el marco constitucional ecuatoriano; suele derivar en litigios, denuncias ante el MDT e inspecciones."},{"id":"pluralista","name":"Marco Pluralista","author":"Alan Fox (1966, 1974)","viewOfOrg":"Una coalición de grupos con intereses legítimamente distintos que cooperan y negocian reglas.","viewOfConflict":"El conflicto es inevitable y saludable si se institucionaliza mediante comités, negociación colectiva, quejas y mediación.","incidentReading":"«Hay intereses legítimamente distintos y un canal formal desbordado; corresponde activar el comité y abrir mediación.»","ecuadorFit":"Coincide directamente con la institucionalidad del Código del Trabajo (comité de empresa, contrato colectivo, mediación obligatoria de 15 días)."},{"id":"radical","name":"Marco Radical (Crítico)","author":"Richard Hyman (1975, 2001)","viewOfOrg":"Expresión de relaciones estructuralmente asimétricas entre capital y trabajo en la economía.","viewOfConflict":"No es fricción accidental ni mera divergencia regulable, sino consecuencia de la asimetría de poder.","incidentReading":"«El paro expresa la asimetría estructural: sin estabilidad contractual ni voz real, el conflicto reaparecerá en forma regulada o no regulada.»","ecuadorFit":"Explica las denuncias internacionales por antisindicalismo y precariedad de cuadrillas en cadenas agroexportadoras (Cap. 5 y 7)."}],"negotiation":[{"id":"distributiva","name":"1. Negociación Distributiva","logic":"Suma cero: lo que gana una parte lo cede la otra sobre un recurso fijo (el «pastel»).","sbuExample":"El monto exacto del incremento del SBU 2026 (+USD 12, de USD 470 a USD 482): cada dólar es costo salarial vs. ingreso directo.","plantTip":"Cuando una mesa se queda solo en lo distributivo, se atasca y deriva en conflicto o decreto."},{"id":"integrativa","name":"2. Negociación Integrativa","logic":"Suma positiva («ampliar el pastel»): soluciones donde ambas partes mejoran simultáneamente.","sbuExample":"Paquete del SBU 2026 incluyendo criterios de empleo, formalización y sostenibilidad productiva.","plantTip":"En planta: formalizar cuadrillas y mejorar seguridad reduce rotación (−4 pp) y días de carga, beneficiando a empresa y trabajadores."},{"id":"actitudes","name":"3. Estructuración de Actitudes","logic":"Gestión de la confianza, legitimidad y clima relacional con el que las partes volverán a sentarse.","sbuExample":"El consenso tripartito de diciembre 2025 cerró casi una década de decretos unilaterales y reconstruyó confianza para diciembre 2026.","plantTip":"Cada acuerdo cumplido revaloriza el sistema social; cada promesa rota (breach) genera desconfianza (ρ = −0,65)."},{"id":"intraorganizacional","name":"4. Negociación Intraorganizacional","logic":"Alineación interna dentro de cada bando (facciones sindicales, gerencia financiera vs. operaciones).","sbuExample":"Cada central sindical y cada cámara empresarial debió sostener internamente el acuerdo de USD 482 ante sus bases.","plantTip":"En Frutabella: alinear al directorio (nivel estratégico) con operaciones de El Guabo para sostener la formalización de contratistas."}],"legal":[{"id":"sindicato","block":"Relaciones laborales","norm":"Libertad de asociación y sindicato","articles":"CT arts. 440, 443, 444, 449 · OIT C87/C98","thresholdOrRule":"Mínimo 30 trabajadores fundadores (3 empleadores); registro en MDT máximo 30 días; directivas con personal propio.","frutabellaCheck":"El Guabo (320) y La Troncal (180) superan ampliamente el umbral; la alta rotación en cuadrillas dificulta estabilizar plantillas."},{"id":"comite-empresa","block":"Relaciones laborales","norm":"Comité de empresa","articles":"CT arts. 459 y 461","thresholdOrRule":"Operable en toda empresa con 30 trabajadores o más; negocia contratos colectivos y representa intereses económicos/sociales.","frutabellaCheck":"Aplica plenamente en Frutabella (500 trabajadores). Clave para institucionalizar el canal pluralista."},{"id":"contrato-colectivo","block":"Relaciones laborales","norm":"Contrato colectivo","articles":"CT arts. 220, 221, 233, 236, 239, 248 (ref. 2015)","thresholdOrRule":"Ampara a todos los trabajadores sean o no sindicalizados; revisión cada 2 años si es indefinido; prohibido despedir dirigentes en negociación.","frutabellaCheck":"Cobertura en Ecuador \u003c 1 % PEA. Evaluar en M10–M15 para estabilizar cuadrillas y fijar escalas salariales transparentes."},{"id":"huelga","block":"Relaciones laborales","norm":"Conflicto colectivo, mediación y huelga","articles":"CT arts. 467, 468, 470, 497-501, 505, 513-515","thresholdOrRule":"Pliego ante inspector → contestación 3 días → mediación obligatoria 15 días. Prohibido sustitutos. Servicios mínimos ≥ 20 % del plantel en interés social (aviso 20 días). Solidaria máx. 3 días.","frutabellaCheck":"Sin canales pluralistas, el conflicto cambia de forma (denuncias MDT/OIT, paros no regulados)."},{"id":"sbu-beneficios","block":"Relaciones laborales","norm":"Jornada, SBU 2026 y beneficios de ley","articles":"CT arts. 47, 55, 97, 111, 113, 196 · CNTS dic-2025","thresholdOrRule":"8h/día, 40h/sem; extras 50%/100%; 13.° (24-dic), 14.° (15-mar Costa / 15-ago Sierra), fondo reserva (año 2+), 15 % utilidades. SBU 2026 = USD 482 (USD 5.784/año).","frutabellaCheck":"58 % de contratistas en El Guabo sin contrato escrito representa contingencia laboral grave y ruptura del piso de Blau."},{"id":"de255","block":"Seguridad y salud","norm":"Decreto Ejecutivo 255 (Reglamento SST)","articles":"RO 554 (9-may-2024; sanciones ene-2025) · CT art. 434","thresholdOrRule":"Reemplaza al DE 2393. Comité paritario (3+3) obligatorio ≥ 50 trab.; delegado SST entre 10–49; reglamento de higiene \u003e 10 trab.; gestión tipo ISO 45001.","frutabellaCheck":"Obligatorio comité paritario tanto en El Guabo (320) como en La Troncal (180), incluyendo cobertura real de contratistas, más reglamento de higiene."},{"id":"cd513","block":"Riesgos del trabajo (IESS)","norm":"Resolución CD 513 del IESS (ref. CD 692, 2025)","articles":"Seguro General de Riesgos del Trabajo","thresholdOrRule":"Aviso de accidente en máximo 10 días; calificación de incapacidades; aporte patronal diferenciado por clase de riesgo y siniestralidad.","frutabellaCheck":"Fatalidad por intoxicación en fumigación + 3 accidentes con baja exigen aviso en 10 días, investigación y prevención para contener prima y responsabilidad."},{"id":"acoso-iso","block":"Normas complementarias","norm":"Ley de Acoso Laboral (2017) e ISO 45003:2021","articles":"RO 116 (9-nov-2017): CT arts. 42.36, 44, 46, 172-173, 545.8","thresholdOrRule":"Programa obligatorio de prevención de acoso, causales de visto bueno e indemnización adicional de 1 remuneración anual. ISO 45003 guía la gestión psicosocial.","frutabellaCheck":"27 % percibe conductas de acoso en Frutabella: riesgo legal inmediato (art. 545.8 CT) que exige protocolo en M4–M6."}],"businessMetrics":[{"line":"Desempeño bursátil","metric":"Retorno cartera GPTW vs. mercado","value":"≈ 4× (3,3× histórico)","source":"Great Place to Work (2024–2026)"},{"line":"Retención","metric":"Rotación en empresas de alta confianza","value":"≈ 50 % menos","source":"Great Place to Work"},{"line":"Engagement y rentabilidad","metric":"Q12 cuartil superior vs. inferior","value":"+23 % rentabilidad","source":"Gallup (meta-análisis Q12)"},{"line":"Engagement y seguridad","metric":"Q12 cuartil superior vs. inferior","value":"−63 % incidentes SST","source":"Gallup (meta-análisis Q12)"},{"line":"Engagement y ausentismo","metric":"Q12 cuartil superior vs. inferior","value":"−78 % ausentismo","source":"Gallup (meta-análisis Q12)"},{"line":"Desconexión laboral global","metric":"Pérdida mundial de productividad","value":"USD 8,9 billones/año (9 % PIB)","source":"Gallup, State of the Global Workplace"},{"line":"Salud mental global","metric":"Días perdidos por depresión y ansiedad","value":"12.000 M días · USD 1 billón/año","source":"OMS / OIT (2022)"},{"line":"Costo de reemplazo","metric":"Costo por cada baja directa","value":"0,5 a 2,0 salarios anuales","source":"Regla Gallup"},{"line":"Prácticas dañinas de gestión","metric":"Muertes atribuibles en EE.UU.","value":"≈ 120.000/año (\u003eUSD 300.000 M)","source":"Pfeffer (2018); Goh et al. (2015–16)"}],"realCases":[{"id":"hawthorne","title":"7.1 Hawthorne Works (Western Electric, Cicero)","period":"1924–1932","theoryLens":"Mayo (1933) · Roethlisberger \u0026 Dickson (1939) · Sistema social informal","facts":"En montaje de relés, 5 operadoras elevaron la producción de forma sostenida con pausas y atención. En tendido de cables (Bank Wiring Room), 14 hombres fijaron un tope informal sancionando al «rate buster» y al «chiseler».","socialMechanism":"El grupo informal y sus normas regulan la productividad y la conducta más allá del incentivo económico o del diagrama de flujo.","managementLesson":"La atención prestada al trabajador y la norma grupal son variables de producción de primer orden."},{"id":"banano","title":"7.2 Cadena Bananera Ecuatoriana","period":"Datos 2021–2025 (AEBE / FES-IEE / OIT)","theoryLens":"Kochan-Katz-McKersie · Karasek-Siegrist · Dunlop","facts":"Ecuador es 1.er exportador mundial: 364,16 M cajas de 18,14 kg en 2024 (+1,42 %, \u003e25 % comercio global; UE 29 %, Rusia 18 %), \u003e200.000 empleos directos y hasta 2 M indirectos. En El Oro se reportaron jornales de USD 25 (hombres) y USD 10–12 (mujeres eventuales), IESS irregular y sindicalización concentrada en comercio justo (SINUTRABE, ASOGUABO).","socialMechanism":"Decisiones del nivel estratégico (comprar por cuadrillas) determinan condiciones del nivel de base: alta demanda, control nulo y baja recompensa.","managementLesson":"Donde la red de reglas es delgada, el conflicto no desaparece: cambia de forma (denuncias OIT, presión de compradores europeos)."},{"id":"sbu2026","title":"7.3 Fijación Tripartita del SBU 2026 en Ecuador","period":"15 de diciembre de 2025","theoryLens":"Walton \u0026 McKersie (1965) — 4 subprocesos de negociación","facts":"El Consejo Nacional de Trabajo y Salarios fijó el SBU 2026 en USD 482 (+USD 12 sobre USD 470 de 2025) por consenso tripartito de centrales sindicales, cámaras empresariales y gobierno: primer acuerdo en casi una década.","socialMechanism":"Distributivo en el número, integrativo en el paquete (empleo y sector productivo), estructurador de confianza hacia diciembre 2026 e intraorganizacional en cada gremio.","managementLesson":"Para destrabar mesas distributivas, hay que ampliar el pastel con agenda integrativa y cuidar la relación como activo."},{"id":"challenger","title":"7.4 Transbordador Challenger y Normalización de la Desviación","period":"28 de enero de 1986","theoryLens":"Diane Vaughan (1996) · Cultura informada (Reason)","facts":"El transbordador se desintegró 73 s tras el despegue por pérdida de elasticidad de los anillos O a −2 °C. En misiones previas con daños similares, la ausencia de catástrofe se interpretó como prueba de margen aceptable.","socialMechanism":"La desviación normalizada institucionaliza el atajo como «la manera real de trabajar aquí» (exactamente como la reentrada flexible en fumigación de Frutabella).","managementLesson":"Ningún cambio tecnológico corrige una desviación que el sistema social aprendió a considerar normal; se requiere auditar norma oficial vs. real y reporte sin castigo."}],"tools":[{"name":"Escala de Rizzo (1970)","measures":"Conflicto (8 ítems) y ambigüedad/claridad de rol (6 ítems)","extension":"14 ítems, Likert 7","typicalUse":"Diagnóstico de puesto y supervisión (ej. fumigación vs. empacado)"},{"name":"Gallup Q12","measures":"Engagement de la unidad de trabajo (12 ítems)","extension":"12 ítems (20 min)","typicalUse":"Pulso anual/semestral por área — nunca promediar ocultando áreas críticas"},{"name":"COPSOQ / ISTAS21 (media)","measures":"Riesgos psicosociales (21 dimensiones; demanda-control-apoyo)","extension":"≈ 95 ítems","typicalUse":"Evaluación formal por grupos homogéneos (traducción operativa ISO 45003)"},{"name":"SUSESO / ISTAS21 breve","measures":"6 dimensiones psicosociales clave","extension":"20 preguntas","typicalUse":"Cribado rápido en planta agroindustrial"},{"name":"F-Psico (NTP 926, INSST)","measures":"9 factores psicosociales con percentiles y 4 niveles de riesgo","extension":"44–89 ítems","typicalUse":"Evaluación formal detallada por grupos homogéneos de exposición"},{"name":"eNPS","measures":"Lealtad y pulso rápido de clima (0–10)","extension":"1 pregunta + ¿por qué?","typicalUse":"Pulso mensual o trimestral; requiere módulo causal (justicia/carga)"},{"name":"Sociometría / Centralidad","measures":"Densidad D, centralidad de grado C, intermediación y aislados","extension":"Nominación o datos","typicalUse":"Detectar líderes informales y trabajadores aislados en cuadrillas críticas"}],"fumNodes":[{"id":"senior","label":"Senior (Líder)","roleTag":"Estrella sociométrica · g = 7","degree":7,"x":260,"y":155,"kind":"leader","note":"Fumigador senior: concentra 7 de 9 lazos posibles (C = 7/9 = 0,78). Canal obligatorio para transmitir protocolo de reentrada y mentoría técnica."},{"id":"f1","label":"Carlos","roleTag":"Operador · g = 4","degree":4,"x":175,"y":72,"kind":"normal","note":"Conectado al senior y al núcleo norte de la cuadrilla."},{"id":"f2","label":"Luis","roleTag":"Operador · g = 4","degree":4,"x":345,"y":72,"kind":"normal","note":"Puente entre el senior y los aplicadores veteranos."},{"id":"f3","label":"Jorge","roleTag":"Operador · g = 3","degree":3,"x":115,"y":155,"kind":"normal","note":"Intercambia dudas técnicas con Carlos, Mateo y el senior."},{"id":"f4","label":"Mateo","roleTag":"Operador · g = 3","degree":3,"x":175,"y":245,"kind":"normal","note":"Vinculado al senior y a los operarios de mezcla."},{"id":"f5","label":"Pedro","roleTag":"Operador · g = 3","degree":3,"x":345,"y":245,"kind":"normal","note":"Apoya en calibración de bombas junto a Luis y el senior."},{"id":"f6","label":"Raúl","roleTag":"Operador · g = 2","degree":2,"x":405,"y":155,"kind":"normal","note":"Conectado con Luis y el senior."},{"id":"f7","label":"Diego","roleTag":"Operador · g = 2","degree":2,"x":260,"y":42,"kind":"normal","note":"Conectado con Carlos y el senior."},{"id":"ais1","label":"Nuevo 1","roleTag":"AISLADO · g = 0","degree":0,"x":58,"y":262,"kind":"isolated","note":"C = 0/9 = 0,00 (0 lazos). Perfil de máximo riesgo de error no corregido y accidente químico sin testigo. Requiere inducción en pareja con el senior."},{"id":"ais2","label":"Nuevo 2","roleTag":"AISLADO · g = 0","degree":0,"x":462,"y":262,"kind":"isolated","note":"C = 0/9 = 0,00 (0 lazos). Sin red de consulta ni respaldo en campo. Intervención prioritaria: rotación programada y buddy system."}],"fumEdges":[["senior","f1"],["senior","f2"],["senior","f3"],["senior","f4"],["senior","f5"],["senior","f6"],["senior","f7"],["f1","f7"],["f1","f3"],["f1","f2"],["f2","f6"],["f2","f5"],["f3","f4"],["f4","f5"]],"synoptic":[{"framework":"TGS / Sistema abierto","explains":"Por qué la organización es un organismo y no una máquina","unit":"El sistema y sus fronteras","keyConcepts":"Entropía negativa, equifinalidad, retroalimentación, subsistemas","reference":"Bertalanffy (1968); Katz y Kahn (1966)","plantUse":"Leer la empresa como flujo; detectar ceguera de codificación"},{"framework":"Sociotécnico","explains":"Por qué el cambio técnico falla sin el social","unit":"Sistema sociotécnico conjunto","keyConcepts":"Optimización conjunta, grupo primario","reference":"Trist y Bamforth (1951)","plantUse":"Diseñar cambios de tecnología y turnos con el grupo"},{"framework":"Equidad e intercambio","explains":"Cómo se evalúan recompensas y trato","unit":"Comparación persona-referente","keyConcepts":"Razón insumo/producto, referente, intercambio social","reference":"Adams (1963); Blau (1964)","plantUse":"Diseñar escalas salariales y promociones defendibles"},{"framework":"Justicia y contrato psicológico","explains":"Qué pasa cuando el trato es injusto o se rompen promesas","unit":"Percepción individual","keyConcepts":"4 dimensiones de justicia; incumplimiento (breach)","reference":"Colquitt et al. (2001); Rousseau (1989); Zhao et al. (2007)","plantUse":"Procesos de decisión con voz; cumplir promesas"},{"framework":"Demanda-control / ERI","explains":"Cómo el diseño del trabajo enferma","unit":"El puesto de trabajo","keyConcepts":"Latitud de decisión; desequilibrio esfuerzo-recompensa","reference":"Karasek (1979); Siegrist (1996)","plantUse":"Rediseñar puestos de alta tensión (fumigación); revisar recompensas"},{"framework":"Relaciones industriales","explains":"Cómo se ordena el conflicto trabajo-capital","unit":"Sistema de relaciones laborales","keyConcepts":"Actores, contextos, ideología, red de reglas; 3 niveles","reference":"Dunlop (1958); Kochan et al. (1986)","plantUse":"Ubicar cada conflicto en su nivel y marco legal"},{"framework":"Burnout / Áreas de vida laboral","explains":"Por qué el desgaste es un problema del puesto","unit":"Ajuste persona-puesto","keyConcepts":"6 áreas: carga, control, recompensa, comunidad, justicia, valores","reference":"Maslach y Leiter (1997/2016)","plantUse":"Diagnóstico y rediseño con MBI/AWS (CIE-11)"},{"framework":"Cultura de seguridad","explains":"Cómo la desviación se normaliza","unit":"Supuestos compartidos","keyConcepts":"Normalización de la desviación; cultura informada","reference":"Vaughan (1996); Reason (1997)","plantUse":"Auditar brecha entre norma oficial y norma real"}],"mentalMap":[{"id":"r1","title":"Rama 1 · ¿Por qué importa?","focus":"Fundamentos sistémicos","items":"Boulding (Nivel VIII, rol) · Katz y Kahn (sistema abierto) · Barnard (formal + informal) · Trist (sociotécnico) · Senge (límites al crecimiento)"},{"id":"r2","title":"Rama 2 · ¿Cómo influye en la conducta?","focus":"Cadena empírica actitudinal","items":"Adams (equidad) · Colquitt (justicia ρ=0,62) · Zhao (contrato roto −0,65) · Meyer-Allen (compromiso afectivo) · Judge (satisfacción→desempeño r=0,30)"},{"id":"r3","title":"Rama 3 · ¿Cómo daña la salud?","focus":"Psicosocial, burnout y SST","items":"Karasek (demanda-control, Whitehall II) · Siegrist (ERI HR 1,16–1,41) · Maslach (6 áreas) · CIE-11 (fenómeno ocupacional) · Pfeffer (120k muertes)"},{"id":"r4","title":"Rama 4 · ¿Quién la ordena?","focus":"Relaciones laborales","items":"Dunlop (red de reglas) · Fox e Hyman (unitarista/pluralista/radical) · Kochan-Katz-McKersie (3 niveles) · Walton-McKersie (4 subprocesos) · OIT (C87/C98)"},{"id":"r5","title":"Rama 5 · ¿Qué reglas rigen en Ecuador?","focus":"Marco normativo 2026","items":"CT arts. 440, 459, 220, 467, 515 · SBU 2026 USD 482 · Densidad ≈3,65 % / cobertura \u003c1 % · DE 255 (2024) · CD 513 · Ley Acoso 2017"},{"id":"r6","title":"Rama 6 · ¿Cómo se gestiona?","focus":"Medición y caso de negocio","items":"ISO 45003 · Rizzo · COPSOQ/ISTAS21 · F-Psico · Q12 (−63 % incidentes) · eNPS · Sociometría · GPTW ≈4× · ROI social"}],"glossary":[{"term":"Sistema social de la organización","definition":"Red de roles, normas, valores, estructuras y relaciones por la que la organización importa, transforma y renueva su energía social."},{"term":"Sistema abierto","definition":"Sistema que intercambia energía e información con su entorno y se mantiene en estado estable mediante flujo continuo (Bertalanffy)."},{"term":"Entropía negativa","definition":"Capacidad del sistema abierto de importar más energía de la que gasta, revirtiendo la tendencia al desorden."},{"term":"Rol","definition":"Conducta esperada asociada a una posición; unidad básica del sistema social (Boulding, Parsons)."},{"term":"Conjunto de roles (role-set)","definition":"Pluralidad de contrapartes que fijan expectativas sobre quien ocupa una posición (Merton)."},{"term":"Organización informal","definition":"Interacciones personales espontáneas que coexisten con la formal y son condición de su operación (Barnard)."},{"term":"Optimización conjunta","definition":"Principio sociotécnico: los sistemas técnico y social deben diseñarse juntos (Trist y Bamforth)."},{"term":"Equidad (razón de Adams)","definition":"Comparación entre la razón resultados/aportes propia y la del referente; su desequilibrio reordena la conducta."},{"term":"Intercambio social (Blau)","definition":"Relación difusa y de largo plazo basada en confianza, cuyas obligaciones no son exigibles pero sostienen el desempeño."},{"term":"Justicia organizacional","definition":"Percepción de equidad en resultados (distributiva), procesos (procedimental), trato (interpersonal) y explicaciones (informativa)."},{"term":"Contrato psicológico","definition":"Creencias sobre los términos de reciprocidad entre persona y organización (Rousseau); su incumplimiento (breach) destruye confianza."},{"term":"Compromiso afectivo","definition":"Vínculo emocional con la organización («me quedo porque quiero»); el único de los tres componentes que predice desempeño."},{"term":"OCB (ciudadanía organizacional)","definition":"Conducta discrecional no recompensada formalmente que en agregado mejora el funcionamiento (Organ)."},{"term":"CWB (conducta contraproductiva)","definition":"Conducta que daña a la organización o a sus miembros (Robinson y Bennett)."},{"term":"Alta tensión (job strain)","definition":"Combinación de altas demandas con baja latitud de decisión; el cuadrante de máximo riesgo del modelo de Karasek."},{"term":"Desequilibrio esfuerzo-recompensa","definition":"Modelo de Siegrist: alto esfuerzo con baja recompensa genera estrés crónico y riesgo cardiovascular."},{"term":"Burnout","definition":"Síndrome ocupacional de agotamiento, cinismo y eficacia reducida por estrés laboral crónico no gestionado (CIE-11)."},{"term":"Presenteísmo","definition":"Asistir al trabajo con la capacidad reducida por enfermedad; su costo productivo supera al del ausentismo."},{"term":"Normalización de la desviación","definition":"Redefinición gradual de lo anómalo como aceptable porque no ha causado daño —todavía— (Vaughan)."},{"term":"Red de reglas (web of rules)","definition":"Producto del sistema de relaciones industriales: contratos, reglamentos, laudos y leyes que gobiernan el trabajo (Dunlop)."},{"term":"Marco unitarista / pluralista / radical","definition":"Lentes de Fox e Hyman sobre el conflicto laboral: patología a suprimir / divergencia a institucionalizar / expresión de clase."},{"term":"Negociación distributiva / integrativa","definition":"Subprocesos de Walton y McKersie: suma cero sobre el pastel vs. ampliación del pastel."},{"term":"Trabajo decente","definition":"Estándar de la OIT (1999): trabajo productivo con libertad, equidad, seguridad y dignidad."},{"term":"eNPS","definition":"Net Promoter de empleados: promotores (9-10) menos detractores (0-6) sobre el total, por cien."}],"quiz":[{"id":1,"question":"Según Boulding, la unidad de análisis de las organizaciones sociales (nivel VIII) es:","options":["La persona completa","El rol","El puesto de trabajo","El grupo primario"],"correctIndex":1,"explanation":"Boulding (1956): «la unidad de tales sistemas no es quizá la persona, sino el ROL» (Nivel VIII). Clave oficial: b."},{"id":2,"question":"La característica del sistema abierto que explica por qué la organización debe «renovar su energía social» es:","options":["La equifinalidad","La homeostasis","La entropía negativa","La diferenciación"],"correctIndex":2,"explanation":"Entropía negativa: importar más energía de la que se gasta para revertir la tendencia al desorden (Bertalanffy; Katz y Kahn). Clave oficial: c."},{"id":3,"question":"En el meta-análisis de Colquitt et al. (2001), la dimensión de justicia con mayor correlación corregida con la satisfacción laboral es:","options":["Distributiva","Procedimental","Interpersonal","Informativa"],"correctIndex":1,"explanation":"La justicia procedimental alcanza ρ = 0,62 con satisfacción laboral (k = 183 estudios), superando a la distributiva (0,56). Clave oficial: b."},{"id":4,"question":"El hallazgo de Zhao et al. (2007) sobre la rotación real tras el incumplimiento del contrato (ρ = +0,06) indica que:","options":["El incumplimiento no importa","Destruye la intención de quedarse, pero irse depende de oportunidades del mercado","El contrato psicológico no afecta la rotación","Los meta-análisis no sirven para predecir rotación"],"correctIndex":1,"explanation":"La intención de rotar sube fuertemente (ρ = +0,42), pero la salida real depende de las alternativas disponibles en el mercado laboral. Clave oficial: b."},{"id":5,"question":"El cuadrante de máxima tensión del modelo de Karasek combina:","options":["Baja demanda y alto control","Alta demanda y alto control","Alta demanda y bajo control","Baja demanda y bajo control"],"correctIndex":2,"explanation":"Alta demanda + bajo control = alta tensión (job strain), validado epidemiológicamente en Whitehall II (1,5–1,8× riesgo coronario). Clave oficial: c."},{"id":6,"question":"En el modelo de Kochan, Katz y McKersie, la decisión de comprar la fruta a productores independientes en lugar de producirla pertenece al nivel:","options":["De base","Intermedio","Estratégico","Regulatorio"],"correctIndex":2,"explanation":"El nivel estratégico (superior) abarca decisiones de inversión, tecnología, localización y make-or-buy que determinan las condiciones de la base. Clave oficial: c."},{"id":7,"question":"El umbral legal para constituir un sindicato en Ecuador es de ___ trabajadores y el comité de empresa opera desde ___:","options":["20 / 30","30 / 30","30 / 15","15 / 30"],"correctIndex":1,"explanation":"Código del Trabajo: art. 443 (sindicato mínimo 30 trabajadores) y art. 459 (comité de empresa desde 30 trabajadores). Clave oficial: b."},{"id":8,"question":"Durante una huelga en servicios de interés social, el Código del Trabajo exige garantizar servicios mínimos con la permanencia en el trabajo de al menos:","options":["El 10 %","El 20 %","El 50 %","El 80 % del plantel"],"correctIndex":1,"explanation":"Art. 515 del Código del Trabajo: permanencia de un número no inferior al 20 % del plantel en servicios públicos e interés social. Clave oficial: b."}],"essays":[{"id":9,"question":"Explique con la teoría de Adams por qué dos trabajadores con idéntico salario pueden tener percepciones de equidad opuestas, y qué haría usted como gerente.","modelGuide":"Según Adams (1963), las personas comparan la razón O/I propia con la de un referente (no el salario absoluto). En el ejemplo 11.1, A y B ganan USD 520, pero A tiene 4 años y dobles turnos (razón 86,7) frente a B con 2 años y sin dobles (260), generando E = 0,33 (infrarrecompensa severa). Como gerente: corregir la razón reconociendo antigüedad/turnos y transparentar una escala salarial pública."},{"id":10,"question":"Con la matriz demanda-control, caracterice el puesto de fumigador del caso Frutabella y proponga dos intervenciones de rediseño.","modelGuide":"El puesto de fumigación cae en el cuadrante de Alta Tensión (altas demandas por presión de cosecha y riesgo químico + bajo control/doble dependencia, Rizzo claridad 3,1/7 y conflicto 5,0/7). Rediseños: (1) otorgar autoridad formal de detención y protocolo estricto de tiempos de reentrada (elevar control); (2) eliminar doble dependencia e integrar a los 2 nuevos aislados mediante mentoría en pareja con el senior."},{"id":11,"question":"Compare la lectura unitarista, pluralista y radical del paro de una cuadrilla contratista, y argumente cuál coincide con la institucionalidad ecuatoriana.","modelGuide":"Unitarista: lo lee como agitación que debe sancionarse. Pluralista: reconoce intereses legítimos y canal formal desbordado, proponiendo comité y mediación. Radical: señala la asimetría estructural derivada de la contratación precaria por cuadrillas. La lectura pluralista coincide con el Código del Trabajo ecuatoriano (comité de empresa art. 459, mediación obligatoria 15 días art. 470, contrato colectivo art. 220)."},{"id":12,"question":"Su gerente afirma que «el clima no se mide en dinero». Construya en cinco líneas el caso de negocio del sistema social con las cifras de la unidad.","modelGuide":"Los meta-análisis prueban que justicia, soporte y contrato explican 35–45 % de satisfacción y compromiso, que predicen rotación (−0,51) y desempeño (r=0,30). Gallup Q12 muestra +23 % rentabilidad, −63 % incidentes SST y −78 % ausentismo en el cuartil superior; GPTW supera ≈4× el retorno del mercado con la mitad de rotación. Cada baja cuesta 0,5–2,0 salarios anuales (en Frutabella USD 69,4k–277,6k solo en directos) y una fatalidad suma 6.000 días de carga (143× el resto del año). El plan de USD 85.000/año se paga como cartera y cumple el DE 255."}],"rubric":[{"id":"resumen","section":"1. Resumen ejecutivo","expected":"Media página: hallazgo central, propuesta, retorno esperado","maxPoints":10},{"id":"diagnostico","section":"2. Diagnóstico con marcos","expected":"Cada hallazgo ubicado en marco y nivel; uso correcto de autores y cifras","maxPoints":20},{"id":"legal","section":"3. Verificación legal","expected":"Checklist normativo aplicado al caso con artículos citados","maxPoints":15},{"id":"calculos","section":"4. Cálculos verificados","expected":"IF/IG, rotación, eNPS, costo y ROI reproducibles","maxPoints":15},{"id":"psicosocial","section":"5. Plan psicosocial y participación","expected":"Instrumento justificado; intervención por áreas de vida laboral; arquitectura de comités","maxPoints":20},{"id":"plan18","section":"6. Plan de 18 meses y tablero","expected":"Hitos, responsables, metas y frecuencia de medición","maxPoints":10},{"id":"referencias","section":"7. Referencias y presentación","expected":"Citas correctas; redacción profesional; anexos de cálculo","maxPoints":10}],"initialCase":{"teamMembers":"","courseGroup":"","submissionDate":"2026-12-04","f1ExecutiveSummary":"","f1MapDiagnosis":"","f1KochanAndFoxReading":"","f1LegalChecklist":[{"requirement":"Comité paritario SST (El Guabo 320 / La Troncal 180 + cuadrillas)","normRef":"DE 255 (2024) ≥ 50 trab.","status":"Parcial","actionNeeded":""},{"requirement":"Reglamento de Higiene y Seguridad aprobado","normRef":"CT art. 434 / DE 255 (\u003e10 trab.)","status":"Parcial","actionNeeded":""},{"requirement":"Protocolo y programa de prevención de acoso laboral","normRef":"Ley Acoso 2017 · CT arts. 42.36 y 545.8","status":"Incumple","actionNeeded":""},{"requirement":"Aviso de accidente y gestión de prima IESS (fatalidad + 3 bajas)","normRef":"Res. CD 513 (aviso ≤ 10 días)","status":"Parcial","actionNeeded":""},{"requirement":"Contratos escritos y prohibición de tercerización irregular","normRef":"CT arts. 440 y ss. / Mandato 8","status":"Incumple","actionNeeded":""}],"f1SubcontractingRisk":"","f2IfIgInterpretation":"","f2TurnoverAndEnpsCalc":"","f2RoiComparison":"","f3PsychosocialInstrumentChoice":"","f3SixAreasIntervention":"","f3FumigationRedesignAndNetwork":"","f3ParticipationArchitecture":"","f3CollectiveContractEval":"","f4PlanBlocks":[{"months":"M1–M3","focus":"Diagnóstico (Q12, Rizzo, COPSOQ breve, mapeo de red fumigación)","responsible":"SST + TH","kpiTarget":"Línea base 100% cuadrillas y áreas"},{"months":"M4–M6","focus":"Comité paritario + reglamento (DE 255) + protocolo acoso (Ley 2017)","responsible":"Gerencia + SST + Legal","kpiTarget":"2 comités activos · 0 brechas legales"},{"months":"M7–M12","focus":"Formalización progresiva de contratistas (arts. 440+) + escala salarial transparente","responsible":"Directorio + TH","kpiTarget":"58% sin contrato → 0% · rotación \u003c 8%"},{"months":"M10–M15","focus":"Evaluación contrato colectivo (arts. 220+) + mediación preventiva","responsible":"Gerencia + Comité Empresa","kpiTarget":"Protocolo quejas y acuerdo marco"},{"months":"M13–M18","focus":"Liderazgo y justicia procedimental (revisión de sanciones y reglas claras)","responsible":"Supervisores + TH","kpiTarget":"Justicia baja 61% → \u003c 35% · eNPS ≥ +10"},{"months":"M16–M18","focus":"Medición final (IF/IG, eNPS, rotación, casi-accidentes) y ajuste del sistema","responsible":"SST + Directorio","kpiTarget":"Rotación ≤ 6,8% · 6 reportes/mes · 0 fatalidades"}],"f4MonthlyDashboard":"","f4RubricScores":{"resumen":7,"diagnostico":14,"legal":11,"calculos":11,"psicosocial":14,"plan18":7,"referencias":7},"f4FinalConclusion":""},"exampleCase":{"teamMembers":"Equipo Modelo — Ingeniería Industrial / Seguridad Industrial","courseGroup":"Cuarto Semestre · Paralelo A","submissionDate":"2026-12-04","f1ExecutiveSummary":"El diagnóstico de Frutabella del Pacífico S.A. (500 trabajadores) revela que la fatalidad en fumigación (IG = 1.071,28 frente a 7,45 sin fatalidad), la brecha de rotación entre El Guabo (15,0 %) y La Troncal (3,3 %) y el eNPS negativo (−11,4) tienen una misma raíz: un sistema social fragmentado por la contratación precaria por cuadrillas (58 % sin contrato escrito), baja justicia procedimental (61 %) y alta tensión en fumigación. Proponemos un plan escalonado de 18 meses con presupuesto de USD 85.000/año que integra rediseño sociotécnico, cumplimiento normativo (DE 255 / Ley 2017) y formalización gradual, generando ahorros anuales en cartera de USD 57.840 a USD 231.360 en rotación directa más la prevención de eventos fatales (6.000 días de carga).","f1MapDiagnosis":"Rama 1-2: incumplimiento del contrato psicológico (Rousseau/Zhao) y baja justicia procedimental (61 %, Colquitt ρ=0,62 satisfacción / 0,61 confianza) junto a percepción de inequidad (Adams) explican el eNPS de −11,4 y el compromiso afectivo insuficiente. Rama 3: fumigación combina Alta Tensión de Karasek (alta demanda + bajo control, Rizzo claridad 3,1/7 y conflicto 5,0/7), ERI de Siegrist y normalización de la desviación (Vaughan: reentrada «flexible»), además de 6 áreas de Maslach por debajo de 3,5 (justicia 1,7; recompensa 1,8; carga 2,1) y 27 % que percibe acoso. Rama 4-6: dos aislados (g=0) en cuadrilla de fumigación (D=0,31) elevan la exposición a accidentes sin testigo.","f1KochanAndFoxReading":"En el modelo de tres niveles de Kochan, Katz y McKersie (1986), la brecha de rotación 15,0 % vs. 3,3 % nace en el nivel estratégico (decisión de operar El Guabo con 140 contratistas por cuadrillas) y se transmite al nivel de base con un nivel intermedio vacío. Bajo Alan Fox, la respuesta histórica de la empresa ha sido unitarista (tratar quejas y rotación como indisciplina o costo inevitable). Para alinearse al Código del Trabajo ecuatoriano debe migrar a una arquitectura pluralista institucionalizada.","f1LegalChecklist":[{"requirement":"Comité paritario SST (El Guabo 320 / La Troncal 180 + cuadrillas)","normRef":"DE 255 (2024) ≥ 50 trab.","status":"Parcial","actionNeeded":"Constituir/reactivar comité paritario (3+3) en ambas divisiones incorporando explícitamente la gestión preventiva de cuadrillas."},{"requirement":"Reglamento de Higiene y Seguridad aprobado","normRef":"CT art. 434 / DE 255 (\u003e10 trab.)","status":"Parcial","actionNeeded":"Actualizar e inscribir en el SUT del MDT incorporando protocolos estrictos de reentrada química y autoridad de detención."},{"requirement":"Protocolo y programa de prevención de acoso laboral","normRef":"Ley Acoso 2017 · CT arts. 42.36 y 545.8","status":"Incumple","actionNeeded":"Aprobar programa de prevención y canal confidencial de denuncia antes del mes 6 para mitigar el 27 % de reporte y evitar indemnizaciones de 1 salario anual."},{"requirement":"Aviso de accidente y gestión de prima IESS (fatalidad + 3 bajas)","normRef":"Res. CD 513 (aviso ≤ 10 días)","status":"Parcial","actionNeeded":"Verificar avisos oportunos en 10 días, cerrar investigación causal sistémica y documentar medidas ante el IESS."},{"requirement":"Contratos escritos y prohibición de tercerización irregular","normRef":"CT arts. 440 y ss. / Mandato 8","status":"Incumple","actionNeeded":"Regularizar de inmediato al 58 % de contratistas sin contrato escrito y planificar transición a contratación directa/formalizada en M7–M12."}],"f1SubcontractingRisk":"Mantener 58 % de los 140 contratistas (~81 personas) sin contrato escrito expone a Frutabella a solidaridad patronal, glosas del IESS, sanciones del Ministerio del Trabajo bajo prohibición de tercerización precaria y denuncias internacionales de compradores europeos (UE = 29 % del banano ecuatoriano).","f2IfIgInterpretation":"Con HH = 500 × 48 × 47 = 1.128.000 horas-hombre, 3 accidentes con baja (42 días) y 1 fatalidad (6.000 días de carga OIT/IESS), resulta IF = 0,53 accidentes/100 trab-año e IG = 1.071,28 días/100 trab-año (frente a IG = 7,45 sin la fatalidad). La fatalidad pesa 143 veces más que todo el resto del año: demuestra que el IF «bajo» oculta el riesgo de cola crítica.","f2TurnoverAndEnpsCalc":"Rotación 2026: El Guabo 48/320 = 15,0 % (30 contratistas + 18 directos); La Troncal 6/180 = 3,3 %; Total 54/500 = 10,8 %. Costo de las 24 bajas de nómina directa al SBU 2026 (USD 482 × 12 = USD 5.784/año): USD 69.408 (0,5×) a USD 277.632 (2,0×). eNPS (n=412): (96 − 143)/412 × 100 = −11,4 (23,3 % promotores, 42,0 % pasivos, 34,7 % detractores; serie −24,0 → −19,0 → −15,4 → −11,4).","f2RoiComparison":"Meta a 18 meses: bajar rotación total de 10,8 % a 6,8 % (−4 pp = 20 bajas evitadas/año). Ahorro en nómina directa: USD 57.840 (0,5×) a USD 231.360 (2,0×). Frente al presupuesto anual de USD 85.000: ROI conservador = −32 % y ROI escenario alto = +172 %. Bajo lectura honesta de cartera, el plan se autofinancia al incorporar la estabilización de las 30 bajas de contratistas, la prevención de una fatalidad (6.000 días de carga y litigios) y la ganancia de productividad del engagement (+23 % rentabilidad, −63 % incidentes, −78 % ausentismo según Gallup Q12).","f3PsychosocialInstrumentChoice":"Seleccionamos SUSESO/ISTAS21 breve (20 preguntas, 6 dimensiones) como cribado rápido en M1–M3 por su alineación directa con el modelo demanda-control-apoyo de Karasek-Johnson y la guía ISO 45003, complementado con F-Psico (NTP 926) en el grupo homogéneo crítico de fumigación y la escala de Rizzo (14 ítems) + Gallup Q12 por unidad (sin promediar por empresa).","f3SixAreasIntervention":"Intervención priorizada sobre las 6 áreas de Maslach y Leiter (meta ≥ 3,5): Justicia (1,7 → revisión participativa de sanciones y turnos con voz); Recompensa (1,8 → formalización de contratos y escala transparente por antigüedad/riesgo); Carga (2,1 → balanceo de cuadrillas y pausas reguladas); Control (2,4 → autoridad de detención en fumigación); Comunidad (2,6 → protocolo de acoso 2017 y mentoría de red); Valores (2,9 → alinear decisiones del directorio con cero tolerancia a atajos).","f3FumigationRedesignAndNetwork":"Rediseño de fumigación (de Alta Tensión a Trabajo Activo): eliminar doble dependencia definiendo mando único técnico para tiempos de reentrada con facultad expresa de detener el ingreso si hay exposición (fin a la desviación normalizada de Vaughan). En la red sociométrica (n=10, m=14, D=0,31): involucrar al fumigador senior (grado 7, C=0,78) como mentor formal e integrar a los 2 trabajadores nuevos aislados (grado 0) mediante inducción en parejas, rotación programada y reuniones semanales de cuadrilla.","f3ParticipationArchitecture":"Arquitectura pluralista de dos caras: (1) Comité Paritario de SST (DE 255, 3+3 en cada división) enfocado en condiciones de trabajo, reporte de casi-accidentes sin castigo y seguimiento psicosocial; (2) Comité de Empresa (CT art. 459) y protocolo formal de quejas/justicia procedimental enfocado en condiciones económicas, turnos y prevención de acoso.","f3CollectiveContractEval":"Evaluación de contrato colectivo (CT arts. 220 y ss.): impulsarlo de manera integrativa (Walton y McKersie) en M10–M15 aportaría estabilidad de plantilla, reducción de conflictividad no regulada y mejor reputación ante compradores de la UE. El nivel estratégico percibirá rigidez de costos fijos y menor margen discrecional; por ello debe negociarse con cláusulas integrativas vinculadas a seguridad, capacitación y retención.","f4PlanBlocks":[{"months":"M1–M3","focus":"Diagnóstico base: Q12 por división, Rizzo, SUSESO/ISTAS21 breve y sociograma fumigación","responsible":"Responsable SST + TH","kpiTarget":"≥ 90% participación · 0 aislados sin pareja"},{"months":"M4–M6","focus":"Comités paritarios (DE 255), reglamento higiene (art. 434), protocolo acoso (Ley 2017) y regla reentrada","responsible":"Gerencia + SST + Legal","kpiTarget":"100% cumplimiento legal · 3 reportes casi-acc./mes"},{"months":"M7–M12","focus":"Formalización progresiva contratistas (0% sin contrato escrito) y escala salarial transparente (Adams)","responsible":"Directorio + TH","kpiTarget":"0% sin contrato · rotación total ≤ 8,5%"},{"months":"M10–M15","focus":"Mesa de diálogo pluralista, evaluación de contrato colectivo (arts. 220+) y mediación preventiva","responsible":"Gerencia + Comité Empresa","kpiTarget":"Protocolo quejas operativo · 0 paros/denuncias"},{"months":"M13–M18","focus":"Formación de supervisores en liderazgo justo, voz procedimental y cultura informada (Reason)","responsible":"Supervisores + TH","kpiTarget":"Justicia baja \u003c 35% · acoso percibido \u003c 5%"},{"months":"M16–M18","focus":"Auditoría final IF/IG, eNPS, Q12, rotación y cierre financiero de ROI social","responsible":"SST + Directorio","kpiTarget":"Rotación ≤ 6,8% · eNPS ≥ +10 · 6 casi-acc./mes · 0 fatalidades"}],"f4MonthlyDashboard":"Tablero mensual ante Directorio y Comité Paritario: (1) IF e IG desglosado con y sin eventos graves; (2) Tasa de reporte de casi-accidentes (meta ascendente 0,8 → 6/mes como indicador de confianza); (3) Rotación separada El Guabo vs. La Troncal y % de contratos formalizados; (4) Pulso trimestral eNPS + pregunta causal; (5) Seguimiento semestral Q12, Rizzo en fumigación y percepción de justicia procedimental (\u003c 35 %).","f4RubricScores":{"resumen":10,"diagnostico":20,"legal":15,"calculos":15,"psicosocial":20,"plan18":10,"referencias":10},"f4FinalConclusion":"Gestionar el sistema social de Frutabella del Pacífico S.A. no es una iniciativa blanda sino gestión de colas de riesgo: una sola fatalidad pesa 143 veces más en el IG que el resto del año junto. Al alinear el nivel estratégico (formalización de cuadrillas), el intermedio (comités y reglas justas) y la base (rediseño de fumigación e integración de aislados), el plan de USD 85.000/año protege vidas, asegura cumplimiento del DE 255 y construye una ventaja económica sostenible."}};
+  const STORAGE_KEY = 'unidad3_importancia_frutabella_standalone_v1';
+  const VALID_TABS = ['resumen', 'fundamentos-actitudes', 'relaciones-ecuador', 'negocio-casos', 'calculadoras-quiz', 'caso-frutabella'];
+
+  const state = {
+    tab: 'resumen',
+    phase: 1,
+    activeBranch: DATA.mentalMap[0].id,
+    activeKarasek: DATA.karasek[0].id,
+    activeFrame: 'pluralista',
+    legalFilter: 'Todos',
+    activeCaseId: DATA.realCases[0].id,
+    activeFumNode: 'senior',
+    glossaryQuery: '',
+    quizAnswers: {},
+    quizSubmitted: false,
+    openEssays: {},
+    calc: {
+      opA: 520, ipA: 6, opR: 520, ipR: 2,
+      hh: 1128000, acc: 3, days: 42, fat: 1,
+      staff: 500, exits: 54, directExits: 24, sbu: 482,
+      prom: 96, pas: 173, det: 143,
+      rizCl: 3.1, rizCf: 5.0,
+      netN: 10, netM: 14, netDeg: 7,
+      avoidExits: 20, planCost: 85000
+    },
+    frutabella: loadCase()
+  };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function loadCase() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return Object.assign(clone(DATA.initialCase), JSON.parse(raw));
+    } catch (e) {}
+    return clone(DATA.initialCase);
+  }
+  function saveCase() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.frutabella)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function parseRoute() {
+    const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
+    if (!raw) return { tab: 'resumen', phase: 1 };
+    const segs = raw.split('/').filter(Boolean);
+    const tab = VALID_TABS.indexOf(segs[0]) >= 0 ? segs[0] : 'resumen';
+    let phase = 1;
+    if (tab === 'caso-frutabella' && segs[1]) {
+      const m = segs[1].match(/^fase-([1-4])$/);
+      if (m) phase = Number(m[1]);
+    }
+    return { tab: tab, phase: phase };
+  }
+  function hashFor(tab, phase) {
+    return tab === 'caso-frutabella' ? '#/caso-frutabella/fase-' + (phase || 1) : '#/' + tab;
+  }
+  function navigate(tab, phase) {
+    state.tab = tab;
+    if (phase) state.phase = phase;
+    const h = hashFor(state.tab, state.phase);
+    if (window.location.hash !== h) window.location.hash = h;
+    else render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function hero(code, title, subtitle) {
+    return '<div class="hero"><span class="kicker">' + esc(code) + '</span><h1>' + esc(title) + '</h1><p>' + esc(subtitle) + '</p></div>';
+  }
+  function renderNav() {
+    document.getElementById('mainNav').innerHTML = DATA.tabs.map(function(t) {
+      return '<a href="' + hashFor(t.id, t.id === 'caso-frutabella' ? state.phase : 1) + '" class="nav-link' + (state.tab === t.id ? ' active' : '') + '" data-nav="' + t.id + '">' + esc(t.shortLabel) + '</a>';
+    }).join('');
+    document.getElementById('currentUrlLabel').textContent = window.location.href.split('#')[0] + hashFor(state.tab, state.phase);
+  }
+
+  function renderOverview() {
+    const t = DATA.tabs[0];
+    const br = DATA.mentalMap.find(function(b) { return b.id === state.activeBranch; }) || DATA.mentalMap[0];
+    return hero(t.code, t.fullTitle, t.subtitle) +
+      '<div class="card card-rda">' +
+        '<h2>Resultado y Objetivos de Aprendizaje Clave (RdA)</h2>' +
+        '<p style="font-size:13.5px;font-weight:700;color:#112240;margin:0 0 8px;">Reconocer la importancia de la organización como un sistema social que influye en el comportamiento y las relaciones laborales.</p>' +
+        '<ul style="margin:0;padding-left:20px;font-size:13px;color:#334155;">' +
+          '<li><strong>3.1:</strong> Sistema social abierto (Boulding nivel VIII = rol, Katz y Kahn, Barnard, Trist-Bamforth, Senge) y cadena empírica (Adams, Blau, Colquitt, Rousseau/Zhao, Meyer-Allen, Judge).</li>' +
+          '<li><strong>3.2:</strong> Conductas (OCB, CWB, presenteísmo) y salud (Maslach CIE-11, Karasek-Whitehall II, Siegrist ERI, OMS/OIT y Pfeffer).</li>' +
+          '<li><strong>3.3:</strong> Relaciones laborales (Dunlop, Fox/Hyman, Kochan, Walton-McKersie, OIT) y marco ecuatoriano (CT, SBU 2026 USD 482, DE 255, CD 513, Ley Acoso 2017, ISO 45003).</li>' +
+          '<li><strong>3.4:</strong> 7 fórmulas verificadas, caso de negocio (GPTW ≈4×, Gallup Q12 −63 % incidentes) y plan de 18 meses para Frutabella del Pacífico S.A.</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="grid grid-4" style="margin-bottom:16px;">' +
+        '<div class="kpi"><div class="kpi-val mono">45% / ρ=0,62</div><div class="kpi-lbl">Colquitt (2001): justicia → satisfacción</div></div>' +
+        '<div class="kpi"><div class="kpi-val mono">−63% / −78%</div><div class="kpi-lbl">Gallup Q12: incidentes SST y ausentismo</div></div>' +
+        '<div class="kpi"><div class="kpi-val mono">12.000 M días</div><div class="kpi-lbl">OMS/OIT (2022) · USD 1 billón/año</div></div>' +
+        '<div class="kpi"><div class="kpi-val mono">IG 1.071,28</div><div class="kpi-lbl">Frutabella: 1 fatalidad = 143× resto año</div></div>' +
+      '</div>' +
+      '<div class="grid grid-2">' +
+        '<div class="card"><h3>3.1 Fundamentos, Actitudes y Salud (Cap. 1–3)</h3><p class="muted">Boulding, Katz y Kahn, Colquitt, Zhao, Meyer-Allen, OCB/CWB, Burnout 6 áreas, Karasek y Siegrist.</p><button class="btn" data-nav="fundamentos-actitudes">Abrir pestaña →</button></div>' +
+        '<div class="card" style="border-color:#059669;"><h3>3.2 Relaciones Laborales y Ecuador (Cap. 4–5)</h3><p class="muted">Dunlop, Fox/Hyman 3 lentes, Kochan 3 pisos, Walton-McKersie y Código del Trabajo / DE 255 / CD 513.</p><button class="btn" data-nav="relaciones-ecuador">Abrir pestaña →</button></div>' +
+        '<div class="card"><h3>3.3 Negocio, 4 Casos y Sociograma (Cap. 6–8)</h3><p class="muted">GPTW, Gallup Q12, Hawthorne, Banano Ecuador, SBU 2026, Challenger y red fumigación (n=10).</p><button class="btn" data-nav="negocio-casos">Abrir pestaña →</button></div>' +
+        '<div class="card" style="border-color:#dc2626;"><h3>3.4 Fórmulas, Quiz y Caso Frutabella (Cap. 11–14)</h3><p class="muted">7 calculadoras paso a paso, glosario 24 términos, quiz 12 preguntas y taller en 4 fases (100 pts).</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn" data-nav="calculadoras-quiz">Fórmulas y Quiz →</button><button class="btn btn-primary" data-nav="caso-frutabella">Caso Frutabella →</button></div></div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>Mapa Mental Interactivo — Seis Ramas (Capítulo 9)</h2>' +
+        '<div class="seg-bar">' +
+          DATA.mentalMap.map(function(b) {
+            return '<button type="button" class="seg-btn' + (b.id === br.id ? ' active' : '') + '" data-branch="' + esc(b.id) + '">' + esc(b.title) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;font-size:13px;">' +
+          '<strong>' + esc(br.title) + ' (' + esc(br.focus) + '):</strong> ' + esc(br.items) +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>Cuadro Sinóptico Comparativo: Ocho Marcos Teóricos (Capítulo 10)</h2>' +
+        '<div style="overflow-x:auto;"><table><thead><tr><th>Marco</th><th>Explica</th><th>Conceptos clave</th><th>Referencia</th><th>Uso en planta</th></tr></thead><tbody>' +
+          DATA.synoptic.map(function(r) {
+            return '<tr><td><strong>' + esc(r.framework) + '</strong></td><td>' + esc(r.explains) + '</td><td>' + esc(r.keyConcepts) + '</td><td>' + esc(r.reference) + '</td><td>' + esc(r.plantUse) + '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+      '</div>';
+  }
+
+  function renderFundamentals() {
+    const t = DATA.tabs[1];
+    const kq = DATA.karasek.find(function(q) { return q.id === state.activeKarasek; }) || DATA.karasek[0];
+    return hero(t.code, t.fullTitle, t.subtitle) +
+      '<div class="grid grid-2">' +
+        '<div class="card"><h2>Jerarquía de Boulding (Nivel VIII = ROL)</h2>' +
+          DATA.boulding.map(function(b) {
+            return '<div style="padding:7px 9px;margin-bottom:5px;border-radius:7px;border:1px solid ' + (b.highlight ? '#1d4ed8' : '#e2e8f0') + ';background:' + (b.highlight ? '#eff6ff' : '#fff') + ';font-size:12.5px;"><strong class="mono">' + esc(b.roman) + '. ' + esc(b.name) + '</strong> (' + esc(b.example) + ') — ' + esc(b.feature) + '</div>';
+          }).join('') +
+        '</div>' +
+        '<div class="card"><h2>Cadena Empírica de Actitudes (Meta-Análisis Cap. 2)</h2>' +
+          DATA.meta.map(function(m) {
+            const pct = Math.min(100, Math.round(Math.abs(m.value) * 100));
+            return '<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>' + esc(m.dimension) + ' → ' + esc(m.outcome) + '</span><span class="mono" style="color:' + (m.value < 0 ? '#b91c1c' : '#047857') + ';">' + (m.value > 0 ? '+' : '') + m.value.toFixed(2) + '</span></div>' +
+              '<div class="bar-track" style="margin:3px 0;"><div class="bar-fill" style="width:' + pct + '%;background:' + (m.value < 0 ? '#dc2626' : '#1d4ed8') + ';"></div></div>' +
+              '<div class="muted" style="font-size:11.5px;">' + esc(m.source) + ' · ' + esc(m.note) + '</div></div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="grid grid-2">' +
+        '<div class="card"><h2>Seis Áreas de Vida Laboral (Maslach — Caso Frutabella)</h2>' +
+          DATA.workLife.map(function(w) {
+            return '<div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;"><span>' + esc(w.name) + '</span><span class="mono">' + w.score.toFixed(1) + ' / 5,0 (meta ≥ 3,5)</span></div>' +
+              '<div class="bar-track" style="margin:3px 0;"><div class="bar-fill" style="width:' + Math.round((w.score / 5) * 100) + '%;background:' + (w.score < 2 ? '#dc2626' : '#d97706') + ';"></div></div>' +
+              '<div class="muted" style="font-size:11.5px;">' + esc(w.diagnosis) + '</div></div>';
+          }).join('') +
+        '</div>' +
+        '<div class="card"><h2>Matriz Demanda-Control (Karasek) y ERI (Siegrist)</h2>' +
+          '<div class="seg-bar">' +
+            DATA.karasek.map(function(q) {
+              return '<button type="button" class="seg-btn' + (q.id === kq.id ? ' active' : '') + '" data-kar="' + esc(q.id) + '">' + esc(q.name) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12.5px;margin-bottom:10px;">' +
+            '<strong>' + esc(kq.name) + ' (' + esc(kq.riskTag) + '):</strong> ' + esc(kq.effect) + '<br/><br/><strong style="color:#1e3a8a;">Frutabella:</strong> ' + esc(kq.frutabellaNote) +
+          '</div>' +
+          '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px;font-size:12px;">' +
+            '<strong>Siegrist ERI (Dragano 2017, N=90.164):</strong> HR = 1,16 aislado y <strong>HR = 1,41</strong> cuando coincide con Alta Tensión de Karasek. <strong>Presenteísmo (Hemp/Stewart):</strong> supera el costo del ausentismo.' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderRelationsEcuador() {
+    const t = DATA.tabs[2];
+    const fr = DATA.frames.find(function(f) { return f.id === state.activeFrame; }) || DATA.frames[1];
+    const blocks = ['Todos', 'Relaciones laborales', 'Seguridad y salud', 'Riesgos del trabajo (IESS)', 'Normas complementarias'];
+    const rules = DATA.legal.filter(function(r) { return state.legalFilter === 'Todos' || r.block === state.legalFilter; });
+
+    return hero(t.code, t.fullTitle, t.subtitle) +
+      '<div class="card">' +
+        '<h2>Tres Lentes sobre el Conflicto: Fox e Hyman (Mini-caso paro en línea)</h2>' +
+        '<div class="seg-bar">' +
+          DATA.frames.map(function(f) {
+            return '<button type="button" class="seg-btn' + (f.id === fr.id ? ' active' : '') + '" data-frame="' + esc(f.id) + '">' + esc(f.name) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="grid grid-3" style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12.5px;">' +
+          '<div><strong>Organización (' + esc(fr.author) + '):</strong> ' + esc(fr.viewOfOrg) + '</div>' +
+          '<div><strong>Lectura del paro:</strong> <em>' + esc(fr.incidentReading) + '</em></div>' +
+          '<div><strong>Ajuste Ecuador:</strong> ' + esc(fr.ecuadorFit) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>Cuatro Subprocesos de Negociación (Walton y McKersie) — Caso SBU 2026 (USD 482)</h2>' +
+        '<div class="grid grid-4">' +
+          DATA.negotiation.map(function(n) {
+            return '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;font-size:12px;"><strong>' + esc(n.name) + '</strong><p style="margin:6px 0;">' + esc(n.logic) + '</p><p style="margin:0;color:#1e3a8a;"><strong>SBU 2026:</strong> ' + esc(n.sbuExample) + '</p></div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2>Marco Legal e Institucional del Ecuador (Capítulo 5)</h2>' +
+        '<div class="seg-bar">' +
+          blocks.map(function(b) {
+            return '<button type="button" class="seg-btn' + (state.legalFilter === b ? ' active' : '') + '" data-legal="' + esc(b) + '">' + esc(b) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="overflow-x:auto;"><table><thead><tr><th>Norma</th><th>Referencia</th><th>Umbral / Regla</th><th>Verificación Frutabella</th></tr></thead><tbody>' +
+          rules.map(function(r) {
+            return '<tr><td><strong>' + esc(r.norm) + '</strong></td><td class="mono">' + esc(r.articles) + '</td><td>' + esc(r.thresholdOrRule) + '</td><td>' + esc(r.frutabellaCheck) + '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+      '</div>';
+  }
+
+  function renderBusinessCases() {
+    const t = DATA.tabs[3];
+    const rc = DATA.realCases.find(function(c) { return c.id === state.activeCaseId; }) || DATA.realCases[0];
+    const node = DATA.fumNodes.find(function(n) { return n.id === state.activeFumNode; }) || DATA.fumNodes[0];
+    const map = {};
+    DATA.fumNodes.forEach(function(n) { map[n.id] = n; });
+    const svgEdges = DATA.fumEdges.map(function(e) {
+      const a = map[e[0]], b = map[e[1]];
+      const hi = e[0] === node.id || e[1] === node.id;
+      return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (hi ? '#1d4ed8' : '#cbd5e1') + '" stroke-width="' + (hi ? '2.6' : '1.4') + '" />';
+    }).join('');
+    const svgNodes = DATA.fumNodes.map(function(n) {
+      const r = n.kind === 'leader' ? 20 : 14;
+      const fill = n.kind === 'leader' ? '#1d4ed8' : n.kind === 'isolated' ? '#dc2626' : '#112240';
+      return '<g data-fnode="' + esc(n.id) + '" style="cursor:pointer;"><circle cx="' + n.x + '" cy="' + n.y + '" r="' + r + '" fill="' + fill + '" stroke="' + (n.id === node.id ? '#f59e0b' : '#fff') + '" stroke-width="' + (n.id === node.id ? '3.5' : '2') + '"/><text x="' + n.x + '" y="' + (n.y + 4) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + n.degree + '</text><text x="' + n.x + '" y="' + (n.y + r + 13) + '" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">' + esc(n.label) + '</text></g>';
+    }).join('');
+
+    return hero(t.code, t.fullTitle, t.subtitle) +
+      '<div class="card"><h2>Evidencia Económica del Sistema Social (Tabla 6.1)</h2>' +
+        '<div style="overflow-x:auto;"><table><thead><tr><th>Evidencia</th><th>Métrica</th><th>Valor</th><th>Fuente</th></tr></thead><tbody>' +
+          DATA.businessMetrics.map(function(m) {
+            return '<tr><td><strong>' + esc(m.line) + '</strong></td><td>' + esc(m.metric) + '</td><td class="mono" style="font-weight:700;color:#1d4ed8;">' + esc(m.value) + '</td><td>' + esc(m.source) + '</td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+      '</div>' +
+      '<div class="card"><h2>Cuatro Casos Reales (Capítulo 7)</h2>' +
+        '<div class="seg-bar">' +
+          DATA.realCases.map(function(c) {
+            return '<button type="button" class="seg-btn' + (c.id === rc.id ? ' active' : '') + '" data-rc="' + esc(c.id) + '">' + esc(c.title) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;font-size:13px;">' +
+          '<strong>' + esc(rc.title) + ' (' + esc(rc.period) + ')</strong> — ' + esc(rc.theoryLens) +
+          '<p style="margin:6px 0;"><strong>Hechos:</strong> ' + esc(rc.facts) + '</p>' +
+          '<p style="margin:6px 0;"><strong>Mecanismo:</strong> ' + esc(rc.socialMechanism) + '</p>' +
+          '<p style="margin:0;color:#1e3a8a;"><strong>Lección:</strong> ' + esc(rc.managementLesson) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card"><h2>Sociograma Interactivo — Cuadrilla de Fumigación (n=10, m=14, D=0,31)</h2>' +
+        '<div class="grid grid-2">' +
+          '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;"><svg viewBox="0 0 520 310" width="100%" style="max-width:520px;display:block;margin:0 auto;">' + svgEdges + svgNodes + '</svg></div>' +
+          '<div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;font-size:13px;">' +
+            '<strong>' + esc(node.roleTag) + '</strong><h3 style="margin:6px 0;">' + esc(node.label) + '</h3>' +
+            '<div class="mono" style="margin-bottom:8px;">Centralidad C = ' + node.degree + '/9 = <strong>' + (node.degree / 9).toFixed(2) + '</strong></div>' +
+            '<p style="margin:0;">' + esc(node.note) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderCalculatorsQuiz() {
+    const t = DATA.tabs[4];
+    const c = state.calc;
+    const rA = c.ipA > 0 ? c.opA / c.ipA : 0;
+    const rR = c.ipR > 0 ? c.opR / c.ipR : 0;
+    const eqE = rR > 0 ? rA / rR : 0;
+    const ifV = c.hh > 0 ? (c.acc * 200000) / c.hh : 0;
+    const igAll = c.hh > 0 ? ((c.days + c.fat * 6000) * 200000) / c.hh : 0;
+    const igNo = c.hh > 0 ? (c.days * 200000) / c.hh : 0;
+    const rotP = c.staff > 0 ? (c.exits / c.staff) * 100 : 0;
+    const sbuYr = c.sbu * 12;
+    const enpsN = c.prom + c.pas + c.det;
+    const enpsV = enpsN > 0 ? ((c.prom - c.det) / enpsN) * 100 : 0;
+    const dens = c.netN > 1 ? (2 * c.netM) / (c.netN * (c.netN - 1)) : 0;
+    const cent = c.netN > 1 ? c.netDeg / (c.netN - 1) : 0;
+    const savLow = c.avoidExits * sbuYr * 0.5;
+    const savHigh = c.avoidExits * sbuYr * 2.0;
+    const roiLow = c.planCost > 0 ? ((savLow - c.planCost) / c.planCost) * 100 : 0;
+    const roiHigh = c.planCost > 0 ? ((savHigh - c.planCost) / c.planCost) * 100 : 0;
+
+    const q = state.glossaryQuery.trim().toLowerCase();
+    const gloss = DATA.glossary.filter(function(g) { return !q || g.term.toLowerCase().indexOf(q) >= 0 || g.definition.toLowerCase().indexOf(q) >= 0; });
+    let score = 0;
+    DATA.quiz.forEach(function(item) { if (state.quizAnswers[item.id] === item.correctIndex) score++; });
+
+    return hero(t.code, t.fullTitle, t.subtitle) +
+      '<div class="card"><h2>Siete Calculadoras del Capítulo 11 (Datos Verificados Frutabella 2026)</h2>' +
+        '<div class="grid grid-2">' +
+          '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;"><h3>11.1 Equidad de Adams</h3><div class="grid grid-4" style="gap:6px;margin-bottom:8px;">' +
+            '<div><label class="fld">O_p</label><input type="number" data-calc="opA" value="' + c.opA + '"/></div>' +
+            '<div><label class="fld">I_p</label><input type="number" data-calc="ipA" value="' + c.ipA + '"/></div>' +
+            '<div><label class="fld">O_r</label><input type="number" data-calc="opR" value="' + c.opR + '"/></div>' +
+            '<div><label class="fld">I_r</label><input type="number" data-calc="ipR" value="' + c.ipR + '"/></div>' +
+          '</div><div class="mono" style="background:#f8fafc;padding:8px;border-radius:6px;font-size:12px;">E = <strong>' + eqE.toFixed(2) + '</strong> (' + (eqE < 0.9 ? 'Infrarrecompensa' : eqE > 1.1 ? 'Sobrecompensación' : 'Equidad') + ')</div></div>' +
+
+          '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;"><h3>11.2 IF e IG (Base 200.000 HH)</h3><div class="grid grid-4" style="gap:6px;margin-bottom:8px;">' +
+            '<div><label class="fld">HH</label><input type="number" data-calc="hh" value="' + c.hh + '"/></div>' +
+            '<div><label class="fld">Acc.</label><input type="number" data-calc="acc" value="' + c.acc + '"/></div>' +
+            '<div><label class="fld">Días</label><input type="number" data-calc="days" value="' + c.days + '"/></div>' +
+            '<div><label class="fld">Fatal.</label><input type="number" data-calc="fat" value="' + c.fat + '"/></div>' +
+          '</div><div class="mono" style="background:#f8fafc;padding:8px;border-radius:6px;font-size:12px;">IF = <strong>' + ifV.toFixed(2) + '</strong> · IG = <strong>' + igAll.toFixed(2) + '</strong> (sin fat.: ' + igNo.toFixed(2) + ')</div></div>' +
+
+          '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;"><h3>11.3 Rotación y Costo Directo</h3><div class="grid grid-4" style="gap:6px;margin-bottom:8px;">' +
+            '<div><label class="fld">Plant.</label><input type="number" data-calc="staff" value="' + c.staff + '"/></div>' +
+            '<div><label class="fld">Bajas</label><input type="number" data-calc="exits" value="' + c.exits + '"/></div>' +
+            '<div><label class="fld">Direct.</label><input type="number" data-calc="directExits" value="' + c.directExits + '"/></div>' +
+            '<div><label class="fld">SBU</label><input type="number" data-calc="sbu" value="' + c.sbu + '"/></div>' +
+          '</div><div class="mono" style="background:#f8fafc;padding:8px;border-radius:6px;font-size:12px;">Tasa = <strong>' + rotP.toFixed(1) + '%</strong> · Costo = USD ' + Math.round(c.directExits * sbuYr * 0.5).toLocaleString('es-EC') + ' – ' + Math.round(c.directExits * sbuYr * 2).toLocaleString('es-EC') + '</div></div>' +
+
+          '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;"><h3>11.4 eNPS · 11.5 Rizzo · 11.6 Red · 11.7 ROI</h3><div class="grid grid-4" style="gap:6px;margin-bottom:8px;">' +
+            '<div><label class="fld">Prom.</label><input type="number" data-calc="prom" value="' + c.prom + '"/></div>' +
+            '<div><label class="fld">Detr.</label><input type="number" data-calc="det" value="' + c.det + '"/></div>' +
+            '<div><label class="fld">Evitadas</label><input type="number" data-calc="avoidExits" value="' + c.avoidExits + '"/></div>' +
+            '<div><label class="fld">Plan $</label><input type="number" data-calc="planCost" value="' + c.planCost + '"/></div>' +
+          '</div><div class="mono" style="background:#f8fafc;padding:8px;border-radius:6px;font-size:12px;">eNPS = <strong>' + enpsV.toFixed(1) + '</strong> · D = <strong>' + dens.toFixed(2) + '</strong> / C = <strong>' + cent.toFixed(2) + '</strong> · ROI = <strong>' + roiLow.toFixed(0) + '% a +' + roiHigh.toFixed(0) + '%</strong></div></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card"><h2>Glosario Técnico Oficial (24 Términos — Tabla 14.1)</h2>' +
+        '<input type="text" id="glossInput" value="' + esc(state.glossaryQuery) + '" placeholder="Buscar término..." style="max-width:360px;margin-bottom:10px;"/>' +
+        '<div style="max-height:240px;overflow:auto;border:1px solid var(--border);border-radius:8px;"><table><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody>' +
+          gloss.map(function(g) { return '<tr><td><strong>' + esc(g.term) + '</strong></td><td>' + esc(g.definition) + '</td></tr>'; }).join('') +
+        '</tbody></table></div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h2 style="margin:0;">Autoevaluación Oficial (Cap. 14.2: 8 Selección + 4 Desarrollo)</h2>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' + (state.quizSubmitted ? '<strong class="mono">Puntaje: ' + score + '/8</strong>' : '') + '<button class="btn btn-primary" id="gradeQuizBtn">Calificar</button><button class="btn" id="resetQuizBtn">Reiniciar</button></div>' +
+        '</div>' +
+        DATA.quiz.map(function(item) {
+          const picked = state.quizAnswers[item.id];
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;"><div style="font-weight:700;font-size:13px;margin-bottom:6px;">' + item.id + '. ' + esc(item.question) + '</div>' +
+            item.options.map(function(opt, idx) {
+              let cls = 'quiz-opt';
+              if (state.quizSubmitted) { if (idx === item.correctIndex) cls += ' correct'; else if (picked === idx) cls += ' wrong'; }
+              else if (picked === idx) cls += ' selected';
+              return '<button type="button" class="' + cls + '" data-q="' + item.id + '" data-opt="' + idx + '">' + String.fromCharCode(97 + idx) + ') ' + esc(opt) + '</button>';
+            }).join('') +
+            (state.quizSubmitted ? '<div style="font-size:12px;color:#334155;margin-top:4px;"><strong>Justificación:</strong> ' + esc(item.explanation) + '</div>' : '') +
+          '</div>';
+        }).join('') +
+        '<h3 style="margin-top:14px;">Preguntas de Desarrollo (9–12)</h3>' +
+        DATA.essays.map(function(eq) {
+          const open = !!state.openEssays[eq.id];
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;font-size:12.5px;"><strong>' + eq.id + '. ' + esc(eq.question) + '</strong><div style="margin-top:6px;"><button type="button" class="btn" data-essay="' + eq.id + '">' + (open ? 'Ocultar guía' : 'Ver guía modelo') + '</button></div>' +
+            (open ? '<p style="margin:8px 0 0;background:#f8fafc;padding:8px;border-radius:6px;">' + esc(eq.modelGuide) + '</p>' : '') +
+          '</div>';
+        }).join('') +
+      '</div>';
+  }
+
+  function renderCaseFrutabella() {
+    const t = DATA.tabs[5];
+    const f = state.frutabella;
+    const total = DATA.rubric.reduce(function(acc, r) { return acc + (Number(f.f4RubricScores[r.id]) || 0); }, 0);
+    const phases = [
+      { n: 1, title: 'Fase 1: Diagnóstico y Legal' },
+      { n: 2, title: 'Fase 2: Cálculos y ROI' },
+      { n: 3, title: 'Fase 3: Psicosocial y Gremial' },
+      { n: 4, title: 'Fase 4: Plan 18m y Rúbrica (100 pts)' }
+    ];
+    let body = '';
+    if (state.phase === 1) {
+      body = '<div class="card"><h2>Fase 1 — Resumen, Diagnóstico Sistémico y Verificación Legal</h2>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Resumen ejecutivo</label><textarea data-cf="f1ExecutiveSummary">' + esc(f.f1ExecutiveSummary) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Diagnóstico con Mapa Mental (Cap. 1–3)</label><textarea data-cf="f1MapDiagnosis">' + esc(f.f1MapDiagnosis) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Kochan-Katz-McKersie y Marco de Fox</label><textarea data-cf="f1KochanAndFoxReading">' + esc(f.f1KochanAndFoxReading) + '</textarea></div>' +
+        '<div><label class="fld">Riesgos de cuadrillas / tercerización (58 % sin contrato)</label><textarea data-cf="f1SubcontractingRisk">' + esc(f.f1SubcontractingRisk) + '</textarea></div>' +
+      '</div>';
+    } else if (state.phase === 2) {
+      body = '<div class="card"><h2>Fase 2 — Cálculos Verificados (IF/IG, Rotación, eNPS y ROI)</h2>' +
+        '<div style="margin-bottom:10px;"><label class="fld">IF (0,53) e IG (1.071,28 vs. 7,45 sin fatalidad)</label><textarea data-cf="f2IfIgInterpretation">' + esc(f.f2IfIgInterpretation) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Rotación (15,0 % vs. 3,3 %), costo directas y eNPS (−11,4)</label><textarea data-cf="f2TurnoverAndEnpsCalc">' + esc(f.f2TurnoverAndEnpsCalc) + '</textarea></div>' +
+        '<div><label class="fld">ROI conservador (−32 %) vs. completo (+172 % y cartera)</label><textarea data-cf="f2RoiComparison">' + esc(f.f2RoiComparison) + '</textarea></div>' +
+      '</div>';
+    } else if (state.phase === 3) {
+      body = '<div class="card"><h2>Fase 3 — Plan Psicosocial y Relaciones Laborales</h2>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Instrumento psicosocial (COPSOQ/ISTAS21 breve o F-Psico)</label><textarea data-cf="f3PsychosocialInstrumentChoice">' + esc(f.f3PsychosocialInstrumentChoice) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Plan sobre las 6 áreas de vida laboral (Maslach)</label><textarea data-cf="f3SixAreasIntervention">' + esc(f.f3SixAreasIntervention) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Rediseño fumigación y 2 trabajadores aislados (red D=0,31)</label><textarea data-cf="f3FumigationRedesignAndNetwork">' + esc(f.f3FumigationRedesignAndNetwork) + '</textarea></div>' +
+        '<div style="margin-bottom:10px;"><label class="fld">Arquitectura de comités y protocolo de quejas</label><textarea data-cf="f3ParticipationArchitecture">' + esc(f.f3ParticipationArchitecture) + '</textarea></div>' +
+        '<div><label class="fld">Evaluación de contrato colectivo (CT arts. 220+)</label><textarea data-cf="f3CollectiveContractEval">' + esc(f.f3CollectiveContractEval) + '</textarea></div>' +
+      '</div>';
+    } else {
+      body = '<div class="card"><h2>Fase 4 — Plan 18 Meses, Tablero Mensual y Rúbrica de 100 Puntos</h2>' +
+        '<div style="margin-bottom:12px;"><label class="fld">Tablero mensual (rotación 6,8 % · eNPS +10 · 6 casi-acc./mes · justicia baja &lt;35 %)</label><textarea data-cf="f4MonthlyDashboard">' + esc(f.f4MonthlyDashboard) + '</textarea></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 style="margin:0;">Rúbrica Tabla 13.1 (100 pts)</h3><strong class="mono">Total: ' + total + ' / 100 pts</strong></div>' +
+        '<div style="overflow-x:auto;margin-bottom:12px;"><table><thead><tr><th>Sección</th><th>Contenido</th><th>Máx.</th><th>Nota</th></tr></thead><tbody>' +
+          DATA.rubric.map(function(r) {
+            return '<tr><td><strong>' + esc(r.section) + '</strong></td><td>' + esc(r.expected) + '</td><td class="mono">' + r.maxPoints + '</td><td><input type="number" min="0" max="' + r.maxPoints + '" data-rub="' + esc(r.id) + '" value="' + (Number(f.f4RubricScores[r.id]) || 0) + '" style="width:68px;"/></td></tr>';
+          }).join('') +
+        '</tbody></table></div>' +
+        '<div><label class="fld">Conclusión ejecutiva para el directorio</label><textarea data-cf="f4FinalConclusion">' + esc(f.f4FinalConclusion) + '</textarea></div>' +
+      '</div>';
+    }
+
+    return hero(t.code, t.fullTitle, t.subtitle) +
+      '<div class="card no-print">' +
+        '<div class="grid grid-3" style="margin-bottom:10px;">' +
+          '<div><label class="fld">Equipo</label><input type="text" data-cf="teamMembers" value="' + esc(f.teamMembers) + '"/></div>' +
+          '<div><label class="fld">Curso</label><input type="text" data-cf="courseGroup" value="' + esc(f.courseGroup) + '"/></div>' +
+          '<div><label class="fld">Fecha</label><input type="date" data-cf="submissionDate" value="' + esc(f.submissionDate) + '"/></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn" id="loadExBtn">Cargar ejemplo resuelto</button>' +
+          '<button type="button" class="btn" id="clearExBtn">Limpiar</button>' +
+          '<button type="button" class="btn btn-primary" id="exportRepBtn">Descargar Informe HTML</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="seg-bar no-print">' +
+        phases.map(function(p) {
+          return '<button type="button" class="seg-btn' + (state.phase === p.n ? ' active' : '') + '" data-phase="' + p.n + '">' + esc(p.title) + '</button>';
+        }).join('') +
+      '</div>' + body;
+  }
+
+  function exportReport() {
+    const f = state.frutabella;
+    const total = DATA.rubric.reduce(function(a, r) { return a + (Number(f.f4RubricScores[r.id]) || 0); }, 0);
+    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><title>Informe Frutabella</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1e293b;line-height:1.55;}h1,h2{color:#112240;}.box{border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:14px;}</style></head><body>' +
+      '<div style="background:#112240;color:#fff;padding:18px;border-radius:10px;margin-bottom:16px;"><h1 style="color:#fff;margin:0 0 6px;">Informe Caso Frutabella del Pacífico S.A.</h1><div>Equipo: ' + esc(f.teamMembers) + ' · Curso: ' + esc(f.courseGroup) + ' · Rúbrica: ' + total + '/100</div></div>' +
+      '<div class="box"><h2>Fase 1</h2><p>' + esc(f.f1ExecutiveSummary) + '</p><p>' + esc(f.f1MapDiagnosis) + '</p><p>' + esc(f.f1KochanAndFoxReading) + '</p></div>' +
+      '<div class="box"><h2>Fase 2</h2><p>' + esc(f.f2IfIgInterpretation) + '</p><p>' + esc(f.f2TurnoverAndEnpsCalc) + '</p><p>' + esc(f.f2RoiComparison) + '</p></div>' +
+      '<div class="box"><h2>Fase 3</h2><p>' + esc(f.f3PsychosocialInstrumentChoice) + '</p><p>' + esc(f.f3SixAreasIntervention) + '</p><p>' + esc(f.f3FumigationRedesignAndNetwork) + '</p><p>' + esc(f.f3ParticipationArchitecture) + '</p><p>' + esc(f.f3CollectiveContractEval) + '</p></div>' +
+      '<div class="box"><h2>Fase 4</h2><p>' + esc(f.f4MonthlyDashboard) + '</p><p>' + esc(f.f4FinalConclusion) + '</p></div></body></html>';
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'informe_caso_frutabella_4fases.html'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function bind() {
+    document.querySelectorAll('[data-nav]').forEach(function(el) { el.addEventListener('click', function(e) { e.preventDefault(); navigate(el.getAttribute('data-nav'), 1); }); });
+    document.querySelectorAll('[data-branch]').forEach(function(el) { el.addEventListener('click', function() { state.activeBranch = el.getAttribute('data-branch'); render(); }); });
+    document.querySelectorAll('[data-kar]').forEach(function(el) { el.addEventListener('click', function() { state.activeKarasek = el.getAttribute('data-kar'); render(); }); });
+    document.querySelectorAll('[data-frame]').forEach(function(el) { el.addEventListener('click', function() { state.activeFrame = el.getAttribute('data-frame'); render(); }); });
+    document.querySelectorAll('[data-legal]').forEach(function(el) { el.addEventListener('click', function() { state.legalFilter = el.getAttribute('data-legal'); render(); }); });
+    document.querySelectorAll('[data-rc]').forEach(function(el) { el.addEventListener('click', function() { state.activeCaseId = el.getAttribute('data-rc'); render(); }); });
+    document.querySelectorAll('[data-fnode]').forEach(function(el) { el.addEventListener('click', function() { state.activeFumNode = el.getAttribute('data-fnode'); render(); }); });
+    document.querySelectorAll('[data-calc]').forEach(function(el) { el.addEventListener('change', function() { state.calc[el.getAttribute('data-calc')] = Number(el.value) || 0; render(); }); });
+    const gi = document.getElementById('glossInput');
+    if (gi) gi.addEventListener('input', function(e) { const p = e.target.selectionStart; state.glossaryQuery = e.target.value; render(); const n = document.getElementById('glossInput'); if (n) { n.focus(); n.setSelectionRange(p, p); } });
+    document.querySelectorAll('[data-q]').forEach(function(el) { el.addEventListener('click', function() { if (state.quizSubmitted) return; state.quizAnswers[Number(el.getAttribute('data-q'))] = Number(el.getAttribute('data-opt')); render(); }); });
+    const gq = document.getElementById('gradeQuizBtn');
+    if (gq) gq.addEventListener('click', function() { state.quizSubmitted = true; render(); });
+    const rq = document.getElementById('resetQuizBtn');
+    if (rq) rq.addEventListener('click', function() { state.quizAnswers = {}; state.quizSubmitted = false; render(); });
+    document.querySelectorAll('[data-essay]').forEach(function(el) { el.addEventListener('click', function() { const id = Number(el.getAttribute('data-essay')); state.openEssays[id] = !state.openEssays[id]; render(); }); });
+    document.querySelectorAll('[data-phase]').forEach(function(el) { el.addEventListener('click', function() { navigate('caso-frutabella', Number(el.getAttribute('data-phase'))); }); });
+    document.querySelectorAll('[data-cf]').forEach(function(el) { el.addEventListener('input', function() { state.frutabella[el.getAttribute('data-cf')] = el.value; saveCase(); }); });
+    document.querySelectorAll('[data-rub]').forEach(function(el) { el.addEventListener('change', function() { state.frutabella.f4RubricScores[el.getAttribute('data-rub')] = Number(el.value) || 0; saveCase(); render(); }); });
+    const le = document.getElementById('loadExBtn');
+    if (le) le.addEventListener('click', function() { state.frutabella = clone(DATA.exampleCase); saveCase(); render(); });
+    const ce = document.getElementById('clearExBtn');
+    if (ce) ce.addEventListener('click', function() { state.frutabella = clone(DATA.initialCase); saveCase(); render(); });
+    const er = document.getElementById('exportRepBtn');
+    if (er) er.addEventListener('click', exportReport);
+  }
+
+  function render() {
+    renderNav();
+    const r = document.getElementById('appRoot');
+    if (state.tab === 'resumen') r.innerHTML = renderOverview();
+    else if (state.tab === 'fundamentos-actitudes') r.innerHTML = renderFundamentals();
+    else if (state.tab === 'relaciones-ecuador') r.innerHTML = renderRelationsEcuador();
+    else if (state.tab === 'negocio-casos') r.innerHTML = renderBusinessCases();
+    else if (state.tab === 'calculadoras-quiz') r.innerHTML = renderCalculatorsQuiz();
+    else r.innerHTML = renderCaseFrutabella();
+    bind();
+  }
+
+  document.getElementById('printPageBtn').addEventListener('click', function() { window.print(); });
+  document.getElementById('copyUrlBtn').addEventListener('click', function() {
+    const txt = document.getElementById('currentUrlLabel').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        const b = document.getElementById('copyUrlBtn');
+        b.textContent = 'Enlace copiado';
+        setTimeout(function() { b.textContent = 'Copiar enlace'; }, 1800);
+      });
+    }
+  });
+  window.addEventListener('hashchange', function() { const p = parseRoute(); state.tab = p.tab; state.phase = p.phase; render(); });
+  const init = parseRoute();
+  state.tab = init.tab; state.phase = init.phase;
+  if (!window.location.hash) window.location.hash = hashFor(state.tab, state.phase);
+  else render();
+})();
+</script>
+</body>
+</html>
