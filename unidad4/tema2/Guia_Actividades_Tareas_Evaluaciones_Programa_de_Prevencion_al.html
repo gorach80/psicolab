@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Actividades, Tareas, Talleres, Investigación y Evaluaciones — Programa de Prevención al Consumo de Drogas | UPSE</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-alt: #f8fafc;
+    --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+    --navy: #0f2744; --teal: #0e7490; --blue: #1d4ed8; --green: #059669;
+  }
+  html[data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface-alt: #1e293b;
+    --text: #f1f5f9; --muted: #94a3b8; --border: #334155;
+    --navy: #38bdf8; --teal: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+  a { color: var(--teal); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 22px 64px; }
+
+  .hero {
+    background: linear-gradient(135deg, #0b1e36 0%, #0f2744 55%, #0e7490 100%);
+    color: #ffffff; border-radius: 16px; padding: 24px 28px; margin-bottom: 18px;
+    box-shadow: 0 12px 28px rgba(15, 39, 68, .22);
+  }
+  .hero-pill { display: inline-block; background: rgba(56,189,248,.18); border: 1px solid #38bdf8; color: #7dd3fc; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
+  .hero h1 { margin: 10px 0 8px; font-size: clamp(1.38rem, 2.4vw, 2.0rem); line-height: 1.18; }
+  .hero p { margin: 0 0 15px; color: #cbd5e1; max-width: 880px; font-size: 0.94rem; }
+  .hero-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  .btn { border: none; border-radius: 8px; padding: 8px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important; }
+  .btn-pdf { background: #dc2626; color: #fff; }
+  .btn-plat { background: #059669; color: #fff; }
+  .btn-light { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.32); }
+  .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; border-top: 4px solid var(--teal); }
+  .kpi-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+  .kpi-lbl { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
+
+  .progress-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .prog-track { flex: 1; min-width: 190px; height: 11px; background: var(--surface-alt); border-radius: 999px; border: 1px solid var(--border); overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0e7490, #059669); transition: width .3s ease; }
+
+  .toolbar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 20px; position: sticky; top: 8px; z-index: 30;
+    box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  }
+  .filter-pills { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+  .filter-btn {
+    background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    text-decoration: none !important; display: inline-block; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .filter-btn.active { background: #0f2744; color: #38bdf8; border-color: #0f2744; }
+  .search-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .search-row input { flex: 1; min-width: 220px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 0.9rem; }
+  .url-chip { font-family: Consolas, monospace; font-size: 0.78rem; background: var(--surface-alt); border: 1px solid var(--border); padding: 5px 9px; border-radius: 6px; color: var(--muted); }
+
+  .cards-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 26px; }
+  .task-card { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--teal); border-radius: 12px; padding: 18px 22px; box-shadow: 0 3px 10px rgba(0,0,0,.04); }
+  .task-card.completed { border-left-color: #059669; }
+  .task-card[data-cat="actividades"] { border-left-color: #1d4ed8; }
+  .task-card[data-cat="simuladores"] { border-left-color: #0e7490; }
+  .task-card[data-cat="talleres"] { border-left-color: #d97706; }
+  .task-card[data-cat="tareas"] { border-left-color: #7c3aed; }
+  .task-card[data-cat="investigacion"] { border-left-color: #059669; }
+  .task-card[data-cat="proyecto"] { border-left-color: #0f2744; }
+  .task-card[data-cat="evaluaciones"] { border-left-color: #dc2626; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .card-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+  .tag-actividades { background: #dbeafe; color: #1e40af; }
+  .tag-simuladores { background: #cffafe; color: #155e75; }
+  .tag-talleres { background: #fef3c7; color: #92400e; }
+  .tag-tareas { background: #ede9fe; color: #5b21b6; }
+  .tag-investigacion { background: #d1fae5; color: #065f46; }
+  .tag-proyecto { background: #0f2744; color: #7dd3fc; }
+  .tag-evaluaciones { background: #fee2e2; color: #991b1b; }
+  .tag-code { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); font-family: Consolas, monospace; }
+  .tag-oe { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .tag-fase { background: var(--surface-alt); color: var(--muted); }
+
+  .done-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; color: var(--green); }
+  .done-toggle input { width: 17px; height: 17px; accent-color: #059669; cursor: pointer; }
+  .task-card h3 { margin: 4px 0 6px; font-size: 1.15rem; color: var(--navy); }
+  .card-summary { margin: 0 0 12px; font-size: 0.93rem; color: var(--muted); }
+  .meta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 14px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.84rem; }
+  .card-details summary { cursor: pointer; font-weight: 700; font-size: 0.88rem; color: var(--teal); margin-bottom: 8px; }
+  .step-list { margin: 6px 0 10px; padding-left: 20px; font-size: 0.9rem; }
+  .step-list li { margin-bottom: 5px; }
+  .evidence-box { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; }
+  html[data-theme="dark"] .evidence-box { background: #064e3b; color: #d1fae5; border-color: #10b981; }
+
+  .section-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 22px; }
+  .section-box h2 { margin: 0 0 12px; font-size: 1.24rem; color: var(--navy); border-bottom: 2px solid var(--teal); padding-bottom: 6px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { background: #0f2744; color: #ffffff; text-align: left; padding: 9px 10px; border: 1px solid #0f2744; }
+  td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--surface-alt); }
+  .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+  .eval-card { background: var(--surface-alt); border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 10px; padding: 14px 16px; }
+  .eval-card h4 { margin: 0 0 6px; color: var(--navy); }
+  .hidden { display: none !important; }
+  @media print { .toolbar, .hero-links, .done-toggle { display: none !important; } .task-card, .section-box { break-inside: avoid; box-shadow: none; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-pill" id="hero-pill">UPSE · Período 2026-2 · Psicología Laboral en la Empresa · Todas (17)</span>
+    <h1 id="hero-title">Guía Maestra de Actividades, Tareas, Talleres, Investigación y Evaluaciones</h1>
+    <p id="hero-desc">Vista completa consolidada de las 17 actividades, laboratorios, talleres, tareas, investigación, proyecto final y evaluaciones extraídas de Plataforma_Interactiva_Programa_de_Prevencion_al1.html y Material_Didactico_Programa_de_Prevencion_al.pdf.</p>
+    <div class="hero-links">
+      <a class="btn btn-plat" href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">🎬 Abrir Plataforma Sincronizada (...1.html)</a>
+      <a class="btn btn-pdf" href="./Material_Didactico_Programa_de_Prevencion_al.pdf" target="_blank" rel="noopener">📄 Abrir Libro Editorial PDF (50 pp.)</a>
+      <button type="button" class="btn btn-light" id="btn-copy-link">🔗 Copiar enlace directo de esta pestaña</button>
+      <button type="button" class="btn btn-light" id="btn-print">🖨 Imprimir / PDF</button>
+      <button type="button" class="btn btn-light" id="btn-theme">🌓 Tema</button>
+    </div>
+  </header>
+
+  <section class="kpi-row">
+    <div class="kpi-box"><div class="kpi-val">17</div><div class="kpi-lbl">Actividades, Talleres y Evaluaciones</div></div>
+    <div class="kpi-box"><div class="kpi-val">4</div><div class="kpi-lbl">Laboratorios en Simuladores Vivos</div></div>
+    <div class="kpi-box"><div class="kpi-val">5 + 15</div><div class="kpi-lbl">Checkpoints Cap. 6 + Checklist Cap. 15</div></div>
+    <div class="kpi-box"><div class="kpi-val">12</div><div class="kpi-lbl">Preguntas Sumativas Nivel Análisis</div></div>
+    <div class="kpi-box"><div class="kpi-val">40% / 60%</div><div class="kpi-lbl">Evaluación Formativa / Sumativa</div></div>
+    <div class="kpi-box"><div class="kpi-val">8 Rutas #</div><div class="kpi-lbl">Pestañas Directas en 1 Solo HTML</div></div>
+  </section>
+
+  <section class="progress-card">
+    <div>
+      <strong style="color:var(--navy);">Progreso Personal del Estudiante</strong>
+      <div style="font-size:0.82rem;color:var(--muted);" id="prog-text">0 de 17 actividades completadas (0 %)</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <button type="button" class="btn btn-outline" id="btn-reset-prog">Reiniciar progreso</button>
+  </section>
+
+  <nav class="toolbar" aria-label="Pestañas directas en un solo HTML">
+    <div class="filter-pills" id="filter-pills">
+      <a class="filter-btn active" href="#todas" data-tab="todas" id="tab-link-todas">Todas (17)</a>
+<a class="filter-btn " href="#actividades" data-tab="actividades" id="tab-link-actividades">Actividades Prácticas (2)</a>
+<a class="filter-btn " href="#simuladores" data-tab="simuladores" id="tab-link-simuladores">4 Simuladores en Vivo (4)</a>
+<a class="filter-btn " href="#talleres" data-tab="talleres" id="tab-link-talleres">Talleres y Datasets (3)</a>
+<a class="filter-btn " href="#tareas" data-tab="tareas" id="tab-link-tareas">Tareas y Consultoría (3)</a>
+<a class="filter-btn " href="#investigacion" data-tab="investigacion" id="tab-link-investigacion">Investigación Scopus (1)</a>
+<a class="filter-btn " href="#proyecto" data-tab="proyecto" id="tab-link-proyecto">Proyecto Final (1)</a>
+<a class="filter-btn " href="#evaluaciones" data-tab="evaluaciones" id="tab-link-evaluaciones">Evaluaciones y Checklist (3)</a>
+    </div>
+    <div class="search-row">
+      <input type="search" id="search-box" placeholder="Buscar por palabra clave (ej. Bayes, Python, ASSIST, CALCS, Scopus, LOPDP, Quiz, ROI)..." aria-label="Buscar actividad o evaluación">
+      <span class="url-chip" id="current-hash-chip">#todas</span>
+      <span style="font-size:0.84rem;font-weight:700;color:var(--teal);" id="visible-count">Mostrando 17 de 17</span>
+    </div>
+  </nav>
+
+  <section class="cards-grid" id="cards-grid">
+    
+<article class="task-card" data-cat="actividades" data-search="act-01 análisis de casos reales nacionales e internacionales (factor humano y datos sensibles) construcción de una matriz analítica causa-efecto vinculando puestos críticos ecuatorianos (agroindustria, manufactura, exportación y pymes) con el deterioro neurocognitivo por sustancias y los límites jurídicos de confidencialidad. oe1 · oe2 cap. 1 (pp. 3–6) y cap. 3 (pp. 10–13) cap. 1 y cap. 3 · escenas 3, 5 y 6 revisar la línea de tiempo de casos reales (exxon valdez 1989, oit 1996, stuxnet 2010, notpetya/maersk 2017, colonial pipeline y cnt ep 2021) en el cap. 1 (p. 5) y escena 3. clasificar sustancias depresoras, estimulantes, perturbadoras y tabaco según su efecto residual y peligro en planta (tabla del cap. 3, p. 11). contrastar los mitos desmontados por frone (2013) frente a las exigencias del acuerdo mdt-msp-2019-038, d.e. 255 (2024), mdt-2024-196 y lopdp 2021 art. 25. entregar una matriz causa-efecto con al menos 4 vínculos sustentados entre factores psicosociales (karasek/siegrist), sustancias y barreras preventivas." id="card-act-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-actividades">Actividad Práctica</span>
+      <span class="tag tag-code">ACT-01</span>
+      <span class="tag tag-oe">OE1 · OE2</span>
+      <span class="tag tag-fase">Fase 1</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="act-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Análisis de Casos Reales Nacionales e Internacionales (Factor Humano y Datos Sensibles)</h3>
+  <p class="card-summary">Construcción de una matriz analítica causa-efecto vinculando puestos críticos ecuatorianos (agroindustria, manufactura, exportación y PYMES) con el deterioro neurocognitivo por sustancias y los límites jurídicos de confidencialidad.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=3" target="_blank" rel="noopener">Cap. 1 (pp. 3–6) y Cap. 3 (pp. 10–13)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 1 y Cap. 3 · Escenas 3, 5 y 6</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 60 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa · Incluida en Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (4 pasos)</summary>
+    <ol class="step-list">
+      <li>Revisar la Línea de Tiempo de Casos Reales (Exxon Valdez 1989, OIT 1996, Stuxnet 2010, NotPetya/Maersk 2017, Colonial Pipeline y CNT EP 2021) en el Cap. 1 (p. 5) y Escena 3.</li>
+<li>Clasificar sustancias depresoras, estimulantes, perturbadoras y tabaco según su efecto residual y peligro en planta (tabla del Cap. 3, p. 11).</li>
+<li>Contrastar los mitos desmontados por Frone (2013) frente a las exigencias del Acuerdo MDT-MSP-2019-038, D.E. 255 (2024), MDT-2024-196 y LOPDP 2021 Art. 25.</li>
+<li>Entregar una matriz causa-efecto con al menos 4 vínculos sustentados entre factores psicosociales (Karasek/Siegrist), sustancias y barreras preventivas.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Matriz analítica de riesgos psicosociales, farmacodinamia y brechas normativas por puesto de trabajo (PDF/tabla).</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="actividades" data-search="act-02 actividad práctica guiada completa (5 pasos + 5 checkpoints interactivos) entrenamiento paso a paso en auditoría normativa lopdp, estratificación iper de puestos críticos, interpretación de puntajes oms assist v3.0 (sbirt), consolidación sut y blindaje de expedientes clínicos. oe2 · oe4 cap. 6 (pp. 22–24) cap. 6 (checkpoints cp-1 a cp-5) · escenas 13 y 14 paso 1 (15 min) — mapeo de brechas normativas: depurar 3 cláusulas punitivas ilegales y validar el checkpoint 1 (prohibición de enviar puntajes assist/audit a jefes de planta). paso 2 (20 min) — estratificación iper (d.e. 255): clasificar una planta camaronera de 240 trabajadores en niveles a, b y c y verificar el checkpoint 2 (proporcionalidad en los 55 puestos críticos). paso 3 (20 min) — ruta sbirt con oms assist v3.0: clasificar a un montacarguista (alcohol 14, cannabis 2) y verificar el checkpoint 3 (intervención breve motivacional sin sanción). paso 4 (15 min) — trazabilidad sut (mdt-2024-196): consolidar las 4 evidencias anonimizadas obligatorias y completar el checkpoint 4. paso 5 (20 min) — blindaje digital clínico: auditar una carpeta smb abierta frente a riesgos tipo cnt ep (2021) y aprobar el checkpoint 5." id="card-act-2">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-actividades">Actividad Práctica Guiada</span>
+      <span class="tag tag-code">ACT-02</span>
+      <span class="tag tag-oe">OE2 · OE4</span>
+      <span class="tag tag-fase">Fase 2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="act-2">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Actividad Práctica Guiada Completa (5 Pasos + 5 Checkpoints Interactivos)</h3>
+  <p class="card-summary">Entrenamiento paso a paso en auditoría normativa LOPDP, estratificación IPER de puestos críticos, interpretación de puntajes OMS ASSIST v3.0 (SBIRT), consolidación SUT y blindaje de expedientes clínicos.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=22" target="_blank" rel="noopener">Cap. 6 (pp. 22–24)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 6 (Checkpoints cp-1 a cp-5) · Escenas 13 y 14</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 90 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa (Autoverificable) · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (5 pasos)</summary>
+    <ol class="step-list">
+      <li>Paso 1 (15 min) — Mapeo de brechas normativas: depurar 3 cláusulas punitivas ilegales y validar el Checkpoint 1 (prohibición de enviar puntajes ASSIST/AUDIT a jefes de planta).</li>
+<li>Paso 2 (20 min) — Estratificación IPER (D.E. 255): clasificar una planta camaronera de 240 trabajadores en Niveles A, B y C y verificar el Checkpoint 2 (proporcionalidad en los 55 puestos críticos).</li>
+<li>Paso 3 (20 min) — Ruta SBIRT con OMS ASSIST v3.0: clasificar a un montacarguista (Alcohol 14, Cannabis 2) y verificar el Checkpoint 3 (Intervención Breve motivacional sin sanción).</li>
+<li>Paso 4 (15 min) — Trazabilidad SUT (MDT-2024-196): consolidar las 4 evidencias anonimizadas obligatorias y completar el Checkpoint 4.</li>
+<li>Paso 5 (20 min) — Blindaje digital clínico: auditar una carpeta SMB abierta frente a riesgos tipo CNT EP (2021) y aprobar el Checkpoint 5.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Informe de brechas corregido, flujograma SBIRT-LOPDP y registro de los 5 Checkpoints verificados (5/5) en la plataforma.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="simuladores" data-search="lab-01 laboratorio simulador 1 — índices iess (res. c.d. 513), paf y sinergia bac–fatiga experimentación interactiva con 6 deslizadores (n, la, dp, pc, bac y fatiga ft) y 3 presets ecuatorianos para cuantificar if, ig, tr, rr exponencial y accidentes atribuibles. oe3 cap. 4 (pp. 14–16) y cap. 7 prob. 1 (p. 25) vista «4 simuladores en vivo» (#sim-1) · escena 10 cargar secuencialmente los 3 presets: agroexportadora (420 trab.), pyme metalmecánica (45 trab.) y atunera manta con días de cargo (300 trab.). en el preset pyme, fijar bac = 0,50 g/l y variar ft de 0,00 a 0,60 para verificar el salto del riesgo relativo hasta rr = 4,44× (+31 % de sinergia). registrar en una tabla comparativa if, ig, tr, paf y accidentes evitables para los tres perfiles productivos." id="card-sim-lab-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-simuladores">Simulador en Vivo</span>
+      <span class="tag tag-code">LAB-01</span>
+      <span class="tag tag-oe">OE3</span>
+      <span class="tag tag-fase">Fase 1–2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="sim-lab-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Laboratorio Simulador 1 — Índices IESS (Res. C.D. 513), PAF y Sinergia BAC–Fatiga</h3>
+  <p class="card-summary">Experimentación interactiva con 6 deslizadores (N, La, Dp, pc, BAC y Fatiga Ft) y 3 presets ecuatorianos para cuantificar IF, IG, TR, RR exponencial y accidentes atribuibles.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=14" target="_blank" rel="noopener">Cap. 4 (pp. 14–16) y Cap. 7 Prob. 1 (p. 25)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Vista «4 Simuladores en Vivo» (#sim-1) · Escena 10</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 35 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Cargar secuencialmente los 3 presets: Agroexportadora (420 trab.), PYME Metalmecánica (45 trab.) y Atunera Manta con días de cargo (300 trab.).</li>
+<li>En el preset PYME, fijar BAC = 0,50 g/L y variar Ft de 0,00 a 0,60 para verificar el salto del Riesgo Relativo hasta RR = 4,44× (+31 % de sinergia).</li>
+<li>Registrar en una tabla comparativa IF, IG, TR, PAF y accidentes evitables para los tres perfiles productivos.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Bitácora de laboratorio con capturas/valores de los 3 presets y análisis escrito del efecto sinérgico alcohol–fatiga.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="simuladores" data-search="lab-02 laboratorio simulador 2 — evaluador bayesiano de pruebas toxicológicas y riesgo lopdp demostración empírica del teorema de bayes en pruebas rápidas vs. confirmación cromatográfica gc-ms para sustentar la proporcionalidad exigida por la lopdp 2021. oe2 · oe3 cap. 4 (pp. 15–17), cap. 5 (p. 20) y cap. 7 prob. 2 (p. 26) vista «4 simuladores en vivo» (#sim-2) · escena 11 ejecutar el preset «masivo indiscriminado (420 trab.)» (p = 4 %, se = 90 %, sp = 94 %) y documentar el vpp (38,5 %), los ~24 falsos positivos y el semáforo legal crítico. cambiar a «puestos críticos sospecha razonable» y luego a «confirmación gc-ms (sp 99,8 %)» verificando el ascenso del vpp a 99,5 %. simular una población administrativa con prevalencia p = 2 % y sp = 95 % para responder analíticamente por qué falla el tamizaje universal." id="card-sim-lab-2">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-simuladores">Simulador en Vivo</span>
+      <span class="tag tag-code">LAB-02</span>
+      <span class="tag tag-oe">OE2 · OE3</span>
+      <span class="tag tag-fase">Fase 1–2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="sim-lab-2">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Laboratorio Simulador 2 — Evaluador Bayesiano de Pruebas Toxicológicas y Riesgo LOPDP</h3>
+  <p class="card-summary">Demostración empírica del Teorema de Bayes en pruebas rápidas vs. confirmación cromatográfica GC-MS para sustentar la proporcionalidad exigida por la LOPDP 2021.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=16" target="_blank" rel="noopener">Cap. 4 (pp. 15–17), Cap. 5 (p. 20) y Cap. 7 Prob. 2 (p. 26)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Vista «4 Simuladores en Vivo» (#sim-2) · Escena 11</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 35 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Ejecutar el preset «Masivo Indiscriminado (420 trab.)» (p = 4 %, Se = 90 %, Sp = 94 %) y documentar el VPP (38,5 %), los ~24 falsos positivos y el semáforo legal CRÍTICO.</li>
+<li>Cambiar a «Puestos Críticos Sospecha Razonable» y luego a «Confirmación GC-MS (Sp 99,8 %)» verificando el ascenso del VPP a 99,5 %.</li>
+<li>Simular una población administrativa con prevalencia p = 2 % y Sp = 95 % para responder analíticamente por qué falla el tamizaje universal.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Reporte comparativo Bayesiano (VP, FP, VPP y exposición legal) justificando el protocolo confirmatorio GC-MS.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="simuladores" data-search="lab-03 laboratorio simulador 3 — economía preventiva, costo iceberg, roi y punto de equilibrio modelado financiero de costos directos e indirectos (multiplicador iceberg k), curvas de flujo acumulado mes a mes, período de recuperación (payback) y eficacia mínima de equilibrio η*. oe3 · oe5 cap. 4 (pp. 16–17), cap. 5 (p. 20) y cap. 9 (pp. 33–34) vista «4 simuladores en vivo» (#sim-3) · escena 12 comparar los 3 presets: caso base agroexportadora (roi +183 %, payback 4,2 m), pyme florícola (80 trab.) y escenario estrés baja adherencia (η = 25 %). identificar experimentalmente el umbral exacto de eficacia η* donde el beneficio neto se vuelve cero (~17,3 % en el caso base). evaluar la sensibilidad del roi cuando el multiplicador iceberg k varía entre 2,0× (pyme simple) y 4,5× (exportación con penalidades portuarias)." id="card-sim-lab-3">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-simuladores">Simulador en Vivo</span>
+      <span class="tag tag-code">LAB-03</span>
+      <span class="tag tag-oe">OE3 · OE5</span>
+      <span class="tag tag-fase">Fase 1–2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="sim-lab-3">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Laboratorio Simulador 3 — Economía Preventiva, Costo Iceberg, ROI y Punto de Equilibrio</h3>
+  <p class="card-summary">Modelado financiero de costos directos e indirectos (multiplicador Iceberg k), curvas de flujo acumulado mes a mes, período de recuperación (Payback) y eficacia mínima de equilibrio η*.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=16" target="_blank" rel="noopener">Cap. 4 (pp. 16–17), Cap. 5 (p. 20) y Cap. 9 (pp. 33–34)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Vista «4 Simuladores en Vivo» (#sim-3) · Escena 12</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 35 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Comparar los 3 presets: Caso Base Agroexportadora (ROI +183 %, Payback 4,2 m), PYME Florícola (80 trab.) y Escenario Estrés Baja Adherencia (η = 25 %).</li>
+<li>Identificar experimentalmente el umbral exacto de eficacia η* donde el Beneficio Neto se vuelve cero (~17,3 % en el caso base).</li>
+<li>Evaluar la sensibilidad del ROI cuando el multiplicador Iceberg k varía entre 2,0× (PYME simple) y 4,5× (exportación con penalidades portuarias).</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Tabla de sensibilidad financiera y justificación económica para Gerencia General.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="simuladores" data-search="lab-04 laboratorio simulador 4 — simulación monte carlo de estrés operativo y brecha lopdp ejecución de 500 a 5 000 corridas estocásticas combinando siniestralidad poisson, severidad lognormal y brechas bernoulli de datos sensibles lopdp para estimar p50, p90 y var 95 %. oe4 · oe5 cap. 8 (pp. 29–32) vista «4 simuladores en vivo» (#sim-4) · escena 17 correr el preset «sin programa ni cifrado» (pc = 12 %, prob. brecha = 8 %) y registrar media, p50, p90 y var 95 % observando la cola roja extrema. activar «mdt-msp + blindaje wazuh/restic» (pc = 6,5 %, prob. brecha = 1 %) y calcular el porcentaje de recorte en el var 95 %. probar el escenario extremo «estrés zafra + brecha tipo cnt ep» (prob. brecha = 15 %, multa usd 90 000) y redactar una conclusión sobre solvencia financiera." id="card-sim-lab-4">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-simuladores">Simulador en Vivo</span>
+      <span class="tag tag-code">LAB-04</span>
+      <span class="tag tag-oe">OE4 · OE5</span>
+      <span class="tag tag-fase">Fase 2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="sim-lab-4">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Laboratorio Simulador 4 — Simulación Monte Carlo de Estrés Operativo y Brecha LOPDP</h3>
+  <p class="card-summary">Ejecución de 500 a 5 000 corridas estocásticas combinando siniestralidad Poisson, severidad lognormal y brechas Bernoulli de datos sensibles LOPDP para estimar P50, P90 y VaR 95 %.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=29" target="_blank" rel="noopener">Cap. 8 (pp. 29–32)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Vista «4 Simuladores en Vivo» (#sim-4) · Escena 17</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 40 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Correr el preset «Sin Programa ni Cifrado» (pc = 12 %, prob. brecha = 8 %) y registrar Media, P50, P90 y VaR 95 % observando la cola roja extrema.</li>
+<li>Activar «MDT-MSP + Blindaje Wazuh/Restic» (pc = 6,5 %, prob. brecha = 1 %) y calcular el porcentaje de recorte en el VaR 95 %.</li>
+<li>Probar el escenario extremo «Estrés Zafra + Brecha Tipo CNT EP» (prob. brecha = 15 %, multa USD 90 000) y redactar una conclusión sobre solvencia financiera.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Cuadro comparativo estocástico (Media, P50, P90, VaR 95 %) de los 3 escenarios y dictamen de riesgo extremo.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="talleres" data-search="tal-01 taller aplicativo de 3 problemas progresivos (memoria de cálculo completa) resolución verificada operación por operación de tres casos ecuatorianos de dificultad ascendente: pyme metalmecánica, terminal portuario exportador y planta atunera con días de cargo iess. oe3 cap. 7 (pp. 25–27) cap. 7 · escena 15 problema 1 (operativo — pyme 45 trab., guayaquil): calcular if (13,33), ig (186,67), tr (14,00), rr sinérgico bac 0,5 + ft 0,6 (4,437×) y paf (21,26 %). problema 2 (estadístico-jurídico — terminal 500 trab., posorja/guayaquil): contrastar vpp masivo (42,09 %; 19,4 fp; costo usd 133 100) vs. gc-ms secuencial (vpp 99,86 %) y esquema focalizado en 100 críticos (usd 1 994,72; ahorro 98,5 %). problema 3 (avanzado — atunera manta, 300 trab.): incorporar 750 días de cargo (ig 354,00; tr 44,25), calcular paf (13,79 %), ct (usd 84 662,07), flujos descontados al 12 %, van a 3 años (+usd 47 011,67) y relación b/c (1,66)." id="card-tal-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-talleres">Taller Aplicativo</span>
+      <span class="tag tag-code">TAL-01</span>
+      <span class="tag tag-oe">OE3</span>
+      <span class="tag tag-fase">Fase 2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="tal-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Taller Aplicativo de 3 Problemas Progresivos (Memoria de Cálculo Completa)</h3>
+  <p class="card-summary">Resolución verificada operación por operación de tres casos ecuatorianos de dificultad ascendente: PYME metalmecánica, terminal portuario exportador y planta atunera con días de cargo IESS.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=25" target="_blank" rel="noopener">Cap. 7 (pp. 25–27)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 7 · Escena 15</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 120 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa / Práctica Calificada · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Problema 1 (Operativo — PYME 45 trab., Guayaquil): calcular IF (13,33), IG (186,67), TR (14,00), RR sinérgico BAC 0,5 + Ft 0,6 (4,437×) y PAF (21,26 %).</li>
+<li>Problema 2 (Estadístico-Jurídico — Terminal 500 trab., Posorja/Guayaquil): contrastar VPP masivo (42,09 %; 19,4 FP; costo USD 133 100) vs. GC-MS secuencial (VPP 99,86 %) y esquema focalizado en 100 críticos (USD 1 994,72; ahorro 98,5 %).</li>
+<li>Problema 3 (Avanzado — Atunera Manta, 300 trab.): incorporar 750 días de cargo (IG 354,00; TR 44,25), calcular PAF (13,79 %), CT (USD 84 662,07), flujos descontados al 12 %, VAN a 3 años (+USD 47 011,67) y relación B/C (1,66).</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Memoria de cálculo íntegra sin omitir operaciones intermedias, validada contra los Simuladores 1, 2 y 3.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="talleres" data-search="tal-02 taller computacional: script python 3 (10 000 corridas) y auditoría local lopdp ejecución reproducible del script monte carlo y auditor sha-256 en python 3 estándar, complementado con el diseño de auditoría defensiva del servidor clínico (nmap, wireshark, lynis, wazuh y restic). oe4 cap. 8 (pp. 28–32) cap. 8 (bloques de código copiables) · escena 16 copiar y ejecutar simulador_montecarlo_auditoria_sst.py desde el cap. 8 con 10 000 iteraciones comparando línea base vs. programa mdt-msp + lopdp. probar la función auditar_directorio_lopdp() sobre una carpeta de prueba con archivos ficticios (.xlsx, .csv, .pdf) para verificar la detección de archivos sin cifrar y hashes sha-256. documentar la interpretación de salidas de nmap (cierre de smb 445/rdp 3389), wireshark (0 http plano), lynis (hardening index ≥ 80), wazuh fim (report_changes=&quot;no&quot;) y restic (respaldo cifrado offline 3-2-1)." id="card-tal-2">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-talleres">Taller de Software y Ciberseguridad SST</span>
+      <span class="tag tag-code">TAL-02</span>
+      <span class="tag tag-oe">OE4</span>
+      <span class="tag tag-fase">Fase 2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="tal-2">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Taller Computacional: Script Python 3 (10 000 Corridas) y Auditoría Local LOPDP</h3>
+  <p class="card-summary">Ejecución reproducible del script Monte Carlo y auditor SHA-256 en Python 3 estándar, complementado con el diseño de auditoría defensiva del servidor clínico (Nmap, Wireshark, Lynis, Wazuh y Restic).</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=28" target="_blank" rel="noopener">Cap. 8 (pp. 28–32)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 8 (Bloques de código copiables) · Escena 16</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 90 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa / Entregable E3 · Formativa (40 %) y E3 Proyecto (20 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Copiar y ejecutar simulador_montecarlo_auditoria_sst.py desde el Cap. 8 con 10 000 iteraciones comparando Línea Base vs. Programa MDT-MSP + LOPDP.</li>
+<li>Probar la función auditar_directorio_lopdp() sobre una carpeta de prueba con archivos ficticios (.xlsx, .csv, .pdf) para verificar la detección de archivos sin cifrar y hashes SHA-256.</li>
+<li>Documentar la interpretación de salidas de Nmap (cierre de SMB 445/RDP 3389), Wireshark (0 HTTP plano), Lynis (Hardening Index ≥ 80), Wazuh FIM (report_changes="no") y Restic (respaldo cifrado offline 3-2-1).</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Script Python parametrizado, salida de consola documentada y matriz de endurecimiento del consultorio ocupacional.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="talleres" data-search="tal-03 práctica autónoma con datasets a y b (anexo 15.2) ejercicios adicionales con datasets completos y solución paso a paso para consolidar el dominio matemático antes del examen sumativo. oe3 cap. 15 anexo 15.2 (pp. 48–49) cap. 15 · sección anexo 15.2 dataset a (pyme florícola cayambe, 80 trab., 160 000 hht): verificar if = 12,50, ig = 162,50, tr = 13,00, paf = 13,04 %, ct = usd 17 817,39, roi = 52,05 % y payback = 7,89 meses. dataset b (flota transporte pesado, 60 choferes): verificar vpp inicial = 66,67 % (2,70 falsos positivos) y vpp confirmado gc-ms = 99,90 %." id="card-tal-3">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-talleres">Datasets de Práctica</span>
+      <span class="tag tag-code">TAL-03</span>
+      <span class="tag tag-oe">OE3</span>
+      <span class="tag tag-fase">Fase 3</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="tal-3">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Práctica Autónoma con Datasets A y B (Anexo 15.2)</h3>
+  <p class="card-summary">Ejercicios adicionales con datasets completos y solución paso a paso para consolidar el dominio matemático antes del examen sumativo.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=48" target="_blank" rel="noopener">Cap. 15 Anexo 15.2 (pp. 48–49)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 15 · Sección Anexo 15.2</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 60 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Práctica Autónoma Verificada · Preparación Evaluación Sumativa</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (2 pasos)</summary>
+    <ol class="step-list">
+      <li>Dataset A (PYME Florícola Cayambe, 80 trab., 160 000 HHT): verificar IF = 12,50, IG = 162,50, TR = 13,00, PAF = 13,04 %, CT = USD 17 817,39, ROI = 52,05 % y Payback = 7,89 meses.</li>
+<li>Dataset B (Flota Transporte Pesado, 60 choferes): verificar VPP inicial = 66,67 % (2,70 falsos positivos) y VPP confirmado GC-MS = 99,90 %.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Hoja de resolución autónoma cotejada paso a paso con las respuestas oficiales del Anexo 15.2.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="tareas" data-search="tar-01 análisis del caso base: agroexportadora pacífico sur s.a. (420 trabajadores) aplicación completa de las 9 ecuaciones del cap. 4 al corredor agroexportador guayas–santa elena, rebatiendo técnicamente el tamizaje masivo punitivo propuesto por rr. hh. oe3 · oe5 cap. 5 (pp. 18–21) cap. 5 · escena 9 reconstruir los índices año 0 (if 10,00; ig 180,00; tr 18,00; paf 19,35 %) vs. año 1 proyectado (if 8,10; ig 129,52; tr 16,00; paf 8,34 %). evaluar el riesgo de falsos positivos (vpp 38,46 % → 24 inocentes) frente al protocolo focalizado en 60 choferes/montacarguistas con gc-ms (vpp 99,53 %). sustentar la viabilidad económica (ahorro neto usd 70 500,66/año; roi 183,12 %; payback 4,24 meses)." id="card-tar-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-tareas">Tarea Analítica</span>
+      <span class="tag tag-code">TAR-01</span>
+      <span class="tag tag-oe">OE3 · OE5</span>
+      <span class="tag tag-fase">Fase 1</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="tar-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Análisis del Caso Base: AgroExportadora Pacífico Sur S.A. (420 Trabajadores)</h3>
+  <p class="card-summary">Aplicación completa de las 9 ecuaciones del Cap. 4 al corredor agroexportador Guayas–Santa Elena, rebatiendo técnicamente el tamizaje masivo punitivo propuesto por RR. HH.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=18" target="_blank" rel="noopener">Cap. 5 (pp. 18–21)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 5 · Escena 9</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 75 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Tarea Calificada · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Reconstruir los índices Año 0 (IF 10,00; IG 180,00; TR 18,00; PAF 19,35 %) vs. Año 1 proyectado (IF 8,10; IG 129,52; TR 16,00; PAF 8,34 %).</li>
+<li>Evaluar el riesgo de falsos positivos (VPP 38,46 % → 24 inocentes) frente al protocolo focalizado en 60 choferes/montacarguistas con GC-MS (VPP 99,53 %).</li>
+<li>Sustentar la viabilidad económica (ahorro neto USD 70 500,66/año; ROI 183,12 %; Payback 4,24 meses).</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Informe técnico-económico del Caso Base con gráficas comparativas e interpretación preliminar.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="tareas" data-search="tar-02 análisis de sensibilidad, escenarios de estrés y memorando ejecutivo evaluación de robustez ante 4 escenarios de estrés (base, baja adherencia, pico de zafra y brecha lopdp), cálculo del punto de equilibrio η* = 17,29 % y redacción de un memorando ejecutivo. oe5 cap. 9 (pp. 33–35) cap. 9 · escena 18 contrastar los 4 escenarios de estrés demostrando por qué el proyecto sigue rentable en e2 (+33,9 % roi) pero colapsa en e4 (−37,7 % roi por brecha lopdp de usd 85 000). identificar los tres sesgos gerenciales (atribución única, linealidad inmediata y falacia del cero absoluto) y los límites de validez del modelo. redactar un memorando ejecutivo de 1–2 páginas dirigido a gerencia general con dictamen claro, sustento bayes/lopdp, respaldo financiero y condición crítica de ciberseguridad." id="card-tar-2">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-tareas">Tarea Gerencial</span>
+      <span class="tag tag-code">TAR-02</span>
+      <span class="tag tag-oe">OE5</span>
+      <span class="tag tag-fase">Fase 2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="tar-2">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Análisis de Sensibilidad, Escenarios de Estrés y Memorando Ejecutivo</h3>
+  <p class="card-summary">Evaluación de robustez ante 4 escenarios de estrés (Base, Baja Adherencia, Pico de Zafra y Brecha LOPDP), cálculo del punto de equilibrio η* = 17,29 % y redacción de un Memorando Ejecutivo.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=33" target="_blank" rel="noopener">Cap. 9 (pp. 33–35)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 9 · Escena 18</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 75 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Tarea Calificada / Entregable E5 · Formativa (40 %) y E5 Proyecto (15 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Contrastar los 4 escenarios de estrés demostrando por qué el proyecto sigue rentable en E2 (+33,9 % ROI) pero colapsa en E4 (−37,7 % ROI por brecha LOPDP de USD 85 000).</li>
+<li>Identificar los tres sesgos gerenciales (atribución única, linealidad inmediata y falacia del cero absoluto) y los límites de validez del modelo.</li>
+<li>Redactar un Memorando Ejecutivo de 1–2 páginas dirigido a Gerencia General con dictamen claro, sustento Bayes/LOPDP, respaldo financiero y condición crítica de ciberseguridad.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Memorando Ejecutivo formato corporativo (modelo SST-PSIC-2026) + tabla de sensibilidad y punto de equilibrio.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="tareas" data-search="tar-03 consultoría senior: consorcio calcs (650 trabajadores) y hoja de ruta 30–90–180 días resolución de un caso complejo con datos incompletos, rechazo sindical, 75 contratistas sin homologar, servidor clínico expuesto en durán y auditoría de exportación en 150 días. oe5 cap. 10 (pp. 36–38) cap. 10 · escena 19 formular y validar las 4 hipótesis de trabajo explícitas (h1 depuración hht, h2 banda pc ∈ [8 %, 14 %], h3 barrera de confianza, h4 responsabilidad solidaria en contratistas). replicar la matriz multicriterio ponderada (cumplimiento 25 %, if/ig 25 %, cultura 20 %, roi 15 %, resiliencia 15 %) comparando alt. a (3,45), alt. b (3,00) y alt. c recomendada (8,98/10). detallar la hoja de ruta táctica 30–90–180 días especificando acciones críticas, responsables y gates de cierre (día 30 blindaje/pacto; día 90 assist/sbirt; día 150 auditoría exportación)." id="card-tar-3">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-tareas">Estudio de Caso Senior</span>
+      <span class="tag tag-code">TAR-03</span>
+      <span class="tag tag-oe">OE5</span>
+      <span class="tag tag-fase">Fase 2</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="tar-3">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Consultoría Senior: Consorcio CALCS (650 Trabajadores) y Hoja de Ruta 30–90–180 Días</h3>
+  <p class="card-summary">Resolución de un caso complejo con datos incompletos, rechazo sindical, 75 contratistas sin homologar, servidor clínico expuesto en Durán y auditoría de exportación en 150 días.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=36" target="_blank" rel="noopener">Cap. 10 (pp. 36–38)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 10 · Escena 19</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 120 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Estudio de Caso / Entregable E4 · Formativa (40 %) y E4 Proyecto (20 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Formular y validar las 4 hipótesis de trabajo explícitas (H1 depuración HHT, H2 banda pc ∈ [8 %, 14 %], H3 barrera de confianza, H4 responsabilidad solidaria en contratistas).</li>
+<li>Replicar la matriz multicriterio ponderada (Cumplimiento 25 %, IF/IG 25 %, Cultura 20 %, ROI 15 %, Resiliencia 15 %) comparando Alt. A (3,45), Alt. B (3,00) y Alt. C recomendada (8,98/10).</li>
+<li>Detallar la Hoja de Ruta Táctica 30–90–180 días especificando acciones críticas, responsables y Gates de cierre (Día 30 blindaje/pacto; Día 90 ASSIST/SBIRT; Día 150 auditoría exportación).</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Dossier de consultoría senior con matriz multicriterio justificada y cronograma táctico 30–90–180 días presupuestado.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="investigacion" data-search="inv-01 propuesta de investigación científica aplicada (tesis upse / artículo scopus–scielo) estructuración de un protocolo cuasiexperimental longitudinal mixto (cuan → cual, t0–t1–t2) para evaluar la efectividad real de programas mdt-msp + sbirt en el litoral ecuatoriano. oe6 cap. 11 (pp. 39–40) y cap. 14 (pp. 45–46) cap. 11 y cap. 14 · escenas 20 y 23 formular pregunta pico, hipótesis h0/h1 y marco de referencias verificadas bajo apa 7 (frone 2013, oit 1996, oms assist/audit, karasek, siegrist, normativa ecuador 2024). verificar el cálculo formal del tamaño muestral (ec. 11): ng = 220 por grupo → ajustado por 15 % de deserción = 259 por grupo (n = 518 en 2 plantas intervenidas y 2 control). especificar instrumentos validados (oms assist v3.0, audit, copsoq-istas21/mdt, iess c.d. 513) y plan estadístico (poisson/binomial negativa con offset ln hht, glmm y diferencias-en-diferencias). documentar el protocolo ético ceish (msp) y la seudonimización de doble llave para garantizar cumplimiento estricto del art. 25 de la lopdp 2021." id="card-inv-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-investigacion">Investigación Aplicada</span>
+      <span class="tag tag-code">INV-01</span>
+      <span class="tag tag-oe">OE6</span>
+      <span class="tag tag-fase">Fase 3</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="inv-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Propuesta de Investigación Científica Aplicada (Tesis UPSE / Artículo Scopus–SciELO)</h3>
+  <p class="card-summary">Estructuración de un protocolo cuasiexperimental longitudinal mixto (CUAN → cual, T0–T1–T2) para evaluar la efectividad real de programas MDT-MSP + SBIRT en el litoral ecuatoriano.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=39" target="_blank" rel="noopener">Cap. 11 (pp. 39–40) y Cap. 14 (pp. 45–46)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 11 y Cap. 14 · Escenas 20 y 23</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 150 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Anteproyecto Investigativo · Transferencia Titulación / Investigación</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (4 pasos)</summary>
+    <ol class="step-list">
+      <li>Formular pregunta PICO, hipótesis H0/H1 y marco de referencias verificadas bajo APA 7 (Frone 2013, OIT 1996, OMS ASSIST/AUDIT, Karasek, Siegrist, normativa Ecuador 2024).</li>
+<li>Verificar el cálculo formal del tamaño muestral (Ec. 11): ng = 220 por grupo → ajustado por 15 % de deserción = 259 por grupo (N = 518 en 2 plantas intervenidas y 2 control).</li>
+<li>Especificar instrumentos validados (OMS ASSIST v3.0, AUDIT, CoPsoQ-ISTAS21/MDT, IESS C.D. 513) y plan estadístico (Poisson/Binomial Negativa con offset ln HHT, GLMM y Diferencias-en-Diferencias).</li>
+<li>Documentar el protocolo ético CEISH (MSP) y la seudonimización de doble llave para garantizar cumplimiento estricto del Art. 25 de la LOPDP 2021.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Protocolo de investigación formato IMRyD / anteproyecto de tesis UPSE con aval ético-técnico y bibliografía APA 7.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="proyecto" data-search="proy-01 proyecto integrador final — diseño integral de programa mdt-msp + lopdp (5 entregables) en equipos de 3–4 estudiantes (firma consultora), diseñar, modelar financieramente y blindar técnicamente el programa integral de prevención al consumo de drogas para una empresa ecuatoriana real o simulada (≥ 25 trabajadores). oe1 a oe6 (integrador) cap. 12 (pp. 41–42) cap. 12 · escena 21 e1 (20 % · semana 2): diagnóstico normativo (mdt-2024-196, mdt-msp-2019-038, d.e. 255, lopdp), política no punitiva y matriz iper psicosocial. e2 (25 % · semana 3): modelado matemático completo (if, ig, tr, paf, bayes vpp, costo iceberg, roi, payback y sensibilidad/estrés). e3 (20 % · semana 4): adaptación y ejecución del script python 3 monte carlo (var 95 %) + arquitectura técnica de custodia clínica (vlan, cifrado, wazuh, restic). e4 (20 % · semana 5): plan anual de capacitación, protocolo sbirt/assist con derivación rpis, hoja de ruta 30–90–180 días, tablero de 8 kpis y coevaluación por pares con checklist cap. 15. e5 (15 % · semana 6): memorando ejecutivo (2 páginas) + sustentación oral virtual de 15 minutos con citas apa 7 verificables." id="card-proy-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-proyecto">Proyecto Final (6 Semanas)</span>
+      <span class="tag tag-code">PROY-01</span>
+      <span class="tag tag-oe">OE1 a OE6 (Integrador)</span>
+      <span class="tag tag-fase">Fase 3</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="proy-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Proyecto Integrador Final — Diseño Integral de Programa MDT-MSP + LOPDP (5 Entregables)</h3>
+  <p class="card-summary">En equipos de 3–4 estudiantes (firma consultora), diseñar, modelar financieramente y blindar técnicamente el Programa Integral de Prevención al Consumo de Drogas para una empresa ecuatoriana real o simulada (≥ 25 trabajadores).</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=41" target="_blank" rel="noopener">Cap. 12 (pp. 41–42)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 12 · Escena 21</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 6 semanas (Virtual)</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Sumativa Mayor · 35 % de la Nota Final (100 % del Proyecto)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (5 pasos)</summary>
+    <ol class="step-list">
+      <li>E1 (20 % · Semana 2): Diagnóstico normativo (MDT-2024-196, MDT-MSP-2019-038, D.E. 255, LOPDP), política no punitiva y matriz IPER psicosocial.</li>
+<li>E2 (25 % · Semana 3): Modelado matemático completo (IF, IG, TR, PAF, Bayes VPP, Costo Iceberg, ROI, Payback y sensibilidad/estrés).</li>
+<li>E3 (20 % · Semana 4): Adaptación y ejecución del script Python 3 Monte Carlo (VaR 95 %) + arquitectura técnica de custodia clínica (VLAN, cifrado, Wazuh, Restic).</li>
+<li>E4 (20 % · Semana 5): Plan anual de capacitación, protocolo SBIRT/ASSIST con derivación RPIS, hoja de ruta 30–90–180 días, tablero de 8 KPIs y coevaluación por pares con Checklist Cap. 15.</li>
+<li>E5 (15 % · Semana 6): Memorando ejecutivo (2 páginas) + sustentación oral virtual de 15 minutos con citas APA 7 verificables.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Dossier Técnico-Gerencial en PDF + código Python + defensa oral calificada mediante Rúbrica Analítica de 4 niveles.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="evaluaciones" data-search="eval-01 evaluación diagnóstica inicial (5 casos-dilema sobre mitos y confidencialidad) exploración de concepciones previas del estudiante sobre mitos del consumo laboral, rol del médico ocupacional vs. rr. hh. y vigencia del d.e. 255. oe1 · oe2 cap. 13 sección 13.2 (p. 44) cap. 13 · escena 22 responder 5 casos-dilema breves antes de iniciar el capítulo 1 (por ejemplo, licitud de exigir listas nominales de consumo o despido tras prueba rápida sin confirmar). socializar las concepciones erróneas detectadas para orientar el énfasis de las tutorías virtuales." id="card-eval-1">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-evaluaciones">Evaluación Diagnóstica</span>
+      <span class="tag tag-code">EVAL-01</span>
+      <span class="tag tag-oe">OE1 · OE2</span>
+      <span class="tag tag-fase">Inicio Unidad</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="eval-1">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Evaluación Diagnóstica Inicial (5 Casos-Dilema sobre Mitos y Confidencialidad)</h3>
+  <p class="card-summary">Exploración de concepciones previas del estudiante sobre mitos del consumo laboral, rol del médico ocupacional vs. RR. HH. y vigencia del D.E. 255.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=44" target="_blank" rel="noopener">Cap. 13 Sección 13.2 (p. 44)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 13 · Escena 22</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 15 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Diagnóstica (Sin ponderación punitiva) · 0 % (Línea base docente)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (2 pasos)</summary>
+    <ol class="step-list">
+      <li>Responder 5 casos-dilema breves antes de iniciar el Capítulo 1 (por ejemplo, licitud de exigir listas nominales de consumo o despido tras prueba rápida sin confirmar).</li>
+<li>Socializar las concepciones erróneas detectadas para orientar el énfasis de las tutorías virtuales.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Cuestionario diagnóstico resuelto (registro de línea base de aprendizaje).</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="evaluaciones" data-search="eval-02 cuestionario interactivo de 12 preguntas — nivel análisis (taxonomía de bloom) evaluación sumativa de 12 ítems complejos con cálculo aplicado, casos legales ecuatorianos, bayes, días de cargo c.d. 513, ciberseguridad cnt ep/lopdp, monte carlo var 95 % e investigación scopus, con realimentación fundamentada inmediata. oe1 a oe6 cap. 13 (p. 44) · basado en caps. 1–15 vista «evaluación (12 preguntas)» (#view-quiz) · escena 26 abrir la vista «evaluación (12 preguntas)» en plataforma_interactiva_programa_de_prevencion_al1.html. resolver los 12 ítems de análisis (p1 legalidad masiva, p2 frone, p3 if/ig/tr, p4 paf, p5 bayes, p6 assist sbirt, p7 días de cargo, p8 nmap/wireshark/cnt ep, p9 var 95 %, p10 punto de equilibrio, p11 secuencia calcs, p12 diseño scopus/lopdp). revisar la realimentación inmediata en cada ítem hasta alcanzar el umbral de acreditación (≥ 10 / 12 aciertos = ≥ 83 %)." id="card-eval-2">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-evaluaciones">Evaluación Sumativa Interactiva</span>
+      <span class="tag tag-code">EVAL-02</span>
+      <span class="tag tag-oe">OE1 a OE6</span>
+      <span class="tag tag-fase">Fase 3 (Cierre)</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="eval-2">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Cuestionario Interactivo de 12 Preguntas — Nivel Análisis (Taxonomía de Bloom)</h3>
+  <p class="card-summary">Evaluación sumativa de 12 ítems complejos con cálculo aplicado, casos legales ecuatorianos, Bayes, días de cargo C.D. 513, ciberseguridad CNT EP/LOPDP, Monte Carlo VaR 95 % e investigación Scopus, con realimentación fundamentada inmediata.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=44" target="_blank" rel="noopener">Cap. 13 (p. 44) · Basado en Caps. 1–15</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Vista «Evaluación (12 Preguntas)» (#view-quiz) · Escena 26</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 45 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Sumativa (Autocalificable) · 25 % de la Nota Final (Meta ≥ 80 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Abrir la vista «Evaluación (12 Preguntas)» en Plataforma_Interactiva_Programa_de_Prevencion_al1.html.</li>
+<li>Resolver los 12 ítems de análisis (P1 legalidad masiva, P2 Frone, P3 IF/IG/TR, P4 PAF, P5 Bayes, P6 ASSIST SBIRT, P7 días de cargo, P8 Nmap/Wireshark/CNT EP, P9 VaR 95 %, P10 punto de equilibrio, P11 secuencia CALCS, P12 diseño Scopus/LOPDP).</li>
+<li>Revisar la realimentación inmediata en cada ítem hasta alcanzar el umbral de acreditación (≥ 10 / 12 aciertos = ≥ 83 %).</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Puntaje verificado ≥ 80 % en la evaluación interactiva de la plataforma.</div>
+  </details>
+</article>
+
+<article class="task-card" data-cat="evaluaciones" data-search="eval-03 checklist autocalificable de 15 ítems, tablero de 8 kpis y glosario bilingüe (28 términos) instrumento de auditoría interna de 15 criterios verificables (mdt-2024-196, mdt-msp-2019-038, d.e. 255, iess c.d. 513 y lopdp 2021) con semáforo automático, calibración de los 8 kpis nacionales y dominio terminológico bilingüe. oe2 · oe6 cap. 13 (pp. 43–44) y cap. 15 (pp. 47–50) cap. 13 y cap. 15 (#glossary-panel y #checklist-panel) · escenas 22, 24 y 25 aplicar el checklist interactivo de 15 ítems (cap. 15) sobre el proyecto propio o de un equipo par en semana 5 para calcular el % de madurez (meta ≥ 85 % «apto auditoría»). calibrar las metas y alertas rojas de los 8 kpis del cap. 13 (if, ig, capacitación ≥ 90 %, assist ≥ 80 %, sbirt ≥ 85 %, ausentismo lunes ≤ 2,5 %, cumplimiento 100 % y roi ≥ +50 %). utilizar el buscador en vivo del glosario bilingüe (28 términos español–inglés) para verificar precisión terminológica en el documento final." id="card-eval-3">
+  <div class="card-top">
+    <div class="card-badges">
+      <span class="tag tag-evaluaciones">Auditoría y Autoevaluación</span>
+      <span class="tag tag-code">EVAL-03</span>
+      <span class="tag tag-oe">OE2 · OE6</span>
+      <span class="tag tag-fase">Fase 3</span>
+    </div>
+    <label class="done-toggle" title="Marcar actividad completada">
+      <input type="checkbox" class="item-done-cb" data-id="eval-3">
+      <span>Completada</span>
+    </label>
+  </div>
+  <h3>Checklist Autocalificable de 15 Ítems, Tablero de 8 KPIs y Glosario Bilingüe (28 Términos)</h3>
+  <p class="card-summary">Instrumento de auditoría interna de 15 criterios verificables (MDT-2024-196, MDT-MSP-2019-038, D.E. 255, IESS C.D. 513 y LOPDP 2021) con semáforo automático, calibración de los 8 KPIs nacionales y dominio terminológico bilingüe.</p>
+  <div class="meta-strip">
+    <div><strong>📄 Libro PDF:</strong> <a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=47" target="_blank" rel="noopener">Cap. 13 (pp. 43–44) y Cap. 15 (pp. 47–50)</a></div>
+    <div><strong>💻 Plataforma Sincronizada:</strong> <a href="./Plataforma_Interactiva_Programa_de_Prevencion_al1.html" target="_blank" rel="noopener">Cap. 13 y Cap. 15 (#glossary-panel y #checklist-panel) · Escenas 22, 24 y 25</a></div>
+    <div><strong>⏱ Tiempo estimado:</strong> 45 min</div>
+    <div><strong>🎯 Evaluación / Peso:</strong> Formativa / Coevaluación de Pares · Formativa (40 %)</div>
+  </div>
+  <details class="card-details" open>
+    <summary>Instrucciones operativas y pasos clave (3 pasos)</summary>
+    <ol class="step-list">
+      <li>Aplicar el Checklist interactivo de 15 ítems (Cap. 15) sobre el proyecto propio o de un equipo par en Semana 5 para calcular el % de madurez (Meta ≥ 85 % «Apto Auditoría»).</li>
+<li>Calibrar las metas y alertas rojas de los 8 KPIs del Cap. 13 (IF, IG, Capacitación ≥ 90 %, ASSIST ≥ 80 %, SBIRT ≥ 85 %, Ausentismo lunes ≤ 2,5 %, Cumplimiento 100 % y ROI ≥ +50 %).</li>
+<li>Utilizar el buscador en vivo del Glosario Bilingüe (28 términos español–inglés) para verificar precisión terminológica en el documento final.</li>
+    </ol>
+    <div class="evidence-box"><strong>📦 Evidencia entregable verificable:</strong> Acta de coevaluación con puntaje del Checklist (≥ 85 %) y tablero de 8 KPIs calibrado para la empresa elegida.</div>
+  </details>
+</article>
+  </section>
+
+  <section class="section-box" id="sec-eval">
+    <h2>Sistema de Evaluación Académica y Ponderación Oficial (Cap. 12 y Cap. 13)</h2>
+    <div class="eval-grid">
+      <div class="eval-card" style="border-top-color:#64748b;">
+        <h4>1. Evaluación Diagnóstica (0 % — Inicio)</h4>
+        <p style="margin:0;font-size:0.88rem;">5 casos-dilema sobre mitos del consumo laboral y confidencialidad médica (Cap. 13, p. 44). Permite detectar concepciones previas sin penalización.</p>
+      </div>
+      <div class="eval-card" style="border-top-color:#0e7490;">
+        <h4>2. Evaluación Formativa Continua (40 %)</h4>
+        <p style="margin:0;font-size:0.88rem;">5 Checkpoints del Cap. 6, experimentación en los 4 Simuladores, Taller de 3 problemas (Cap. 7), script Python 3 (Cap. 8), Caso Base/Memorando/CALCS y coevaluación con Checklist Cap. 15.</p>
+      </div>
+      <div class="eval-card" style="border-top-color:#059669;">
+        <h4>3. Evaluación Sumativa de Cierre (60 %)</h4>
+        <p style="margin:0;font-size:0.88rem;"><strong>25 %</strong> Quiz Interactivo de 12 preguntas nivel Análisis (<code>#view-quiz</code>, meta ≥ 80 %) + <strong>35 %</strong> Proyecto Integrador Final de 6 semanas con defensa oral (E1 20 %, E2 25 %, E3 20 %, E4 20 %, E5 15 %).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-box" id="sec-rubric">
+    <h2>Rúbrica Analítica del Proyecto Integrador Final (Cap. 12 · p. 42)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Criterio (Peso)</th>
+            <th style="width:21%;">Sobresaliente (9,0–10,0)</th>
+            <th style="width:20%;">Competente (7,5–8,9)</th>
+            <th style="width:20%;">En Desarrollo (6,0–7,4)</th>
+            <th style="width:21%;">Insuficiente (&lt; 6,0)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Rigor Normativo y Ético MDT/LOPDP (20 %)</strong></td><td>Contrasta con precisión D.E. 255, MDT-2024-196, MDT-MSP-2019-038, Res. C.D. 513, LOPDP Art. 25 y COIP; elimina toda práctica punitiva ilegal y blinda el secreto médico.</td><td>Aplica correctamente la mayoría de normas vigentes con omisiones menores en proporcionalidad o trazabilidad SUT.</td><td>Cita leyes de forma declarativa sin traducirlas a cláusulas operativas o mezcla roles de RR. HH. y médico ocupacional.</td><td>Propone tamizaje masivo discriminatorio, vulnera la LOPDP o cita normativa derogada (ej. D.E. 2393 como vigente).</td></tr>
+<tr><td><strong>2. Exactitud Matemática y Sensibilidad (25 %)</strong></td><td>Desarrolla sin errores todas las ecuaciones (IF, IG, TR, PAF, VPP Bayes, Iceberg, ROI, Payback, equilibrio) y evalúa ≥ 3 escenarios de estrés.</td><td>Cálculos principales correctos con errores menores de redondeo o sensibilidad parcial (1–2 escenarios).</td><td>Aplica fórmulas con errores de unidades (ej. HHT incorrectas) o interpreta erróneamente el VPP bayesiano.</td><td>Omite desarrollos intermedios, presenta resultados inconsistentes o carece de modelado financiero.</td></tr>
+<tr><td><strong>3. Analítica Monte Carlo y Custodia de Datos (20 %)</strong></td><td>Adapta y ejecuta correctamente Python 3 (≥ 10 000 corridas), interpreta VaR 95 % y diseña defensa en profundidad (VLAN, cifrado, Wazuh, Restic).</td><td>Ejecuta simulación con parámetros adecuados y propone controles técnicos básicos de seguridad de archivos.</td><td>Usa código sin calibrar al contexto de la empresa o menciona controles de seguridad de forma genérica.</td><td>No ejecuta la simulación ni aborda la protección técnica de expedientes clínicos ocupacionales.</td></tr>
+<tr><td><strong>4. Estrategia Operativa, Ruta y KPIs (20 %)</strong></td><td>Integra SBIRT/ASSIST, derivación RPIS, control de fatiga, hoja de ruta 30–90–180 días con responsables/gates y 8 KPIs calibrados.</td><td>Propone plan operativo coherente y cronograma claro, con brechas menores en metas KPI o contratistas.</td><td>Plan generalista basado solo en charlas aisladas, sin indicadores proactivos ni protocolos de derivación.</td><td>Ausencia de estrategia preventiva estructurada o desconexión total con el diagnóstico inicial.</td></tr>
+<tr><td><strong>5. Comunicación Ejecutiva, Defensa y APA 7 (15 %)</strong></td><td>Memorando conciso orientado a decisión directiva, defensa oral sólida basada en datos, 0 errores APA 7 y fuentes verificables.</td><td>Buena claridad expositiva y memorando estructurado; 1–3 detalles menores de formato APA 7.</td><td>Redacción excesivamente descriptiva o poco persuasiva para gerencia; deficiencias notables en APA 7.</td><td>Presentación desordenada, incapacidad para defender cálculos o plagio/fuentes inventadas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-box" id="sec-urls">
+    <h2>Direcciones Directas por Pestaña (Todo dentro de este único archivo HTML)</h2>
+    <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);">Cada pestaña puede abrirse directamente usando su dirección <code>#ancla</code> sin depender de archivos externos separados:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pestaña</th><th>Dirección Directa (Ancla en este HTML)</th><th>Vista que abre automáticamente</th></tr></thead>
+        <tbody>
+<tr>
+  <td><strong>Todas (17)</strong></td>
+  <td><a href="#todas"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#todas</code></a></td>
+  <td>Guía Maestra de Actividades, Tareas, Talleres, Investigación y Evaluaciones</td>
+</tr>
+
+<tr>
+  <td><strong>Actividades Prácticas (2)</strong></td>
+  <td><a href="#actividades"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#actividades</code></a></td>
+  <td>Actividades Prácticas Guiadas y Casos Reales (ACT-01 a ACT-02)</td>
+</tr>
+
+<tr>
+  <td><strong>4 Simuladores en Vivo (4)</strong></td>
+  <td><a href="#simuladores"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#simuladores</code></a></td>
+  <td>Laboratorios en los 4 Simuladores Interactivos en Vivo (LAB-01 a LAB-04)</td>
+</tr>
+
+<tr>
+  <td><strong>Talleres y Datasets (3)</strong></td>
+  <td><a href="#talleres"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#talleres</code></a></td>
+  <td>Talleres Aplicativos, Python 3 / LOPDP y Datasets (TAL-01 a TAL-03)</td>
+</tr>
+
+<tr>
+  <td><strong>Tareas y Consultoría (3)</strong></td>
+  <td><a href="#tareas"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#tareas</code></a></td>
+  <td>Tareas Gerenciales, Caso Base y Consultoría Senior (TAR-01 a TAR-03)</td>
+</tr>
+
+<tr>
+  <td><strong>Investigación Scopus (1)</strong></td>
+  <td><a href="#investigacion"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#investigacion</code></a></td>
+  <td>Investigación Aplicada Lista para Tesis UPSE o Artículo Scopus/SciELO (INV-01)</td>
+</tr>
+
+<tr>
+  <td><strong>Proyecto Final (1)</strong></td>
+  <td><a href="#proyecto"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#proyecto</code></a></td>
+  <td>Proyecto Integrador Final — 6 Semanas, 5 Entregables y Rúbrica Analítica (PROY-01)</td>
+</tr>
+
+<tr>
+  <td><strong>Evaluaciones y Checklist (3)</strong></td>
+  <td><a href="#evaluaciones"><code>Guia_Actividades_Tareas_Evaluaciones_Programa_de_Prevencion_al.html#evaluaciones</code></a></td>
+  <td>Evaluaciones, Quiz 12 Preguntas, Checklist 15 Ítems y 8 KPIs (EVAL-01 a EVAL-03)</td>
+</tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-box" id="sec-trace">
+    <h2>Mapa de Trazabilidad Cruzada: Libro PDF ↔ Plataforma Sincronizada (...1.html)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Código</th><th>Tipo</th><th>Actividad / Entregable</th><th>Objetivos Bloom</th><th>Ubicación PDF</th><th>Sección / Escena Plataforma</th><th>Tiempo</th><th>Ponderación</th></tr>
+        </thead>
+        <tbody>
+<tr class="trace-row" data-cat="actividades">
+  <td><strong>ACT-01</strong></td>
+  <td><span class="tag tag-actividades">Actividad Práctica</span></td>
+  <td>Análisis de Casos Reales Nacionales e Internacionales (Factor Humano y Datos Sensibles)</td>
+  <td>OE1 · OE2</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=3" target="_blank" rel="noopener">Cap. 1 (pp. 3–6) y Cap. 3 (pp. 10–13)</a></td>
+  <td>Cap. 1 y Cap. 3 · Escenas 3, 5 y 6</td>
+  <td>60 min</td>
+  <td>Incluida en Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="actividades">
+  <td><strong>ACT-02</strong></td>
+  <td><span class="tag tag-actividades">Actividad Práctica Guiada</span></td>
+  <td>Actividad Práctica Guiada Completa (5 Pasos + 5 Checkpoints Interactivos)</td>
+  <td>OE2 · OE4</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=22" target="_blank" rel="noopener">Cap. 6 (pp. 22–24)</a></td>
+  <td>Cap. 6 (Checkpoints cp-1 a cp-5) · Escenas 13 y 14</td>
+  <td>90 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="simuladores">
+  <td><strong>LAB-01</strong></td>
+  <td><span class="tag tag-simuladores">Simulador en Vivo</span></td>
+  <td>Laboratorio Simulador 1 — Índices IESS (Res. C.D. 513), PAF y Sinergia BAC–Fatiga</td>
+  <td>OE3</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=14" target="_blank" rel="noopener">Cap. 4 (pp. 14–16) y Cap. 7 Prob. 1 (p. 25)</a></td>
+  <td>Vista «4 Simuladores en Vivo» (#sim-1) · Escena 10</td>
+  <td>35 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="simuladores">
+  <td><strong>LAB-02</strong></td>
+  <td><span class="tag tag-simuladores">Simulador en Vivo</span></td>
+  <td>Laboratorio Simulador 2 — Evaluador Bayesiano de Pruebas Toxicológicas y Riesgo LOPDP</td>
+  <td>OE2 · OE3</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=16" target="_blank" rel="noopener">Cap. 4 (pp. 15–17), Cap. 5 (p. 20) y Cap. 7 Prob. 2 (p. 26)</a></td>
+  <td>Vista «4 Simuladores en Vivo» (#sim-2) · Escena 11</td>
+  <td>35 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="simuladores">
+  <td><strong>LAB-03</strong></td>
+  <td><span class="tag tag-simuladores">Simulador en Vivo</span></td>
+  <td>Laboratorio Simulador 3 — Economía Preventiva, Costo Iceberg, ROI y Punto de Equilibrio</td>
+  <td>OE3 · OE5</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=16" target="_blank" rel="noopener">Cap. 4 (pp. 16–17), Cap. 5 (p. 20) y Cap. 9 (pp. 33–34)</a></td>
+  <td>Vista «4 Simuladores en Vivo» (#sim-3) · Escena 12</td>
+  <td>35 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="simuladores">
+  <td><strong>LAB-04</strong></td>
+  <td><span class="tag tag-simuladores">Simulador en Vivo</span></td>
+  <td>Laboratorio Simulador 4 — Simulación Monte Carlo de Estrés Operativo y Brecha LOPDP</td>
+  <td>OE4 · OE5</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=29" target="_blank" rel="noopener">Cap. 8 (pp. 29–32)</a></td>
+  <td>Vista «4 Simuladores en Vivo» (#sim-4) · Escena 17</td>
+  <td>40 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="talleres">
+  <td><strong>TAL-01</strong></td>
+  <td><span class="tag tag-talleres">Taller Aplicativo</span></td>
+  <td>Taller Aplicativo de 3 Problemas Progresivos (Memoria de Cálculo Completa)</td>
+  <td>OE3</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=25" target="_blank" rel="noopener">Cap. 7 (pp. 25–27)</a></td>
+  <td>Cap. 7 · Escena 15</td>
+  <td>120 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="talleres">
+  <td><strong>TAL-02</strong></td>
+  <td><span class="tag tag-talleres">Taller de Software y Ciberseguridad SST</span></td>
+  <td>Taller Computacional: Script Python 3 (10 000 Corridas) y Auditoría Local LOPDP</td>
+  <td>OE4</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=28" target="_blank" rel="noopener">Cap. 8 (pp. 28–32)</a></td>
+  <td>Cap. 8 (Bloques de código copiables) · Escena 16</td>
+  <td>90 min</td>
+  <td>Formativa (40 %) y E3 Proyecto (20 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="talleres">
+  <td><strong>TAL-03</strong></td>
+  <td><span class="tag tag-talleres">Datasets de Práctica</span></td>
+  <td>Práctica Autónoma con Datasets A y B (Anexo 15.2)</td>
+  <td>OE3</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=48" target="_blank" rel="noopener">Cap. 15 Anexo 15.2 (pp. 48–49)</a></td>
+  <td>Cap. 15 · Sección Anexo 15.2</td>
+  <td>60 min</td>
+  <td>Preparación Evaluación Sumativa</td>
+</tr>
+
+<tr class="trace-row" data-cat="tareas">
+  <td><strong>TAR-01</strong></td>
+  <td><span class="tag tag-tareas">Tarea Analítica</span></td>
+  <td>Análisis del Caso Base: AgroExportadora Pacífico Sur S.A. (420 Trabajadores)</td>
+  <td>OE3 · OE5</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=18" target="_blank" rel="noopener">Cap. 5 (pp. 18–21)</a></td>
+  <td>Cap. 5 · Escena 9</td>
+  <td>75 min</td>
+  <td>Formativa (40 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="tareas">
+  <td><strong>TAR-02</strong></td>
+  <td><span class="tag tag-tareas">Tarea Gerencial</span></td>
+  <td>Análisis de Sensibilidad, Escenarios de Estrés y Memorando Ejecutivo</td>
+  <td>OE5</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=33" target="_blank" rel="noopener">Cap. 9 (pp. 33–35)</a></td>
+  <td>Cap. 9 · Escena 18</td>
+  <td>75 min</td>
+  <td>Formativa (40 %) y E5 Proyecto (15 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="tareas">
+  <td><strong>TAR-03</strong></td>
+  <td><span class="tag tag-tareas">Estudio de Caso Senior</span></td>
+  <td>Consultoría Senior: Consorcio CALCS (650 Trabajadores) y Hoja de Ruta 30–90–180 Días</td>
+  <td>OE5</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=36" target="_blank" rel="noopener">Cap. 10 (pp. 36–38)</a></td>
+  <td>Cap. 10 · Escena 19</td>
+  <td>120 min</td>
+  <td>Formativa (40 %) y E4 Proyecto (20 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="investigacion">
+  <td><strong>INV-01</strong></td>
+  <td><span class="tag tag-investigacion">Investigación Aplicada</span></td>
+  <td>Propuesta de Investigación Científica Aplicada (Tesis UPSE / Artículo Scopus–SciELO)</td>
+  <td>OE6</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=39" target="_blank" rel="noopener">Cap. 11 (pp. 39–40) y Cap. 14 (pp. 45–46)</a></td>
+  <td>Cap. 11 y Cap. 14 · Escenas 20 y 23</td>
+  <td>150 min</td>
+  <td>Transferencia Titulación / Investigación</td>
+</tr>
+
+<tr class="trace-row" data-cat="proyecto">
+  <td><strong>PROY-01</strong></td>
+  <td><span class="tag tag-proyecto">Proyecto Final (6 Semanas)</span></td>
+  <td>Proyecto Integrador Final — Diseño Integral de Programa MDT-MSP + LOPDP (5 Entregables)</td>
+  <td>OE1 a OE6 (Integrador)</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=41" target="_blank" rel="noopener">Cap. 12 (pp. 41–42)</a></td>
+  <td>Cap. 12 · Escena 21</td>
+  <td>6 semanas (Virtual)</td>
+  <td>35 % de la Nota Final (100 % del Proyecto)</td>
+</tr>
+
+<tr class="trace-row" data-cat="evaluaciones">
+  <td><strong>EVAL-01</strong></td>
+  <td><span class="tag tag-evaluaciones">Evaluación Diagnóstica</span></td>
+  <td>Evaluación Diagnóstica Inicial (5 Casos-Dilema sobre Mitos y Confidencialidad)</td>
+  <td>OE1 · OE2</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=44" target="_blank" rel="noopener">Cap. 13 Sección 13.2 (p. 44)</a></td>
+  <td>Cap. 13 · Escena 22</td>
+  <td>15 min</td>
+  <td>0 % (Línea base docente)</td>
+</tr>
+
+<tr class="trace-row" data-cat="evaluaciones">
+  <td><strong>EVAL-02</strong></td>
+  <td><span class="tag tag-evaluaciones">Evaluación Sumativa Interactiva</span></td>
+  <td>Cuestionario Interactivo de 12 Preguntas — Nivel Análisis (Taxonomía de Bloom)</td>
+  <td>OE1 a OE6</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=44" target="_blank" rel="noopener">Cap. 13 (p. 44) · Basado en Caps. 1–15</a></td>
+  <td>Vista «Evaluación (12 Preguntas)» (#view-quiz) · Escena 26</td>
+  <td>45 min</td>
+  <td>25 % de la Nota Final (Meta ≥ 80 %)</td>
+</tr>
+
+<tr class="trace-row" data-cat="evaluaciones">
+  <td><strong>EVAL-03</strong></td>
+  <td><span class="tag tag-evaluaciones">Auditoría y Autoevaluación</span></td>
+  <td>Checklist Autocalificable de 15 Ítems, Tablero de 8 KPIs y Glosario Bilingüe (28 Términos)</td>
+  <td>OE2 · OE6</td>
+  <td><a href="./Material_Didactico_Programa_de_Prevencion_al.pdf#page=47" target="_blank" rel="noopener">Cap. 13 (pp. 43–44) y Cap. 15 (pp. 47–50)</a></td>
+  <td>Cap. 13 y Cap. 15 (#glossary-panel y #checklist-panel) · Escenas 22, 24 y 25</td>
+  <td>45 min</td>
+  <td>Formativa (40 %)</td>
+</tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'upse_guia_actividades_v1';
+  var TABS_META = {"todas":{"key":"todas","hash":"#todas","label":"Todas (17)","title":"Guía Maestra de Actividades, Tareas, Talleres, Investigación y Evaluaciones","desc":"Vista completa consolidada de las 17 actividades, laboratorios, talleres, tareas, investigación, proyecto final y evaluaciones extraídas de Plataforma_Interactiva_Programa_de_Prevencion_al1.html y Material_Didactico_Programa_de_Prevencion_al.pdf."},"actividades":{"key":"actividades","hash":"#actividades","label":"Actividades Prácticas (2)","title":"Actividades Prácticas Guiadas y Casos Reales (ACT-01 a ACT-02)","desc":"Análisis de casos nacionales e internacionales (Exxon Valdez, OIT, CNT EP, Stuxnet, NotPetya, Colonial Pipeline) y Actividad Práctica Guiada de 90 minutos con los 5 Checkpoints del Capítulo 6."},"simuladores":{"key":"simuladores","hash":"#simuladores","label":"4 Simuladores en Vivo (4)","title":"Laboratorios en los 4 Simuladores Interactivos en Vivo (LAB-01 a LAB-04)","desc":"Consignas operativas, presets ecuatorianos y parámetros de experimentación para los 4 simuladores en vivo: IESS/BAC-Fatiga, Bayes/LOPDP, ROI Iceberg y Monte Carlo VaR 95 %."},"talleres":{"key":"talleres","hash":"#talleres","label":"Talleres y Datasets (3)","title":"Talleres Aplicativos, Python 3 / LOPDP y Datasets (TAL-01 a TAL-03)","desc":"Resolución completa paso a paso de los 3 problemas del Cap. 7, taller computacional Python 3 + Nmap/Wireshark/Lynis/Wazuh/Restic del Cap. 8 y Datasets A y B del Cap. 15."},"tareas":{"key":"tareas","hash":"#tareas","label":"Tareas y Consultoría (3)","title":"Tareas Gerenciales, Caso Base y Consultoría Senior (TAR-01 a TAR-03)","desc":"Caso Base AgroExportadora Pacífico Sur S.A. (Cap. 5), Análisis de Sensibilidad + Memorando Ejecutivo (Cap. 9) y Consultoría Senior Consorcio CALCS 30–90–180 días (Cap. 10)."},"investigacion":{"key":"investigacion","hash":"#investigacion","label":"Investigación Scopus (1)","title":"Investigación Aplicada Lista para Tesis UPSE o Artículo Scopus/SciELO (INV-01)","desc":"Protocolo cuasiexperimental longitudinal mixto (N = 518), instrumentos OMS ASSIST/AUDIT/CoPsoQ/IESS, modelos Poisson/GLMM/DiD, ética CEISH y seudonimización doble llave LOPDP (Cap. 11 y Cap. 14)."},"proyecto":{"key":"proyecto","hash":"#proyecto","label":"Proyecto Final (1)","title":"Proyecto Integrador Final — 6 Semanas, 5 Entregables y Rúbrica Analítica (PROY-01)","desc":"Diseño integral de un Programa de Prevención MDT-MSP + LOPDP como firma consultora para una empresa ecuatoriana, ponderado sobre el 35 % de la nota final (Capítulo 12)."},"evaluaciones":{"key":"evaluaciones","hash":"#evaluaciones","label":"Evaluaciones y Checklist (3)","title":"Evaluaciones, Quiz 12 Preguntas, Checklist 15 Ítems y 8 KPIs (EVAL-01 a EVAL-03)","desc":"Evaluación diagnóstica (5 dilemas), formativa (40 %) y sumativa (60 %): Quiz interactivo de 12 preguntas nivel Análisis, Checklist MDT/IESS/LOPDP, Tablero de 8 KPIs y Glosario bilingüe (Caps. 13 y 15)."}};
+  var VALID_KEYS = Object.keys(TABS_META);
+
+  var state = { done: {}, theme: 'light' };
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (s && typeof s === 'object') Object.assign(state, s);
+  } catch (e) {}
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function applyTheme() { document.documentElement.setAttribute('data-theme', state.theme || 'light'); }
+  document.getElementById('btn-theme').addEventListener('click', function(){
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    save(); applyTheme();
+  });
+  document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+
+  // Progreso
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.item-done-cb'));
+  function renderProgress() {
+    var doneCount = 0;
+    boxes.forEach(function(cb){
+      var id = cb.getAttribute('data-id');
+      cb.checked = !!state.done[id];
+      var card = document.getElementById('card-' + id);
+      if (card) card.classList.toggle('completed', cb.checked);
+      if (cb.checked) doneCount++;
+    });
+    var pct = Math.round((doneCount / boxes.length) * 100);
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-text').textContent = doneCount + ' de ' + boxes.length + ' actividades completadas (' + pct + ' %)';
+  }
+  boxes.forEach(function(cb){
+    cb.addEventListener('change', function(){
+      state.done[cb.getAttribute('data-id')] = cb.checked;
+      save(); renderProgress();
+    });
+  });
+  document.getElementById('btn-reset-prog').addEventListener('click', function(){
+    state.done = {}; save(); renderProgress();
+  });
+
+  // Enrutamiento directo por #hash dentro del mismo archivo HTML
+  var activeTab = 'todas';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.task-card'));
+  var traceRows = Array.prototype.slice.call(document.querySelectorAll('.trace-row'));
+  var searchBox = document.getElementById('search-box');
+
+  function resolveHash() {
+    var raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    return VALID_KEYS.indexOf(raw) !== -1 ? raw : 'todas';
+  }
+
+  function applyView() {
+    var meta = TABS_META[activeTab] || TABS_META.todas;
+    document.getElementById('hero-pill').textContent = 'UPSE · Período 2026-2 · Psicología Laboral en la Empresa · ' + meta.label;
+    document.getElementById('hero-title').textContent = meta.title;
+    document.getElementById('hero-desc').textContent = meta.desc;
+    document.getElementById('current-hash-chip').textContent = meta.hash;
+
+    document.querySelectorAll('.filter-btn').forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('data-tab') === activeTab);
+    });
+
+    var q = searchBox.value.trim().toLowerCase();
+    var vis = 0;
+    cards.forEach(function(c){
+      var okTab = (activeTab === 'todas') || (c.getAttribute('data-cat') === activeTab);
+      var okQ = !q || (c.getAttribute('data-search').indexOf(q) !== -1);
+      var show = okTab && okQ;
+      c.classList.toggle('hidden', !show);
+      if (show) vis++;
+    });
+    traceRows.forEach(function(r){
+      var okTab = (activeTab === 'todas') || (r.getAttribute('data-cat') === activeTab);
+      r.classList.toggle('hidden', !okTab);
+    });
+
+    document.getElementById('sec-eval').classList.toggle('hidden', !(activeTab === 'todas' || activeTab === 'evaluaciones'));
+    document.getElementById('sec-rubric').classList.toggle('hidden', !(activeTab === 'todas' || activeTab === 'proyecto'));
+    document.getElementById('sec-urls').classList.toggle('hidden', activeTab !== 'todas');
+    document.getElementById('visible-count').textContent = 'Mostrando ' + vis + ' de ' + cards.length;
+  }
+
+  function syncFromHash() {
+    activeTab = resolveHash();
+    applyView();
+  }
+
+  window.addEventListener('hashchange', syncFromHash);
+  searchBox.addEventListener('input', applyView);
+
+  document.getElementById('btn-copy-link').addEventListener('click', function(e){
+    var url = window.location.href.split('#')[0] + '#' + activeTab;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(function(){});
+    }
+    var btn = e.currentTarget;
+    var old = btn.textContent;
+    btn.textContent = '✓ Enlace copiado: #' + activeTab;
+    setTimeout(function(){ btn.textContent = old; }, 1800);
+  });
+
+  applyTheme();
+  renderProgress();
+  syncFromHash();
+})();
+</script>
+</body>
+</html>
