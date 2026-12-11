@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Todas (12) · Guía Maestra: Todas las Actividades, Tareas, Talleres y Evaluaciones — UPSE 2026-2</title>
+<style>
+  :root {
+    --bg: #F1F5F9; --surface: #FFFFFF; --surface-alt: #F8FAFC;
+    --text: #0F172A; --muted: #475569; --border: #CBD5E1;
+    --navy: #0F2744; --teal: #0E7490; --blue: #1E40AF;
+    --emerald: #047857; --amber: #D97706; --violet: #6D28D9; --red: #DC2626;
+    --shadow: 0 4px 16px rgba(15, 39, 68, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #0B1120; --surface: #131C31; --surface-alt: #1E293B;
+    --text: #F1F5F9; --muted: #94A3B8; --border: #334155;
+    --shadow: 0 4px 18px rgba(0,0,0,0.45);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; font-size: 14.8px; }
+  .top-nav {
+    position: sticky; top: 0; z-index: 40; background: #091A30; color: #F8FAFC;
+    border-bottom: 2px solid #0E7490; padding: 10px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; font-size: 13.5px; color: #38BDF8; letter-spacing: 0.4px; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .nav-pill {
+    background: rgba(255,255,255,0.1); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .nav-pill:hover { background: #0E7490; color: #FFF; border-color: #38BDF8; }
+  .nav-pill.cta-plat { background: #059669; border-color: #34D399; color: #FFF; }
+  .nav-pill.cta-pdf { background: #1E40AF; border-color: #60A5FA; color: #FFF; }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 24px 70px 24px; }
+  .hero {
+    background: linear-gradient(135deg, #091A30 0%, #0F2744 55%, #0E5A75 100%);
+    color: #FFFFFF; border-radius: 14px; padding: 24px 28px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .hero-tag { display: inline-block; background: rgba(56,189,248,0.2); border: 1px solid #38BDF8; color: #E0F2FE; padding: 4px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+  .hero h1 { margin: 0 0 7px 0; font-size: 24px; line-height: 1.2; }
+  .hero p { margin: 0 0 14px 0; color: #E2E8F0; max-width: 920px; }
+  .source-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+  .src-link { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #FFF; padding: 7px 13px; border-radius: 9px; text-decoration: none; font-size: 12.5px; font-weight: 700; }
+  .src-link:hover { background: rgba(56,189,248,0.28); }
+
+  .tracker-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .prog-wrap { flex: 1; min-width: 260px; }
+  .prog-track { height: 10px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0E7490, #059669); transition: width 0.35s ease; }
+
+  /* BARRA DE PESTAÑAS INDEPENDIENTES (ENLACES .HTML) */
+  .filter-bar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 13px 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+  }
+  .filter-tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+  .ftab {
+    display: inline-block; text-decoration: none;
+    background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 99px; cursor: pointer; font-size: 12.5px; font-weight: 700;
+    transition: background 0.15s, color 0.15s;
+  }
+  .ftab.active, .ftab:hover { background: #0E7490; color: #FFFFFF; border-color: #0E7490; }
+  .search-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .search-inp { padding: 8px 12px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); min-width: 260px; font-size: 13px; }
+  .url-chip { font-family: Consolas, monospace; font-size: 11.5px; color: var(--teal); background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
+
+  .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 15px; margin-bottom: 24px; }
+  .act-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--teal);
+    border-radius: 11px; padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .act-card.done { border-top-color: #059669; background: rgba(5,150,105,0.04); }
+  .act-card[data-cat="talleres"] { border-top-color: #1E40AF; }
+  .act-card[data-cat="laboratorios"] { border-top-color: #059669; }
+  .act-card[data-cat="evaluaciones"] { border-top-color: #DC2626; }
+  .act-card[data-cat="investigacion"] { border-top-color: #6D28D9; }
+  .act-card[data-cat="proyecto"] { border-top-color: #D97706; }
+  .act-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .act-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #0F2744; color: #FFF; }
+  .act-weight { font-size: 11.5px; font-weight: 800; color: var(--emerald); background: rgba(5,150,105,0.12); padding: 2px 8px; border-radius: 6px; }
+  .act-card h3 { margin: 0; font-size: 15.5px; color: var(--navy); line-height: 1.3; }
+  [data-theme="dark"] .act-card h3 { color: #E0F2FE; }
+  .act-meta { font-size: 12px; color: var(--muted); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; }
+  .act-desc { margin: 0; font-size: 13.3px; }
+  .act-deliv { font-size: 12.5px; border-left: 3px solid var(--teal); padding-left: 9px; }
+  .act-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border); padding-top: 9px; font-size: 12px; gap: 8px; flex-wrap: wrap; }
+  .chk-lbl { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; color: var(--teal); }
+  .chk-lbl input { width: 16px; height: 16px; cursor: pointer; accent-color: #059669; }
+
+  .section-box { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 22px 26px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .section-box h2 { margin: 0 0 6px 0; font-size: 18.5px; color: var(--navy); border-left: 5px solid var(--teal); padding-left: 11px; }
+  [data-theme="dark"] .section-box h2 { color: #38BDF8; }
+  .sec-sub { margin: 0 0 14px 0; color: var(--muted); font-size: 13.5px; }
+  table.gtbl { width: 100%; border-collapse: collapse; margin: 10px 0 12px 0; font-size: 13px; display: block; overflow-x: auto; }
+  table.gtbl th { background: #0F2744; color: #FFF; padding: 9px 10px; text-align: left; border: 1px solid #0F2744; }
+  table.gtbl td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: top; }
+  table.gtbl tbody tr:nth-child(even) { background: var(--surface-alt); }
+  table.gtbl tbody tr.hl { background: rgba(5,150,105,0.12); font-weight: 600; }
+  .two-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .sub-card { background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 9px; padding: 13px 16px; }
+  .sub-card h4 { margin: 0 0 6px 0; color: var(--teal); font-size: 14.5px; }
+  .sub-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .sub-card li { margin-bottom: 4px; }
+  .callout { background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid var(--amber); border-radius: 8px; padding: 12px 15px; margin: 12px 0; font-size: 13.3px; }
+  .code-box { border: 1px solid #334155; border-radius: 9px; overflow: hidden; }
+  .code-head { background: #0F172A; color: #38BDF8; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; font-family: Consolas, monospace; font-size: 12px; }
+  pre { background: #1E293B; color: #F1F5F9; padding: 13px; margin: 0; overflow-x: auto; font-family: Consolas, monospace; font-size: 12.2px; }
+  .audit-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 15px; }
+  .audit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px; }
+  .aud-row { display: flex; align-items: flex-start; gap: 9px; padding: 6px 4px; border-bottom: 1px dashed var(--border); cursor: pointer; font-size: 13.2px; }
+  .aud-row input { margin-top: 3px; width: 16px; height: 16px; }
+  .verdict-pill { padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; color: #FFF; }
+  .v-crit { background: #DC2626; } .v-mid { background: #D97706; } .v-ok { background: #059669; }
+  .rubric-calc { background: var(--surface-alt); border: 1px solid var(--teal); border-radius: 10px; padding: 14px 18px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .rubric-sel { padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12.5px; font-weight: 600; }
+  @media print { .top-nav, .filter-bar, .no-print { display: none !important; } body { background: #FFF; color: #000; } }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="brand">UPSE 2026-2 · PSICOLOGÍA LABORAL · UNIDAD 4 TEMA 1</div>
+  <div class="nav-links">
+    <a class="nav-pill" href="Guia_Actividades_Tareas_Evaluaciones_Introduccion_a_los_programas.html">🏠 Inicio (Todas)</a>
+    <a class="nav-pill cta-plat" href="Plataforma_Interactiva_Introduccion_a_los_programas1.html" target="_blank">🎬 Abrir Plataforma1</a>
+    <a class="nav-pill cta-pdf" href="Material_Didactico_Introduccion_a_los_programas.pdf" target="_blank">📄 Abrir Libro PDF</a>
+    <button class="nav-pill" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="nav-pill" onclick="window.print()">🖨 Imprimir</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-tag">TODAS (12) · PÁGINA HTML INDEPENDIENTE · NIVEL BLOOM: ANÁLISIS</div>
+    <h1>Guía Maestra: Todas las Actividades, Tareas, Talleres y Evaluaciones</h1>
+    <p>Vista consolidada de las 12 asignaciones académicas del PDF (15 capítulos) y Plataforma_Interactiva_Introduccion_a_los_programas1.html.</p>
+    <div class="source-badges">
+      <a class="src-link" href="Plataforma_Interactiva_Introduccion_a_los_programas1.html" target="_blank">🎬 Plataforma_Interactiva_Introduccion_a_los_programas1.html</a>
+      <a class="src-link" href="Material_Didactico_Introduccion_a_los_programas.pdf" target="_blank">📄 Material_Didactico_Introduccion_a_los_programas.pdf</a>
+    </div>
+  </section>
+
+  <!-- NAVEGACION DE PESTAÑAS CON DIRECCIONES HTML INDEPENDIENTES -->
+  <section class="filter-bar">
+    <div class="filter-tabs">
+        <a class="ftab active" href="Guia_Actividades_Tareas_Evaluaciones_Introduccion_a_los_programas.html">Todas (12)</a>
+        <a class="ftab " href="Guia_Actividades_Introduccion_a_los_programas.html">Actividades (3)</a>
+        <a class="ftab " href="Guia_Tareas_Introduccion_a_los_programas.html">Tareas (2)</a>
+        <a class="ftab " href="Guia_Talleres_Introduccion_a_los_programas.html">Talleres (1)</a>
+        <a class="ftab " href="Guia_Laboratorios_Introduccion_a_los_programas.html">Laboratorios (2)</a>
+        <a class="ftab " href="Guia_Investigacion_Introduccion_a_los_programas.html">Investigación (1)</a>
+        <a class="ftab " href="Guia_Proyecto_Final_Introduccion_a_los_programas.html">Proyecto Final (1)</a>
+        <a class="ftab " href="Guia_Evaluaciones_Introduccion_a_los_programas.html">Evaluaciones (2)</a>
+    </div>
+    <div class="search-row">
+      <input type="text" class="search-inp" id="cat-search" placeholder="Filtrar tarjetas en esta página (ej. LOPDP, Python, Maersk)..." oninput="renderCatalog()"/>
+      <span class="url-chip">Archivo actual: Guia_Actividades_Tareas_Evaluaciones_Introduccion_a_los_programas.html</span>
+    </div>
+  </section>
+
+  <!-- PROGRESO GLOBAL COMPARTIDO ENTRE LAS 8 PAGINAS -->
+  <section class="tracker-card">
+    <div class="prog-wrap">
+      <div style="display:flex;justify-content:space-between;"><strong>Avance Global del Estudiante (sincronizado entre las 8 páginas)</strong><strong id="prog-label" style="color:var(--emerald);">0 / 12 (0 %)</strong></div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+  </section>
+
+  <!-- TARJETAS DE ESTA PESTAÑA -->
+  <section class="catalog-grid" id="catalog-grid"></section>
+
+  <!-- CONTENIDO DETALLADO EXCLUSIVO DE ESTA PESTAÑA -->
+  
+    <section class="section-box">
+      <h2>Mapa de Páginas Independientes de esta Suite</h2>
+      <p class="sec-sub">Cada pestaña superior abre un archivo HTML independiente en esta misma carpeta para facilitar la publicación individual en el aula virtual (Moodle / Classroom) o entrega directa a los estudiantes.</p>
+      <table class="gtbl">
+        <thead><tr><th>Pestaña</th><th>Archivo HTML independiente</th><th>Contenido detallado incluido</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><strong>Todas (12)</strong></td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Actividades_Tareas_Evaluaciones_Introduccion_a_los_programas.html</code></a></td><td>Vista consolidada de las 12 asignaciones académicas del PDF (15 capítulos) y Plataforma_Interactiva_Introduccion_a_los_programas1.html.</td></tr><tr class=""><td><strong>Actividades (3)</strong></td><td><a href="Guia_Actividades_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Actividades_Introduccion_a_los_programas.html</code></a></td><td>Foro analítico de casos nacionales/internacionales, 3 pausas interactivas en vivo de Plataforma1 y Práctica Guiada del Cap. 6.</td></tr><tr class=""><td><strong>Tareas (2)</strong></td><td><a href="Guia_Tareas_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Tareas_Introduccion_a_los_programas.html</code></a></td><td>Auditoría normativa LOPDP/D.E. 255 con Checklist interactivo (Cap. 15), Memorando Ejecutivo (Cap. 9) y Caso Senior 30–90–180 días (Cap. 10).</td></tr><tr class=""><td><strong>Talleres (1)</strong></td><td><a href="Guia_Talleres_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Talleres_Introduccion_a_los_programas.html</code></a></td><td>Problemas Básico, Intermedio y Avanzado del Cap. 7 (Cacao, Puerto post-Maersk, Telecom CNT EP/LOPDP) y 3 PYMES del Cap. 15.</td></tr><tr class=""><td><strong>Laboratorios (2)</strong></td><td><a href="Guia_Laboratorios_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Laboratorios_Introduccion_a_los_programas.html</code></a></td><td>Guía operativa de los 4 simuladores interactivos (#sim-1 a #sim-4) y práctica técnica con Python 3, Nmap, Wireshark, Lynis, Wazuh y Restic (Cap. 8).</td></tr><tr class=""><td><strong>Investigación (1)</strong></td><td><a href="Guia_Investigacion_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Investigacion_Introduccion_a_los_programas.html</code></a></td><td>Protocolo cuasi-experimental completo del Cap. 11: pregunta PICO, muestra n≥240, instrumentos, DiD/Poisson/PLS-SEM, ética CEISH y LOPDP.</td></tr><tr class=""><td><strong>Proyecto Final (1)</strong></td><td><a href="Guia_Proyecto_Final_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Proyecto_Final_Introduccion_a_los_programas.html</code></a></td><td>Consigna de 5 entregables ponderados, matriz RACI, defensa ejecutiva virtual y calculadora interactiva de calificación del Cap. 12.</td></tr><tr class=""><td><strong>Evaluaciones (2)</strong></td><td><a href="Guia_Evaluaciones_Introduccion_a_los_programas.html" style="color:var(--teal);font-weight:700;"><code>Guia_Evaluaciones_Introduccion_a_los_programas.html</code></a></td><td>Alineación constructiva OE1–OE6 (Cap. 2), evaluación Diagnóstica/Formativa/Sumativa (Cap. 13), mapa de 12 preguntas y tablero de 8 KPIs.</td></tr>
+        </tbody>
+      </table>
+    </section>
+</main>
+
+<script>
+const PAGE_CARDS = [{"id":"ACT-01","cat":"evaluaciones","badge":"Evaluación Diagnóstica","pageFile":"Guia_Evaluaciones_Introduccion_a_los_programas.html","title":"Diagnóstico inicial de mitos sobre estrés laboral y normativa SST","pdfRef":"PDF · Cap. 13 (Sec. 13.2) y Cap. 1","platRef":"Plataforma1 · Panel Principal y Cap. 1 (Escenas 1–2 · 00:00–00:26)","bloom":"Análisis / Diagnóstico","time":"20 min","weight":"0 % (Formativa inicial)","desc":"Cuestionario inicial no punitivo para detectar concepciones erróneas sobre riesgos psicosociales, vigencia del Decreto Ejecutivo 255 (2024) y alcance de la LOPDP (2021).","deliverable":"Registro diagnóstico individual en aula virtual."},{"id":"ACT-02","cat":"actividades","badge":"Actividad · Foro Analítico","pageFile":"Guia_Actividades_Introduccion_a_los_programas.html","title":"Análisis de casos reales nacionales e internacionales + 4 Preguntas Guía","pdfRef":"PDF · Cap. 1 (Secs. 1.3–1.4) y Cap. 3 (Sec. 3.5)","platRef":"Plataforma1 · Caps. 1 y 3 (Escenas 2–3 y 5–6 · 00:56–01:23)","bloom":"OE1 · Diagnosticar","time":"60 min","weight":"10 %","desc":"Descomposición socio-técnica de CNT EP (2021), Agroindustria bajo MDT-2017-0082, Stuxnet (2010), NotPetya/Maersk (2017) y Colonial Pipeline (2021) aplicando el Modelo del Queso Suizo de Reason (1997) y las 4 preguntas guía del Cap. 1.","deliverable":"Matriz de causalidad socio-técnica (fallas latentes vs. activas) con citas APA 7."},{"id":"ACT-03","cat":"actividades","badge":"Actividad · Pausa en Vivo","pageFile":"Guia_Actividades_Introduccion_a_los_programas.html","title":"3 Pausas de Reflexión Interactiva del Motor Director (Plataforma1)","pdfRef":"PDF · Caps. 1, 5 y 13","platRef":"Plataforma1 · Escena 3 (00:56–01:23), Escena 10 (03:30–03:50) y Escena 27 (08:59–09:22)","bloom":"Análisis crítico oral","time":"30 min","weight":"Participación formativa","desc":"Debate guiado en los tres puntos donde la plataforma sincronizada activa pausa automática (🙋 Pausa Preguntas ON): respuesta ante crisis CNT/Maersk, rubros ocultos del Iceberg y brechas LOPDP.","deliverable":"Aportes argumentados en chat/foro sincrónico o asincrónico."},{"id":"ACT-04","cat":"tareas","badge":"Tarea Normativa","pageFile":"Guia_Tareas_Introduccion_a_los_programas.html","title":"Auditoría normativa simulada y Checklist Autocalificable (12 ítems)","pdfRef":"PDF · Cap. 1 (Sec. 1.2) y Cap. 15 (Anexo C)","platRef":"Plataforma1 · Cap. 15 Checklist y Glosario (Escena 26 · 08:37–08:58)","bloom":"OE2 · Diferenciar","time":"45 min","weight":"10 %","desc":"Aplicación del Checklist de 12 criterios (D.E. 255, CAN Dec. 584, MDT-2017-0082, IESS C.D. 513, LOPDP Art. 25, COIP, Wazuh/Restic) diferenciando niveles Crítico (<50 %), En Transición (50–79 %) y Consolidado (≥80 %).","deliverable":"Informe de brechas legales y dictamen autocalificado de confidencialidad."},{"id":"ACT-05","cat":"actividades","badge":"Práctica Guiada · 5 Checkpoints","pageFile":"Guia_Actividades_Introduccion_a_los_programas.html","title":"Práctica Guiada Cronometrada: PYME Metalmecánica (5 Checkpoints)","pdfRef":"PDF · Cap. 6 (Secs. 6.1–6.3)","platRef":"Plataforma1 · Cap. 6 #cp-1 a #cp-5 (Escenas 18–19 · 06:06–06:25)","bloom":"OE3 · Descomponer","time":"90 min","weight":"10 %","desc":"Resolución paso a paso de Talleres Metalmecánicos del Litoral (65 trab., 130,000 h/año) validando los 5 Checkpoints desplegables (R_PS=0.6300, M₀=0.3686, λ=5.331, C_NP=$96,842.60, Δ=$45,121.65, ROI=+61.15 %) + 3 preguntas de transferencia.","deliverable":"Hoja de verificación de los 5 Checkpoints + respuestas de transferencia."},{"id":"ACT-06","cat":"talleres","badge":"Taller Aplicativo · 3 Problemas","pageFile":"Guia_Talleres_Introduccion_a_los_programas.html","title":"Taller Aplicativo Progresivo (Básico, Intermedio y Avanzado) + Anexo B","pdfRef":"PDF · Cap. 7 (Secs. 7.1–7.3) y Cap. 15 (Anexo B)","platRef":"Plataforma1 · Cap. 7 y Cap. 15 (Escena 20 · 06:43–07:00)","bloom":"OE3 · Descomponer","time":"120 min","weight":"15 %","desc":"Desarrollo operación por operación de 3 problemas progresivos: Planta de Cacao Los Ríos, Operadora Portuaria Post-NotPetya/Maersk y Contraste Alt. A vs. Alt. B (CNT EP/LOPDP), más el dataset Anexo B (3 PYMES).","deliverable":"Memoria de cálculo íntegra sin pasos omitidos e interpretación gerencial."},{"id":"ACT-07","cat":"laboratorios","badge":"Laboratorio Virtual · 4 Simuladores","pageFile":"Guia_Laboratorios_Introduccion_a_los_programas.html","title":"Experimentación en los 4 Simuladores Cuantitativos en Vivo","pdfRef":"PDF · Caps. 4, 5, 8 y 10","platRef":"Plataforma1 · Vista #view-labs #sim-1 a #sim-4 (Escenas 11–17 · 03:50–04:08 a 05:50–06:06)","bloom":"OE4 · Contrastar","time":"75 min","weight":"7.5 % (parte de OE4)","desc":"Ejecución de presets y barridos de sensibilidad en: Sim. 1 (R_PS y Poisson), Sim. 2 (Iceberg, ROI y trampa del ROI), Sim. 3 (Monte Carlo 1,000 iter.) y Sim. 4 (Media geométrica y trayectoria IF 30–90–180 días).","deliverable":"Bitácora comparativa con capturas de parámetros, curvas SVG y conclusiones."},{"id":"ACT-08","cat":"laboratorios","badge":"Laboratorio Técnico · Python y Auditoría","pageFile":"Guia_Laboratorios_Introduccion_a_los_programas.html","title":"Práctica Python 3 (Monte Carlo 10,000 iter.) + Suite Defensiva LOPDP/OT","pdfRef":"PDF · Cap. 8 (Secs. 8.1–8.3)","platRef":"Plataforma1 · Cap. 8 Bloque copiable Python (Escena 21 · 07:01–07:21)","bloom":"OE4 · Contrastar","time":"90 min","weight":"7.5 % (parte de OE4)","desc":"Ejecución de simulador_prevencion_auditoria.py (P05/P50/P95 y auditoría local de archivos sensibles sin cifrar), junto con análisis de salidas defensivas autorizadas de Nmap, Wireshark, Lynis, Wazuh y Restic.","deliverable":"Salida reproducible del script + matriz de hallazgos y controles LOPDP/COIP."},{"id":"ACT-09","cat":"tareas","badge":"Tarea Gerencial y Consultoría","pageFile":"Guia_Tareas_Introduccion_a_los_programas.html","title":"Pruebas de Estrés, Memorando Ejecutivo y Caso Senior 30–90–180 días","pdfRef":"PDF · Cap. 9 (Secs. 9.1–9.4) y Cap. 10 (Secs. 10.1–10.5)","platRef":"Plataforma1 · Caps. 9 y 10 (Escenas 22–23 · 07:22–07:38)","bloom":"OE5 · Examinar","time":"120 min","weight":"Integrada a Proyecto Final","desc":"Evaluación de 4 escenarios de estrés, redacción del Memorando Ejecutivo a Gerencia y resolución del Consorcio (3 plantas, datos incompletos) comparando 3 alternativas y diseñando 3 Stage-Gates.","deliverable":"Memorando ejecutivo formal + matriz comparativa de alternativas + plan 30–90–180 d."},{"id":"ACT-10","cat":"investigacion","badge":"Investigación Aplicada · Scopus/SciELO","pageFile":"Guia_Investigacion_Introduccion_a_los_programas.html","title":"Protocolo de Investigación Cuasi-Experimental (Tesis o Artículo Científico)","pdfRef":"PDF · Cap. 11 (Secs. 11.1–11.4) y Cap. 14 (APA 7)","platRef":"Plataforma1 · Cap. 11 (Escena 24 · 07:56–08:18)","bloom":"OE6 · Correlacionar","time":"150 min","weight":"5 % (y base de tesis)","desc":"Formulación de anteproyecto IMRyD/TREND: pregunta PICO, hipótesis H1–H2, muestra n≥240, instrumentos validados, DiD + Poisson/Binomial Negativa + PLS-SEM, aval CEISH y anonimización k-anónima.","deliverable":"Anteproyecto de investigación reproducible con bibliografía verificada APA 7."},{"id":"ACT-11","cat":"proyecto","badge":"Proyecto Integrador · 6 Semanas","pageFile":"Guia_Proyecto_Final_Introduccion_a_los_programas.html","title":"Proyecto Final: Diseño de Programa Integral de Prevención Laboral (5 Entregables)","pdfRef":"PDF · Cap. 12 (Secs. 12.1–12.3 y Rúbrica 5×4)","platRef":"Plataforma1 · Cap. 12 y Tablero Cap. 13 (Escenas 24–25)","bloom":"OE5 · Examinar / Integrar","time":"6 semanas (equipo 2–3)","weight":"25 % (35 % bloque sumativo)","desc":"Consultoría completa sobre empresa ecuatoriana (≥25 trab.): E1 Diagnóstico legal (15 %), E2 Modelado Ecs. 1–8 (25 %), E3 Monte Carlo + Auditoría LOPDP (20 %), E4 Hoja 30–90–180 d + Memorando (25 %) y E5 Defensa 10 min (15 %).","deliverable":"Expediente técnico PDF + script Python adaptado + defensa oral virtual."},{"id":"ACT-12","cat":"evaluaciones","badge":"Evaluación Sumativa · Quiz 12 Ítems","pageFile":"Guia_Evaluaciones_Introduccion_a_los_programas.html","title":"Evaluación Analítica Interactiva de 12 Preguntas (Nivel Bloom: Análisis)","pdfRef":"PDF · Cap. 13 (Secs. 13.1–13.3) y Todo el Libro","platRef":"Plataforma1 · Vista #view-quiz (Escena 27 · 08:59–09:22)","bloom":"OE6 · Análisis Integral","time":"35 min","weight":"10 % (25 % bloque sumativo)","desc":"Prueba objetiva de 12 casos analíticos con realimentación fundamentada inmediata sobre LOPDP, D.E. 255, IESS C.D. 513, casos reales, modelos Karasek/Reason/Iceberg/Media geométrica, Wireshark/Wazuh/Restic, ROI vs. VPN, DiD y KPIs.","deliverable":"Puntaje autocalificado en plataforma (meta Sobresaliente ≥ 80 %)."}];
+const TOTAL_COUNT = 12;
+const IS_ALL_PAGE = true;
+const STORE_KEY = 'upse_guia_actividades_u4t1_v1';
+const THEME_KEY = 'upse_guia_theme_v1';
+
+let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+
+function applySavedTheme() {
+  const t = localStorage.getItem(THEME_KEY) || 'light';
+  document.documentElement.setAttribute('data-theme', t);
+}
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem(THEME_KEY, next);
+}
+
+function toggleDone(id) {
+  if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+  localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+  updateTracker();
+  renderCatalog();
+}
+
+function updateTracker() {
+  const n = doneSet.size;
+  const pct = Math.round((n / TOTAL_COUNT) * 100);
+  document.getElementById('prog-label').textContent = n + ' / ' + TOTAL_COUNT + ' completadas (' + pct + ' %)';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function renderCatalog() {
+  const q = (document.getElementById('cat-search').value || '').trim().toLowerCase();
+  const list = PAGE_CARDS.filter(it => !q || (it.title + ' ' + it.desc + ' ' + it.pdfRef + ' ' + it.platRef + ' ' + it.badge).toLowerCase().includes(q));
+  const host = document.getElementById('catalog-grid');
+  if (!list.length) {
+    host.innerHTML = '<div style="grid-column:1/-1;padding:18px;text-align:center;color:var(--muted);">No hay coincidencias en esta sección.</div>';
+    return;
+  }
+  host.innerHTML = list.map(it => {
+    const isDone = doneSet.has(it.id);
+    const detailLink = IS_ALL_PAGE
+      ? '<a href="' + it.pageFile + '" style="color:var(--blue);font-weight:700;text-decoration:none;">Abrir página específica →</a>'
+      : '<a href="Plataforma_Interactiva_Introduccion_a_los_programas1.html" target="_blank" style="color:var(--teal);font-weight:700;text-decoration:none;">Ir a Plataforma1 →</a>';
+    return '<article class="act-card ' + (isDone ? 'done' : '') + '" data-cat="' + it.cat + '">' +
+      '<div>' +
+        '<div class="act-top"><span class="act-badge">' + it.id + ' · ' + it.badge + '</span><span class="act-weight">' + it.weight + '</span></div>' +
+        '<h3 style="margin-top:8px;">' + it.title + '</h3>' +
+        '<div class="act-meta" style="margin-top:8px;">' +
+          '<div><strong>📄 PDF:</strong> ' + it.pdfRef + '</div>' +
+          '<div><strong>🎬 Plataforma1:</strong> ' + it.platRef + '</div>' +
+          '<div><strong>🎯 Bloom:</strong> ' + it.bloom + ' · <strong>⏱ Tiempo:</strong> ' + it.time + '</div>' +
+        '</div>' +
+        '<p class="act-desc" style="margin-top:8px;">' + it.desc + '</p>' +
+        '<div class="act-deliv" style="margin-top:8px;"><strong>Evidencia / Entregable:</strong> ' + it.deliverable + '</div>' +
+      '</div>' +
+      '<div class="act-foot">' +
+        '<label class="chk-lbl"><input type="checkbox" ' + (isDone ? 'checked' : '') + ' onchange="toggleDone(\'' + it.id + '\')"/> ' + (isDone ? 'Completada ✓' : 'Marcar completada') + '</label>' +
+        detailLink +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+
+
+window.addEventListener('DOMContentLoaded', () => {
+  applySavedTheme();
+  updateTracker();
+  renderCatalog();
+  
+});
+</script>
+</body>
+</html>
