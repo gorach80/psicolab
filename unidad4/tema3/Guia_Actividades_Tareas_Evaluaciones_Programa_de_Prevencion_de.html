@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Maestra de Actividades, Tareas y Evaluaciones — Programa de Prevención de Riesgo Psicosocial · UPSE 2026-2</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc; --text: #0f172a;
+    --muted: #475569; --border: #cbd5e1; --primary: #0f3d5e; --accent: #0d6e6e;
+    --accent-2: #1b6b93; --ok: #059669; --warn: #d97706; --danger: #dc2626;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1220; --surface: #111c2e; --surface-2: #17253d; --text: #e2e8f0;
+    --muted: #94a3b8; --border: #2a3b57; --primary: #38bdf8; --accent: #2dd4bf; --accent-2: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+  /* Sticky Top Nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 40; background: #0b253a; color: #e2e8f0;
+    border-bottom: 2px solid #0ea5e9; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .nav-links a, .nav-btn {
+    color: #e2e8f0; text-decoration: none; font-size: 12px; font-weight: 700; padding: 5px 9px;
+    border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); cursor: pointer;
+  }
+  .nav-links a:hover, .nav-btn:hover { background: #1b6b93; color: #ffffff; }
+  .nav-links a.cta { background: #0d9488; border-color: #2dd4bf; color: #ffffff; }
+  .container { max-width: 1220px; margin: 0 auto; padding: 20px 20px 60px; }
+  .hero {
+    background: linear-gradient(135deg, #0b2942 0%, #0f3d5e 52%, #0d6e6e 100%);
+    color: #ffffff; border-radius: 14px; padding: 26px 28px; margin-bottom: 18px;
+  }
+  .hero .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: #7dd3fc; font-weight: 700; }
+  .hero h1 { margin: 6px 0 8px; font-size: 26px; line-height: 1.2; }
+  .hero p { margin: 0 0 14px; color: #dbeafe; max-width: 900px; }
+  .prog-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .prog-bar-wrap { flex: 1; min-width: 240px; }
+  .prog-track { height: 10px; background: var(--border); border-radius: 8px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0f3d5e, #0d9488); transition: width 0.3s; }
+  .kpi4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .kpi-tile { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: 10px; padding: 14px 16px; }
+  .kpi-tile span { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .kpi-tile strong { display: block; font-size: 22px; color: var(--primary); margin: 3px 0; }
+  .sec { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; margin-bottom: 22px; }
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--border); padding-bottom: 8px; margin-bottom: 14px; }
+  .sec-h h2 { margin: 0; font-size: 20px; color: var(--primary); }
+  .sec-tag { font-size: 11px; font-weight: 700; background: #e0f2fe; color: #0f3d5e; padding: 3px 10px; border-radius: 12px; }
+  /* Catalog Filter & Cards */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .cat-btn {
+    padding: 6px 11px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px; transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .cat-btn:hover { border-color: var(--accent-2); }
+  .cat-btn.active { background: #0f3d5e; color: #ffffff; border-color: #0f3d5e; }
+  .tab-route-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; font-size: 12.5px;
+  }
+  .tab-route-code {
+    font-family: Consolas, monospace; font-size: 12px; background: var(--surface);
+    border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; color: var(--primary); font-weight: 700;
+  }
+  .route-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .route-btn {
+    padding: 4px 10px; border-radius: 6px; border: 1px solid var(--accent-2); background: var(--surface);
+    color: var(--primary); font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .route-btn:hover { background: #0f3d5e; color: #ffffff; border-color: #0f3d5e; }
+  .act-jump {
+    font-size: 11.5px; font-weight: 700; color: var(--accent-2); text-decoration: none;
+  }
+  .act-jump:hover { text-decoration: underline; }
+  #cat-search { flex: 1; min-width: 220px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 13.5px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .act-card {
+    background: var(--surface-2); border: 1px solid var(--border); border-left: 4px solid var(--accent-2);
+    border-radius: 10px; padding: 14px 15px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .act-card.done { border-left-color: var(--ok); opacity: 0.92; }
+  .act-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .act-id { font-size: 11px; font-weight: 800; background: #0f3d5e; color: #ffffff; padding: 2px 8px; border-radius: 10px; }
+  .act-peso { font-size: 11px; font-weight: 800; background: #dcfce7; color: #065f46; padding: 2px 8px; border-radius: 10px; }
+  .act-card h3 { margin: 2px 0; font-size: 15px; color: var(--primary); }
+  .act-meta { font-size: 12px; color: var(--muted); }
+  .act-trace { font-size: 11.5px; background: var(--surface); border: 1px dashed var(--border); border-radius: 6px; padding: 6px 8px; }
+  .act-check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; margin-top: auto; padding-top: 6px; cursor: pointer; }
+  /* Tables */
+  .tbl-wrap { width: 100%; overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #0f3d5e; color: #ffffff; padding: 9px 10px; text-align: left; }
+  td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  /* Rubric 5x4 Simulator */
+  .rub-cell { cursor: pointer; transition: background 0.15s; }
+  .rub-cell:hover { background: rgba(27, 107, 147, 0.14); }
+  .rub-cell.selected { background: #dcfce7 !important; color: #064e3b !important; font-weight: 700; outline: 2px solid #059669; }
+  .rub-summary {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    background: #0f3d5e; color: #ffffff; padding: 14px 18px; border-radius: 10px; margin-top: 12px;
+  }
+  .rub-grade { font-size: 26px; font-weight: 800; color: #38bdf8; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  .pill-ok { background: #dcfce7; color: #065f46; }
+  .pill-warn { background: #fef3c7; color: #92400e; }
+  .pill-bad { background: #fee2e2; color: #991b1b; }
+  @media print {
+    .topnav, .filter-bar, .no-print { display: none !important; }
+    body { background: #ffffff; color: #000000; }
+    .sec, .act-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topnav">
+  <div class="nav-links">
+    <strong style="color:#7dd3fc;margin-right:6px;">UPSE · Psicología Laboral (U4)</strong>
+    <a href="#catalogo">Catálogo (12)</a>
+    <a href="#sec-1">1. Checkpoints</a>
+    <a href="#sec-2">2. Talleres &amp; Dataset</a>
+    <a href="#sec-3">3. Laboratorios</a>
+    <a href="#sec-4">4. Tareas Senior</a>
+    <a href="#sec-5">5. Investigación</a>
+    <a href="#sec-6">6. Proyecto &amp; Rúbrica 5×4</a>
+    <a href="#sec-7">7. KPIs &amp; Quiz</a>
+  </div>
+  <div class="nav-links">
+    <a class="cta" href="./Material_Didactico_Programa_de_Prevencion_de.pdf" target="_blank" rel="noopener noreferrer">📄 Libro PDF</a>
+    <a class="cta" href="./Plataforma_Interactiva_Programa_de_Prevencion_de1.html" target="_blank" rel="noopener noreferrer">🎬 Plataforma Sincronizada</a>
+    <button type="button" class="nav-btn" id="btn-print" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    <button type="button" class="nav-btn" id="btn-theme">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="kicker">Guía Maestra Interactiva · 100 % Offline · Coherencia Evaluativa Verificada (100 %)</div>
+    <h1>Actividades, Tareas, Talleres, Laboratorios, Investigación y Evaluaciones</h1>
+    <p>Programa de Prevención de Riesgo Psicosocial (UPSE · Período 2026-2 · Ecuador: D.E. 255, MDT-2017-0082, IESS C.D. 513, ISO 45003, LOPDP 2021). Construida cruzando exactamente los 15 capítulos del Libro PDF y las 28 escenas interactivas de la Plataforma Sincronizada.</p>
+  </section>
+
+  <section class="prog-card no-print">
+    <div class="prog-bar-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;">
+        <span>Avance del Estudiante en el Catálogo Maestro (ACT-01 a ACT-12)</span>
+        <span id="guia-prog-txt">0 / 12 completadas (0 % del peso acreditable)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="guia-prog-fill"></div></div>
+    </div>
+    <button type="button" class="cat-btn" id="btn-reset-prog">↺ Reiniciar avance</button>
+  </section>
+
+  <section class="kpi4">
+    <div class="kpi-tile"><span>Catálogo Maestro</span><strong>12 Asignaciones</strong><small>ACT-01 a ACT-12 · 7 categorías</small></div>
+    <div class="kpi-tile" style="border-top-color:#0d6e6e;"><span>Evaluación Formativa</span><strong>40 % Exacto</strong><small>ACT-02, 03, 04, 05 y 06</small></div>
+    <div class="kpi-tile" style="border-top-color:#1b6b93;"><span>Evaluación Sumativa</span><strong>60 % Exacto</strong><small>ACT-07 a ACT-12 (+ 0 % Diag.)</small></div>
+    <div class="kpi-tile" style="border-top-color:#059669;"><span>Coherencia Cap. 2 ↔ Cap. 13</span><strong>100 % Verificado</strong><small>6 OE Bloom = 40 % + 60 % = 100 %</small></div>
+  </section>
+
+  <!-- CATÁLOGO MAESTRO -->
+  <section class="sec" id="catalogo">
+    <div class="sec-h">
+      <h2>Catálogo Maestro Interactivo (ACT-01 a ACT-12)</h2>
+      <span class="sec-tag">Trazabilidad exacta PDF ↔ Plataforma 1.html</span>
+    </div>
+    <div class="filter-bar no-print" role="tablist" aria-label="Categorías del Catálogo Maestro">
+      <a href="#catalogo/todas" role="tab" aria-selected="true" class="cat-btn active" data-cat="ALL" data-slug="todas" id="tab-todas">Todas (12)</a>
+      <a href="#catalogo/actividades" role="tab" aria-selected="false" class="cat-btn" data-cat="Actividades" data-slug="actividades" id="tab-actividades">Actividades</a>
+      <a href="#catalogo/tareas" role="tab" aria-selected="false" class="cat-btn" data-cat="Tareas" data-slug="tareas" id="tab-tareas">Tareas</a>
+      <a href="#catalogo/talleres" role="tab" aria-selected="false" class="cat-btn" data-cat="Talleres" data-slug="talleres" id="tab-talleres">Talleres</a>
+      <a href="#catalogo/laboratorios" role="tab" aria-selected="false" class="cat-btn" data-cat="Laboratorios" data-slug="laboratorios" id="tab-laboratorios">Laboratorios</a>
+      <a href="#catalogo/investigacion" role="tab" aria-selected="false" class="cat-btn" data-cat="Investigación" data-slug="investigacion" id="tab-investigacion">Investigación</a>
+      <a href="#catalogo/proyecto-final" role="tab" aria-selected="false" class="cat-btn" data-cat="Proyecto Final" data-slug="proyecto-final" id="tab-proyecto-final">Proyecto Final</a>
+      <a href="#catalogo/evaluaciones" role="tab" aria-selected="false" class="cat-btn" data-cat="Evaluaciones" data-slug="evaluaciones" id="tab-evaluaciones">Evaluaciones</a>
+      <input type="search" id="cat-search" placeholder="Filtrar por ID, título, Bloom, entregable o escena..." aria-label="Buscar en catálogo">
+    </div>
+    <div class="tab-route-bar no-print" id="tab-route-bar">
+      <div>
+        <strong>Dirección interna de esta pestaña:</strong>
+        <span class="tab-route-code" id="tab-route-code">#catalogo/todas</span>
+        <span id="tab-route-meta" style="margin-left:8px;color:var(--muted);">12 asignaciones · 100 % del curso</span>
+      </div>
+      <div class="route-actions">
+        <a href="#sec-1" class="route-btn" id="tab-sec-jump" hidden>↓ Ir a sección detallada</a>
+        <button type="button" class="route-btn" id="btn-copy-tab-url">🔗 Copiar enlace de esta pestaña</button>
+      </div>
+    </div>
+    <div class="cat-grid" id="catalog-grid" role="tabpanel" aria-labelledby="tab-todas"></div>
+  </section>
+
+  <!-- SECCIÓN 1: PRÁCTICA GUIADA 5 CHECKPOINTS -->
+  <section class="sec" id="sec-1">
+    <div class="sec-h">
+      <h2>1. Práctica Guiada Cronometrada · 5 Checkpoints (Cap. 6 · ACT-02 · 10 %)</h2>
+      <span class="sec-tag">Caso AGROSASE (N = 120) · 90 minutos</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Checkpoint &amp; DOM</th><th>Tiempo</th><th>Operación Requerida</th><th>Resultado Exacto Verificado</th><th>Pregunta de Transferencia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#cp-1</strong> (S18 (05:39–06:00))</td><td>15 min</td><td>Normalizar D1 Carga y ritmo (m=4, S̄=7.00) con Eq. (1)</td><td><strong>I_R,1 = 0.7500</strong> (<span class="pill pill-bad">Riesgo Alto</span>)</td><td>¿Qué pasaría con la clasificación si S̄ subiera a 11.50?</td></tr>
+          <tr><td><strong>#cp-2</strong> (S18 (05:39–06:00))</td><td>15 min</td><td>Calcular JSR en Empaque (D=8.4, C=4.2, S=0.42, α=0.50) con Eq. (3)</td><td><strong>JSR = 1.6529</strong> (<span class="pill pill-bad">Iso-Strain</span>)</td><td>¿Logra el apoyo social S=0.84 sacar al puesto de Alta Tensión sin rediseñar D y C?</td></tr>
+          <tr><td><strong>#cp-3</strong> (S19 (06:01–06:14))</td><td>15 min</td><td>Calcular ERI en Empaque (E=24, R=28, c=6/11) con Eq. (4)</td><td><strong>ERI = 1.5714</strong> (+57.1 % desequilibrio)</td><td>¿Qué combinación de salario, estabilidad y reconocimiento reduce ERI debajo de 1.00?</td></tr>
+          <tr><td><strong>#cp-4</strong> (S19 (06:01–06:14))</td><td>20 min</td><td>Prioridad ISO 45003 P_1 (I_R=0.75, G=4.5, π=0.78, ERI=1.48) con Eq. (5)</td><td><strong>P_1 = 3.1379</strong> (#1 del ranking ISO)</td><td>¿Por qué D1 supera a D8 (24 ítems) en prioridad de intervención?</td></tr>
+          <tr><td><strong>#cp-5</strong> (S19 (06:01–06:14))</td><td>25 min</td><td>Costo oculto, ahorro ΔB (η=42%), ROI Año 1 y VPN 3 años (r=10%) con Eq. (6)</td><td><strong>C_oc = $103,718 · ΔB = $43,561.56 · ROI = 21.00 % · VPN = $51,192.91</strong></td><td>¿Cuál es el impacto en Payback (12.32 m) si el presentismo cae un 30 %?</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: TALLERES PROGRESIVOS + DATASET ANEXO B -->
+  <section class="sec" id="sec-2">
+    <div class="sec-h">
+      <h2>2. Talleres Aplicativos Progresivos (Cap. 7 · ACT-03) y Dataset Anexo B (Cap. 15 · ACT-10)</h2>
+      <span class="sec-tag">10 % + 5 % = 15 % · Valores exactos de verificación</span>
+    </div>
+    <h3>A) Taller Aplicativo Progresivo (Cap. 7)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Problema</th><th>Contexto (dato ilustrativo)</th><th>Variables Clave</th><th>Resultados Verificados</th><th>Decisión Técnica / LOPDP</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Problema 1 (Básico)</strong></td><td>PYME Camaronera del Pacífico (N = 48)</td><td>D1 (m=4, S̄=8.4); D6 (m=5, S̄=8.0); Lab Calidad n=3</td><td>I_R,1 = <strong>0.6333</strong> (Medio) · I_R,6 = <strong>0.8000</strong> (Alto) · n = <strong>43</strong></td><td>Intervenir recuperación D6; fusionar Lab (n=3 &lt; 5) por LOPDP.</td></tr>
+          <tr><td><strong>Problema 2 (Intermedio)</strong></td><td>Planta Embotelladora Guayas (N = 160)</td><td>Antes (D=8.8,C=4.0,S=0.35,E=25,R=26) vs Después (7.2,6.2,0.70,19,38)</td><td>JSR: <strong>1.8723 → 0.8602</strong> (−54.06 %) · ERI: <strong>1.7628 → 0.9167</strong></td><td>Validar rediseño participativo primario y replicar en turno noche.</td></tr>
+          <tr><td><strong>Problema 3 (Avanzado)</strong></td><td>Hospital Privado Costero (N = 210)</td><td>C_oc = $299,028.80; I₀ = $68,000; C_op = $15,000; r = 12 %</td><td>Base (η=45%): ROI <strong>97.89 %</strong>, VPN <strong>$219,170.06</strong> · Estrés (η=28%): ROI <strong>23.13 %</strong>, VPN <strong>$97,073.20</strong></td><td>Aprobar inversión integral; el programa resiste escenarios adversos.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>B) Dataset de Práctica del Anexo B (Cap. 15 · 10 Departamentos · N = 186)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Código</th><th>Departamento</th><th>n</th><th>MDT (58–232)</th><th>I_R</th><th>JSR</th><th>ERI</th><th>Nivel MDT</th><th>Auditoría LOPDP</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>DEP-01</strong></td><td>Cosecha y Campo</td><td>36</td><td>122</td>
+            <td>0.6322</td><td>1.7123</td><td>1.6296</td>
+            <td><span class="pill pill-warn">Medio</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-02</strong></td><td>Empaque Nocturno</td><td>28</td><td>108</td>
+            <td>0.7126</td><td>1.9903</td><td>1.9067</td>
+            <td><span class="pill pill-bad">Alto</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-03</strong></td><td>Empaque Diurno</td><td>32</td><td>138</td>
+            <td>0.5402</td><td>1.2005</td><td>1.2031</td>
+            <td><span class="pill pill-warn">Medio</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-04</strong></td><td>Cadena de Frío</td><td>18</td><td>115</td>
+            <td>0.6724</td><td>1.4936</td><td>1.5060</td>
+            <td><span class="pill pill-bad">Alto</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-05</strong></td><td>Mantenimiento Eléctrico</td><td>12</td><td>146</td>
+            <td>0.4943</td><td>0.8742</td><td>0.9676</td>
+            <td><span class="pill pill-warn">Medio</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-06</strong></td><td>Control de Calidad</td><td>14</td><td>158</td>
+            <td>0.4253</td><td>0.7807</td><td>0.8462</td>
+            <td><span class="pill pill-warn">Medio</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-07</strong></td><td>Comercio Exterior</td><td>16</td><td>164</td>
+            <td>0.3908</td><td>0.7085</td><td>0.7602</td>
+            <td><span class="pill pill-warn">Medio</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-08</strong></td><td>Talento Humano y SST</td><td>8</td><td>178</td>
+            <td>0.3103</td><td>0.5833</td><td>0.6395</td>
+            <td><span class="pill pill-ok">Bajo</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-09</strong></td><td>Contabilidad y Finanzas</td><td>18</td><td>172</td>
+            <td>0.3448</td><td>0.6723</td><td>0.6984</td>
+            <td><span class="pill pill-warn">Medio</span></td>
+            <td><span class="pill pill-ok">OK</span></td>
+          </tr><tr>
+            <td><strong>DEP-10</strong></td><td>Dirección Legal (n=4 -> LOPDP!)</td><td>4</td><td>184</td>
+            <td>0.2759</td><td>0.5567</td><td>0.6377</td>
+            <td><span class="pill pill-ok">Bajo</span></td>
+            <td><span class="pill pill-bad">FUSIONAR (n<5)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: LABORATORIOS INTERACTIVOS Y SOFTWARE -->
+  <section class="sec" id="sec-3">
+    <div class="sec-h">
+      <h2>3. Laboratorios Interactivos (4 Simuladores · ACT-04 · 8 %) y Python 3 (Cap. 8 · ACT-05 · 6 %)</h2>
+      <span class="sec-tag">DOM: #view-labs, #sim-1..#sim-4, #code-python-mc</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Laboratorio / ID DOM</th><th>Escena Plataforma 1.html</th><th>Presets Exactos Disponibles</th><th>Métricas en Tiempo Real y Entregable</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Simulador 1 (#sim-1)</strong><br>MDT-2017-0082 &amp; ISO 45003</td><td>S10 (03:23–03:48) – S11 (03:48–04:05)</td><td><code>AGROSASE — Línea Base</code> · <code>PYME Textil Andina</code> · <code>Post-Intervención 180d</code></td><td>Puntaje global MDT (58–232), I_R,org, ranking P_d y barras SVG semáforo.</td></tr>
+          <tr><td><strong>Simulador 2 (#sim-2)</strong><br>Karasek JSR &amp; Siegrist ERI</td><td>S12 (04:06–04:23) – S13 (04:24–04:35)</td><td><code>Empaque AGROSASE (Iso-Strain)</code> · <code>Logística Frío (Alto ERI)</code> · <code>Puesto Activo Saludable</code></td><td>JSR, cuadrante Karasek, ERI, riesgo agotamiento y plano SVG animado.</td></tr>
+          <tr><td><strong>Simulador 3 (#sim-3)</strong><br>Retorno Preventivo &amp; VPN</td><td>S14 (04:35–04:46) – S15 (04:47–05:03)</td><td><code>Caso Base AGROSASE (N=120)</code> · <code>Escenario Estrés (η=25%)</code> · <code>Escenario Óptimo ISO 45003 (η=55%)</code></td><td>Costo Oculto, ahorro ΔB, ROI Año 1, Payback (meses), VPN 3 años y flujo SVG.</td></tr>
+          <tr><td><strong>Simulador 4 (#sim-4)</strong><br>LOPDP k≥5 &amp; Monte Carlo</td><td>S16 (05:04–05:22) – S17 (05:22–05:39)</td><td><code>Área Gerencia AGROSASE (n=4, Alerta LOPDP)</code> · <code>Empaque AGROSASE (n=68, Seguro)</code> · <code>PYME 85 Trabajadores (Incertidumbre Alta)</code></td><td>Semáforo LOPDP, muestra mínima n, 2,000 iteraciones MC, P5/P95 y P(VPN&gt;0).</td></tr>
+          <tr><td><strong>Script Python 3 (#code-python-mc)</strong><br>auditoria_psicosocial_montecarlo.py</td><td>S21 (06:33–06:49)</td><td>Semilla fija <code>202604</code> · 5,000 iteraciones · Complementado con COPSOQ-ISTAS21 y MBI-GS</td><td>VPN medio $51,110.45 · P5 $12,792.99 · P95 $93,613.16 · P(VPN&gt;0) = 98.88 %.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: TAREAS GERENCIALES Y CASO SENIOR -->
+  <section class="sec" id="sec-4">
+    <div class="sec-h">
+      <h2>4. Tareas Gerenciales: Sensibilidad, Memorando y Caso Senior (Caps. 9–10 · ACT-07 &amp; ACT-08)</h2>
+      <span class="sec-tag">8 % + 10 % = 18 % · Decisiones bajo incertidumbre</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Asignación</th><th>Escenarios / Alternativas Verificadas</th><th>Umbral Decisional y Entregable</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ACT-07 (Cap. 9 · 8 %)</strong><br>Sensibilidad y Memorando Ejecutivo AGROSASE</td><td>η=20% (VPN −$5,551.98) · η=30% (VPN +$20,241.15) · η=42% (VPN +$51,192.91) · η=55% (VPN +$84,723.98)</td><td>Equilibrio en <strong>η ≈ 22.1 %</strong>. Redactar Memorando Ejecutivo (2 págs.) defendiendo inversión de $36,000 ante Gerencia y Comité Paritario.</td></tr>
+          <tr><td><strong>ACT-08 (Cap. 10 · 10 %)</strong><br>Caso Senior: Textil Andina PYME (N=85, C_oc=$94,500)</td><td>Alt A Mínima (I₀=$9.5k, VPN $15,443) · <strong>Alt B Integral ISO 45003 ★ (I₀=$26.5k, ROI 56.91 %, VPN $60,987.45)</strong> · Alt C Automatización (I₀=$62k, VPN $36,305)</td><td>Formular 4 hipótesis ante datos incompletos, justificar dominancia de <strong>Alt B</strong> y entregar Hoja de Ruta Táctica <strong>30–90–180 días</strong> con controles LOPDP.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: PROTOCOLO DE INVESTIGACIÓN APLICADA -->
+  <section class="sec" id="sec-5">
+    <div class="sec-h">
+      <h2>5. Protocolo de Investigación Aplicada Scopus / SciELO (Cap. 11 · ACT-09 · 7 %)</h2>
+      <span class="sec-tag">Tesis de pregrado y artículo científico APA 7</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dimensión Metodológica</th><th>Especificación Rigurosa Exigida</th><th>Criterio de Verificación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pregunta PICO / PECO</strong></td><td>Efecto de un programa participativo ISO 45003 sobre JSR, ERI y agotamiento (MBI-GS) en trabajadores agroindustriales ecuatorianos a 6 meses vs. grupo control habitual.</td><td>Variables operacionales cuantificables y plausibilidad causal.</td></tr>
+          <tr><td><strong>Diseño y Muestra</strong></td><td>Cuasi-experimental longitudinal pretest–postest (T0, T1 a 3m, T2 a 6m) con grupo de comparación; potencia estadística 1−β ≥ 0.80 y control de atrición.</td><td>Neutralización de historia estacional agroexportadora.</td></tr>
+          <tr><td><strong>Instrumentos y Estadística</strong></td><td>MDT-2017-0082 + COPSOQ-ISTAS21 + MBI-GS + registros RRHH; fiabilidad ω de McDonald (≥ 0.70), AFC (CFI ≥ 0.95), modelos lineales mixtos y d de Cohen.</td><td>Triangulación autoinforme + indicadores objetivos.</td></tr>
+          <tr><td><strong>Ética y LOPDP</strong></td><td>Aval Comité de Ética (CEISH), consentimiento informado revocable, código seudonimizado y regla de agregación k ≥ 5 (LOPDP Art. 25–26).</td><td>Cero exposición de identidad individual en publicaciones.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: PROYECTO FINAL 6 SEMANAS + SIMULADOR RÚBRICA 5×4 -->
+  <section class="sec" id="sec-6">
+    <div class="sec-h">
+      <h2>6. Proyecto Final Integrador (6 Semanas · E1–E5 · ACT-11 · 20 %) y Simulador de Rúbrica 5×4</h2>
+      <span class="sec-tag">Haz clic en cada celda de la rúbrica para simular tu nota sobre 10</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Entregable</th><th>Semanas</th><th>Peso Interno</th><th>Producto Esperado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>E1</strong></td><td>Semana 1</td><td>15 %</td><td>Diagnóstico normativo D.E. 255 / MDT-2017-0082 y protocolo de privacidad LOPDP (k ≥ 5).</td></tr>
+          <tr><td><strong>E2</strong></td><td>Semanas 2–3</td><td>25 %</td><td>Levantamiento cuantitativo completo (MDT, I_R, JSR, ERI y ranking ISO 45003 P_d).</td></tr>
+          <tr><td><strong>E3</strong></td><td>Semanas 3–4</td><td>20 %</td><td>Modelado económico (Costo Oculto, ROI, VPN, sensibilidad η y corrida Python Monte Carlo).</td></tr>
+          <tr><td><strong>E4</strong></td><td>Semanas 4–5</td><td>25 %</td><td>Plan de intervención primaria ISO 45003, protocolo anti-acoso y hoja de ruta 30–90–180 días.</td></tr>
+          <tr><td><strong>E5</strong></td><td>Semana 6</td><td>15 %</td><td>Sustentación ejecutiva ante directorio simulado y defensa metodológica APA 7.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Simulador Interactivo de Rúbrica Analítica 5×4 (Calificación Ponderada sobre 10 · Persistida en localStorage)</h3>
+    <div class="tbl-wrap">
+      <table id="rubric-table">
+        <thead>
+          <tr><th>Criterio y Peso</th><th>Sobresaliente (10)</th><th>Competente (8)</th><th>En Desarrollo (6)</th><th>Inicial (3)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>C1 · Rigor Normativo y Ético LOPDP</strong><br><span class="pill pill-ok">Peso: 20 %</span></td>
+            <td class="rub-cell" data-crit="C1" data-score="10">Integra D.E. 255, MDT-2017-0082, IESS C.D. 513 y filtro k ≥ 5 sin errores.</td>
+            <td class="rub-cell" data-crit="C1" data-score="8">Aplica marco ecuatoriano correctamente con omisiones menores de documentación.</td>
+            <td class="rub-cell" data-crit="C1" data-score="6">Menciona normativa general pero omite k-anonimato LOPDP o registro SUT.</td>
+            <td class="rub-cell" data-crit="C1" data-score="3">Desconoce requisitos legales obligatorios o expone datos personales.</td>
+          </tr><tr>
+            <td><strong>C2 · Precisión Matemática y Psicométrica</strong><br><span class="pill pill-ok">Peso: 25 %</span></td>
+            <td class="rub-cell" data-crit="C2" data-score="10">Desarrolla las 7 ecuaciones paso a paso con exactitud y sin contradicciones.</td>
+            <td class="rub-cell" data-crit="C2" data-score="8">Cálculos correctos en general con leves imprecisiones de redondeo o notación.</td>
+            <td class="rub-cell" data-crit="C2" data-score="6">Omite pasos intermedios o presenta inconsistencias en JSR, ERI o P_d.</td>
+            <td class="rub-cell" data-crit="C2" data-score="3">Fórmulas incorrectas, incompletas o datos sin coherencia interna.</td>
+          </tr><tr>
+            <td><strong>C3 · Diseño Técnico de Intervenciones ISO 45003</strong><br><span class="pill pill-ok">Peso: 25 %</span></td>
+            <td class="rub-cell" data-crit="C3" data-score="10">Prioriza controles primarios trazables a P_d con hoja de ruta 30–90–180 verificable.</td>
+            <td class="rub-cell" data-crit="C3" data-score="8">Propone acciones coherentes aunque con ligero sesgo hacia medidas secundarias.</td>
+            <td class="rub-cell" data-crit="C3" data-score="6">Intervenciones genéricas desconectadas del diagnóstico cuantitativo.</td>
+            <td class="rub-cell" data-crit="C3" data-score="3">Solo sugiere charlas aisladas sin rediseño laboral ni ciclo PHVA.</td>
+          </tr><tr>
+            <td><strong>C4 · Viabilidad Financiera, Sensibilidad y Python</strong><br><span class="pill pill-ok">Peso: 15 %</span></td>
+            <td class="rub-cell" data-crit="C4" data-score="10">Cuantifica costo oculto, ROI, VPN, sensibilidad η y ejecuta simulación Monte Carlo.</td>
+            <td class="rub-cell" data-crit="C4" data-score="8">Calcula ROI y VPN correctamente pero con análisis de estrés limitado.</td>
+            <td class="rub-cell" data-crit="C4" data-score="6">Presenta estimaciones económicas parciales sin tasa de descuento ni sensibilidad.</td>
+            <td class="rub-cell" data-crit="C4" data-score="3">Carece de sustento financiero verificable para la gerencia.</td>
+          </tr><tr>
+            <td><strong>C5 · Comunicación Ejecutiva y Norma APA 7</strong><br><span class="pill pill-ok">Peso: 15 %</span></td>
+            <td class="rub-cell" data-crit="C5" data-score="10">Memorando ejecutivo impecable, gráficos claros y 100 % fuentes APA 7 verificables.</td>
+            <td class="rub-cell" data-crit="C5" data-score="8">Redacción académica sólida con ajustes menores de formato APA 7.</td>
+            <td class="rub-cell" data-crit="C5" data-score="6">Estructura desordenada o referencias incompletas.</td>
+            <td class="rub-cell" data-crit="C5" data-score="3">Redacción deficiente o citas no verificables.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rub-summary">
+      <div>
+        <div style="font-size:12px;color:#bae6fd;text-transform:uppercase;font-weight:700;">Calificación Simulada del Proyecto Final (E1–E5)</div>
+        <div id="rub-detail" style="font-size:13px;color:#e2e8f0;">Selecciona un nivel por criterio (C1 a C5) para calcular la ponderación exacta.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="rub-grade" id="rub-total">0.00 / 10</div>
+        <button type="button" class="nav-btn no-print" id="rub-reset">↺ Reiniciar rúbrica</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7: SISTEMA DE EVALUACIÓN, 8 KPIs Y MAPA DEL QUIZ -->
+  <section class="sec" id="sec-7">
+    <div class="sec-h">
+      <h2>7. Sistema de Evaluaciones, Tablero de 8 KPIs Ecuador y Mapa del Quiz (P1–P12 · ACT-12 · 10 %)</h2>
+      <span class="sec-tag">Coherencia 100 % · Diagnóstica 0 % · Formativa 40 % · Sumativa 60 %</span>
+    </div>
+    <h3>A) Tablero de 8 KPIs Calibrados para Ecuador (Cap. 13)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>KPI</th><th>Indicador de Gestión Preventiva</th><th>Naturaleza</th><th>Meta Calibrada Ecuador</th><th>Frecuencia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>KPI 1</strong></td><td>Cobertura de evaluación MDT-2017-0082</td><td>Proceso (Líder)</td><td><strong>≥ 90 % plantilla</strong></td><td>Anual / SUT</td></tr><tr><td><strong>KPI 2</strong></td><td>Índice Global Ponderado I_R,org</td><td>Resultado</td><td><strong>≤ 0.35 (Riesgo Bajo)</strong></td><td>Semestral</td></tr><tr><td><strong>KPI 3</strong></td><td>Prevalencia de Iso-Strain (JSR > 1.30)</td><td>Resultado crítico</td><td><strong>< 15 % dotación</strong></td><td>Semestral</td></tr><tr><td><strong>KPI 4</strong></td><td>Cumplimiento de cierre de acciones ISO 45003</td><td>Proceso (PHVA)</td><td><strong>≥ 85 % en plazo</strong></td><td>Trimestral</td></tr><tr><td><strong>KPI 5</strong></td><td>Ausentismo atribuible a riesgo psicosocial</td><td>Impacto salud</td><td><strong>≤ 2.5 días/trab.-año</strong></td><td>Trimestral</td></tr><tr><td><strong>KPI 6</strong></td><td>Rotación voluntaria anual atribuible</td><td>Impacto talento</td><td><strong>< 8.0 % anual</strong></td><td>Semestral</td></tr><tr><td><strong>KPI 7</strong></td><td>Cumplimiento k-anonimato LOPDP (n_g ≥ 5)</td><td>Cumplimiento ético</td><td><strong>100 % (0 brechas)</strong></td><td>Por reporte</td></tr><tr><td><strong>KPI 8</strong></td><td>Retorno preventivo (ROI_prev) y VPN 3 años</td><td>Impacto financiero</td><td><strong>ROI > 20 % · VPN > $0</strong></td><td>Anual</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B) Mapa Analítico de las 12 Preguntas del Quiz Interactivo (DOM: #view-quiz · S28 (08:44–09:03))</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Ítem</th><th>Capítulo</th><th>Objetivo</th><th>Habilidad Bloom (Análisis)</th><th>Foco Analítico Evaluado</th><th>Clave</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>P1</strong></td><td>Cap. 1</td><td><strong>OE1</strong></td><td>Analizar · Diferenciación normativa</td>
+            <td>Una planta agroindustrial en Santa Elena tiene 48 trabajadores en nómina y 4 analistas en el departamento de Auditoría Interna. Al aplicar el diagnóstico anual bajo el Acuerdo Ministerial MDT-2017-0082 y la LOPDP (2021), ¿qué decisión metodológica es simultáneamente legal y técnicamente válida?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P2</strong></td><td>Cap. 1 y 3</td><td><strong>OE1</strong></td><td>Analizar · Contrastación de marcos</td>
+            <td>Al contrastar el Decreto Ejecutivo 255 (2024), la Resolución IESS C.D. 513 (2016) y la norma ISO 45003:2021, ¿qué relación causal explica el mayor riesgo jurídico-financiero para una PYME ecuatoriana que omite controles primarios psicosociales?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P3</strong></td><td>Cap. 3 y 4</td><td><strong>OE2</strong></td><td>Analizar · Descomposición matemática MDT</td>
+            <td>En el Cuestionario MDT-2017-0082, la dimensión D1 (Carga y ritmo de trabajo, m = 4 ítems, escala 1–4 donde 4 es condición óptima) obtiene un puntaje medio observado S̄ = 7.00 en AGROSASE. Aplicando la Ecuación (1), ¿cuál es su índice normalizado de exposición I_R,1 y su clasificación?</td><td><strong>C</strong></td>
+          </tr><tr>
+            <td><strong>P4</strong></td><td>Cap. 3 y 4</td><td><strong>OE2</strong></td><td>Analizar · Efecto amortiguador Karasek</td>
+            <td>En el área de Empaque de AGROSASE (D = 8.4, C = 4.2, S = 0.42, α = 0.50), el índice de tensión laboral resulta JSR = 1.6529. Si la empresa únicamente duplica el apoyo social (de S = 0.42 a S = 0.84) sin modificar demandas (D) ni control (C), ¿qué ocurre estructuralmente con el puesto?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P5</strong></td><td>Cap. 4 y 5</td><td><strong>OE2</strong></td><td>Analizar · Desequilibrio Siegrist ERI</td>
+            <td>Un supervisor de Empaque Nocturno (Anexo B, DEP-02) registra Esfuerzo E = 26 (6 ítems) y Recompensa R = 25 (11 ítems, factor c = 6/11). ¿Cuál es el significado técnico exacto de su razón ERI = 1.9067?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P6</strong></td><td>Cap. 5 y 6</td><td><strong>OE3</strong></td><td>Analizar · Priorización multivariable ISO 45003</td>
+            <td>En AGROSASE, la dimensión D8 (Otros puntos importantes, 24 ítems) aporta el mayor peso estructural al puntaje MDT (contribución 0.1862), pero D1 (Carga y ritmo, 4 ítems) obtiene la prioridad máxima P_1 = 3.1379 frente a P_8 = 0.7168. ¿Por qué D1 debe encabezar el plan de intervención ISO 45003?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P7</strong></td><td>Cap. 5 y 9</td><td><strong>OE4</strong></td><td>Analizar · Estructura de costos ocultos</td>
+            <td>En el análisis económico de AGROSASE (Costo Oculto Anual = $103,718.00), el presentismo ($49,248.00) y la rotación voluntaria ($24,750.00) representan el 71.3 % de la pérdida financiera, mientras el ausentismo certificado suma $20,520.00. ¿Qué implicación estratégica tiene este hallazgo para la Gerencia?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P8</strong></td><td>Cap. 8 y 9</td><td><strong>OE3</strong></td><td>Analizar · Sensibilidad e incertidumbre Monte Carlo</td>
+            <td>En el análisis de sensibilidad de AGROSASE (I₀ = $36,000, C_op = $8,500, r = 10 %, T = 3 años), el VPN es −$5,551.98 con eficacia η = 20 % y +$20,241.15 con η = 30 %, mientras la simulación Monte Carlo (5,000 iteraciones) arroja P(VPN > 0) = 98.88 % y P5 = $12,792.99. ¿Qué conclusión gerencial rigurosa se deriva?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P9</strong></td><td>Cap. 10</td><td><strong>OE4</strong></td><td>Analizar · Selección multicriterio bajo datos incompletos</td>
+            <td>En el caso consultoría senior de la Cooperativa Textil Andina (N = 85, costo oculto estimado $94,500), la Alternativa A requiere I₀ = $9,500 (VPN = $15,443), la Alternativa B requiere I₀ = $26,500 (VPN = $60,987) y la Alternativa C requiere I₀ = $62,000 (VPN = $36,305). ¿Por qué la Alternativa B domina estratégicamente a A y C?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P10</strong></td><td>Cap. 11</td><td><strong>OE5</strong></td><td>Analizar · Validez metodológica y sesgos</td>
+            <td>Un equipo universitario propone evaluar la eficacia de un programa psicosocial en dos plantas bananeras mediante un diseño cuasi-experimental pretest–postest (T0, T1 a 3 meses, T2 a 6 meses) con grupo de comparación. ¿Qué amenaza principal a la validez interna se neutraliza al incluir un grupo de comparación y medir durante pico y valle de exportación?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P11</strong></td><td>Cap. 7 y 15</td><td><strong>OE3</strong></td><td>Analizar · Auditoría multivariada de dataset (Anexo B)</td>
+            <td>Al auditar los 10 departamentos del Dataset del Anexo B (N = 186), ¿qué combinación de hallazgos refleja un diagnóstico técnico-legal completo y sin omisiones?</td><td><strong>B</strong></td>
+          </tr><tr>
+            <td><strong>P12</strong></td><td>Cap. 12 y 13</td><td><strong>OE6</strong></td><td>Analizar · Gobernanza PHVA y evaluación integral</td>
+            <td>En el tablero de 8 KPIs calibrados para Ecuador (Cap. 13), una organización reporta al cierre del mes 6: cobertura MDT 94 %, cierre de acciones PHVA 88 %, cero brechas LOPDP, pero su índice de Iso-Strain (JSR > 1.30) permanece en 24 % (meta < 15 %) y la rotación voluntaria sigue en 11.5 % (meta < 8 %). ¿Qué diagnóstico sistémico de auditoría es el más acertado?</td><td><strong>B</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  const STORE_KEY = 'upse_guia_psicosocial_2026_v1';
+  const CATALOG = [{"id":"ACT-01","cat":"Evaluaciones","tipo":"Diagnóstica","peso":0,"oe":"OE1","bloom":"Analizar · Línea base normativa","title":"Diagnóstico Inicial Normativo y Ético (D.E. 255 · MDT · LOPDP)","desc":"Autoevaluación diagnóstica de entrada sobre obligaciones del Decreto Ejecutivo 255, umbral >10 trabajadores del MDT-2017-0082 y protección de datos sensibles LOPDP.","entregable":"Ficha diagnóstica completada (0 % acreditable, habilitante de línea base).","pdfRef":"Caps. 1–2 · Secciones 1.1–1.3 y Tabla de Alineación Cap. 2","platRef":"S02 (00:27–00:49) y S03 (00:49–01:16) · DOM: #fig-svg01, #fig-svg02"},{"id":"ACT-02","cat":"Actividades","tipo":"Formativa","peso":10,"oe":"OE2","bloom":"Analizar · Verificación secuencial","title":"Práctica Guiada Cronometrada (90 min) — 5 Checkpoints AGROSASE","desc":"Desarrollo paso a paso de los 5 checkpoints sobre AGROSASE: I_R,1 (0.7500), JSR Empaque (1.6529), ERI (1.5714), prioridad P_1 (3.1379) y VPN 3 años ($51,192.91).","entregable":"Bitácora de cálculos verificados + respuestas a las 5 preguntas de transferencia.","pdfRef":"Cap. 6 · Actividad práctica guiada (Checkpoints 1 a 5)","platRef":"S18 (05:39–06:00) y S19 (06:01–06:14) · DOM: #cp-1, #cp-2, #cp-3, #cp-4, #cp-5"},{"id":"ACT-03","cat":"Talleres","tipo":"Formativa","peso":10,"oe":"OE2","bloom":"Analizar · Transferencia intersectorial","title":"Taller Aplicativo Progresivo — 3 Problemas Resueltos (Básico a Avanzado)","desc":"Resolución completa operación por operación de: P1 Camaronera PYME (N=48), P2 Embotelladora Guayas (N=160, caída JSR −54.1 %) y P3 Hospital Costero (N=210, sensibilidad η=45% vs 28%).","entregable":"Informe técnico con desarrollo aritmético íntegro y dictamen LOPDP/financiero.","pdfRef":"Cap. 7 · Problemas 1, 2 y 3 con solución completa","platRef":"S20 (06:15–06:32) · DOM: #view-cap-7, #fig-svg10"},{"id":"ACT-04","cat":"Laboratorios","tipo":"Formativa","peso":8,"oe":"OE3","bloom":"Analizar · Experimentación multivariable","title":"Laboratorio Interactivo en Vivo — 4 Simuladores Web Offline","desc":"Simulación comparativa de presets reales en #sim-1 (MDT/ISO 45003), #sim-2 (Karasek/Siegrist), #sim-3 (ROI/VPN) y #sim-4 (LOPDP k≥5 + Monte Carlo 2,000 iteraciones).","entregable":"Matriz comparativa de 12 presets y conclusiones sobre palancas de mayor sensibilidad.","pdfRef":"Cap. 4, Cap. 5 y Cap. 8 · Ecuaciones (1) a (7)","platRef":"S10 (03:23–03:48) a S17 (05:22–05:39) · DOM: #view-labs, #sim-1, #sim-2, #sim-3, #sim-4"},{"id":"ACT-05","cat":"Laboratorios","tipo":"Formativa","peso":6,"oe":"OE3","bloom":"Analizar · Simulación estocástica","title":"Laboratorio Computacional Python 3 — Monte Carlo (5,000 corridas) y LOPDP","desc":"Ejecución local y auditoría del script reproducible (Seed 202604) para validar VPN medio ($51,110.45), VaR P5 ($12,792.99), P(VPN>0)=98.88 % y bloqueo automático de subgrupos n_g < 5.","entregable":"Script ejecutado (.py/.ipynb), salida de consola verificada e interpretación ejecutiva.","pdfRef":"Cap. 8 · Herramientas y código Python 3 (Fig. 8.1)","platRef":"S21 (06:33–06:49) · DOM: #code-python-mc, #fig-svg11"},{"id":"ACT-06","cat":"Actividades","tipo":"Formativa","peso":6,"oe":"OE1","bloom":"Analizar · Auditoría normativa","title":"Dominio Terminológico Bilingüe y Checklist de Auditoría (12 Criterios)","desc":"Apropiación de los 24 términos bilingües ES–EN y aplicación del Checklist de Auditoría Normativa y Ética (D.E. 255, MDT-2017-0082, IESS C.D. 513, ISO 45003 y LOPDP).","entregable":"Registro de autocalificación de 12 criterios con plan de cierre de brechas.","pdfRef":"Cap. 15 · Anexos A y C (Glosario y Checklist)","platRef":"S26 (08:07–08:24) y S27 (08:24–08:44) · DOM: #glossary-box, #audit-checklist"},{"id":"ACT-07","cat":"Tareas","tipo":"Sumativa","peso":8,"oe":"OE4","bloom":"Analizar · Sensibilidad y decisión","title":"Tarea Gerencial — Análisis de Sensibilidad y Memorando Ejecutivo","desc":"Evaluación de escenarios de estrés (η = 20 %, 30 %, 42 %, 55 %), determinación del punto de equilibrio (η ≈ 22.1 %), análisis de sesgos y redacción de Memorando Ejecutivo para Gerencia AGROSASE.","entregable":"Memorando ejecutivo de 2 páginas con tabla de sensibilidad y recomendaciones.","pdfRef":"Cap. 9 · Interpretación, sensibilidad y Memorando Ejecutivo (Fig. 9.1)","platRef":"S22 (06:50–07:06) · DOM: #view-cap-9, #fig-svg12"},{"id":"ACT-08","cat":"Tareas","tipo":"Sumativa","peso":10,"oe":"OE4","bloom":"Analizar · Consultoría bajo incertidumbre","title":"Estudio de Caso Senior — PYME Textil Andina (Hoja de Ruta 30–90–180 Días)","desc":"Formulación de 4 hipótesis ante datos incompletos (N=85), evaluación multicriterio de Alternativas A ($15.4k), B ($61.0k ★) y C ($36.3k) y plan táctico 30–90–180 días.","entregable":"Informe de consultoría senior con matriz decisional y cronograma 30–90–180.","pdfRef":"Cap. 10 · Estudio de caso avanzado (Fig. 10.1)","platRef":"S23 (07:07–07:31) · DOM: #view-cap-10, #fig-svg13"},{"id":"ACT-09","cat":"Investigación","tipo":"Sumativa","peso":7,"oe":"OE5","bloom":"Analizar · Rigor científico","title":"Protocolo de Investigación Aplicada Scopus / SciELO (Cuasi-Experimental)","desc":"Estructuración de pregunta PICO, diseño pretest–postest (T0, T1, T2) con grupo control, batería MDT+COPSOQ+MBI-GS, plan estadístico (ω McDonald, AFC, modelos mixtos) y ética CEISH–LOPDP.","entregable":"Anteproyecto metodológico de artículo/tesis en norma APA 7.","pdfRef":"Cap. 11 · Metodología de investigación aplicada (Fig. 11.1)","platRef":"S24 (07:31–07:49) · DOM: #view-cap-11, #fig-svg14"},{"id":"ACT-10","cat":"Talleres","tipo":"Sumativa","peso":5,"oe":"OE3","bloom":"Analizar · Auditoría de dataset","title":"Auditoría Cuantitativa del Dataset Anexo B (10 Departamentos, N = 186)","desc":"Cálculo y verificación de I_R, JSR, ERI y nivel MDT en DEP-01 a DEP-10; identificación de DEP-02 (MDT 108) y DEP-04 (MDT 115) como focos críticos y fusión LOPDP de DEP-10 (n = 4).","entregable":"Hoja analítica verificada y ranking de intervención por departamento.","pdfRef":"Cap. 15 · Anexo B (Dataset de práctica con soluciones)","platRef":"S26 (08:07–08:24) · DOM: #view-cap-15"},{"id":"ACT-11","cat":"Proyecto Final","tipo":"Sumativa","peso":20,"oe":"OE6","bloom":"Analizar · Integración sistémica","title":"Proyecto Final Integrador de 6 Semanas (Entregables E1–E5 · Rúbrica 5×4)","desc":"Diseño integral de un Programa de Prevención de Riesgo Psicosocial para una organización ecuatoriana (E1 Normativa/LOPDP, E2 Diagnóstico, E3 VPN/Monte Carlo, E4 Plan ISO 45003, E5 Defensa).","entregable":"Carpeta ejecutiva E1–E5 evaluada con Rúbrica Analítica 5×4 (simulador abajo).","pdfRef":"Cap. 12 · Diseño del proyecto final y Rúbrica 5×4 (Fig. 12.1)","platRef":"S24 (07:31–07:49) · DOM: #view-cap-12, #fig-svg15"},{"id":"ACT-12","cat":"Evaluaciones","tipo":"Sumativa","peso":10,"oe":"OE6","bloom":"Analizar · Evaluación sumativa","title":"Quiz Interactivo Sumativo — 12 Preguntas de Nivel Análisis (P1–P12)","desc":"Resolución de 12 escenarios integradores sobre normativa ecuatoriana, ecuaciones MDT/Karasek/Siegrist/ISO/VPN, Monte Carlo, caso senior, investigación y tablero de 8 KPIs.","entregable":"Intento verificado en plataforma interactiva con calificación sobre 10.","pdfRef":"Cap. 13 · Sistema de evaluación y 8 KPIs Ecuador (Fig. 13.1)","platRef":"S28 (08:44–09:03) · DOM: #view-quiz"}];
+  const RUBRIC_WEIGHTS = { C1: 0.20, C2: 0.25, C3: 0.25, C4: 0.15, C5: 0.15 };
+
+  let state = { doneIds: [], theme: 'light', rubric: { C1: 10, C2: 10, C3: 10, C4: 10, C5: 10 } };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state.doneIds = Array.isArray(parsed.doneIds) ? parsed.doneIds : [];
+        state.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+        if (parsed.rubric && typeof parsed.rubric === 'object') state.rubric = Object.assign(state.rubric, parsed.rubric);
+      }
+    }
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState(); applyTheme();
+  });
+
+  let currentCat = 'ALL';
+  const TAB_ROUTES = {
+    'todas':          { cat: 'ALL',            label: 'Todas (12)',      sec: null,     secLabel: '' },
+    'actividades':    { cat: 'Actividades',    label: 'Actividades',     sec: '#sec-1', secLabel: '↓ Ver Práctica Guiada (5 Checkpoints) en esta página' },
+    'tareas':         { cat: 'Tareas',         label: 'Tareas',          sec: '#sec-4', secLabel: '↓ Ver Tareas Gerenciales y Caso Senior en esta página' },
+    'talleres':       { cat: 'Talleres',       label: 'Talleres',        sec: '#sec-2', secLabel: '↓ Ver Talleres Progresivos y Dataset Anexo B en esta página' },
+    'laboratorios':   { cat: 'Laboratorios',   label: 'Laboratorios',    sec: '#sec-3', secLabel: '↓ Ver 4 Simuladores y Python 3 en esta página' },
+    'investigacion':  { cat: 'Investigación',  label: 'Investigación',   sec: '#sec-5', secLabel: '↓ Ver Protocolo Scopus/SciELO en esta página' },
+    'proyecto-final': { cat: 'Proyecto Final', label: 'Proyecto Final',  sec: '#sec-6', secLabel: '↓ Ver Proyecto 6 Semanas y Rúbrica 5×4 en esta página' },
+    'evaluaciones':   { cat: 'Evaluaciones',   label: 'Evaluaciones',    sec: '#sec-7', secLabel: '↓ Ver 8 KPIs y Mapa del Quiz en esta página' }
+  };
+  const CAT_TO_SLUG = {};
+  const CAT_TO_SEC = {};
+  Object.keys(TAB_ROUTES).forEach(slug => {
+    CAT_TO_SLUG[TAB_ROUTES[slug].cat] = slug;
+    CAT_TO_SEC[TAB_ROUTES[slug].cat] = TAB_ROUTES[slug].sec || '#catalogo';
+  });
+
+  function updateProgress() {
+    const doneSet = new Set(state.doneIds);
+    const doneCount = CATALOG.filter(c => doneSet.has(c.id)).length;
+    const doneWeight = CATALOG.filter(c => doneSet.has(c.id)).reduce((s, c) => s + c.peso, 0);
+    const pct = Math.round((doneCount / CATALOG.length) * 100);
+    document.getElementById('guia-prog-txt').textContent = doneCount + ' / ' + CATALOG.length + ' completadas (' + doneWeight + ' % del peso acreditable)';
+    document.getElementById('guia-prog-fill').style.width = pct + '%';
+  }
+
+  function updateTabRouteBar(slug) {
+    const info = TAB_ROUTES[slug] || TAB_ROUTES['todas'];
+    const items = info.cat === 'ALL' ? CATALOG : CATALOG.filter(c => c.cat === info.cat);
+    const pesoSum = items.reduce((s, c) => s + c.peso, 0);
+    document.getElementById('tab-route-code').textContent = '#catalogo/' + slug;
+    document.getElementById('tab-route-meta').textContent = items.length + (items.length === 1 ? ' asignación' : ' asignaciones') + ' · ' + pesoSum + ' % del curso';
+    const jump = document.getElementById('tab-sec-jump');
+    if (info.sec) {
+      jump.hidden = false;
+      jump.setAttribute('href', info.sec);
+      jump.textContent = info.secLabel;
+    } else {
+      jump.hidden = true;
+    }
+    const grid = document.getElementById('catalog-grid');
+    if (grid) grid.setAttribute('aria-labelledby', 'tab-' + slug);
+  }
+
+  function activateTabBySlug(slug, updateHash, scrollToCatalog) {
+    const validSlug = TAB_ROUTES[slug] ? slug : 'todas';
+    const info = TAB_ROUTES[validSlug];
+    currentCat = info.cat;
+    document.querySelectorAll('.cat-btn[data-slug]').forEach(b => {
+      const isAct = b.getAttribute('data-slug') === validSlug;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+    });
+    updateTabRouteBar(validSlug);
+    renderCatalog();
+    if (updateHash) {
+      const targetHash = '#catalogo/' + validSlug;
+      if (window.location.hash !== targetHash) {
+        try { history.pushState(null, '', targetHash); } catch (e) { window.location.hash = targetHash; }
+      }
+    }
+    if (scrollToCatalog) {
+      const el = document.getElementById('catalogo');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function syncFromHash(scrollIfTab) {
+    const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    if (raw.startsWith('catalogo/')) {
+      const slug = raw.slice('catalogo/'.length);
+      if (TAB_ROUTES[slug]) {
+        activateTabBySlug(slug, false, !!scrollIfTab);
+        return;
+      }
+    } else if (TAB_ROUTES[raw]) {
+      activateTabBySlug(raw, false, !!scrollIfTab);
+      return;
+    } else if (/^act-d{2}$/.test(raw)) {
+      activateTabBySlug('todas', false, false);
+      setTimeout(() => {
+        const card = document.getElementById(raw);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 40);
+      return;
+    }
+    activateTabBySlug('todas', false, false);
+  }
+
+  function renderCatalog() {
+    const q = (document.getElementById('cat-search').value || '').trim().toLowerCase();
+    const grid = document.getElementById('catalog-grid');
+    const filtered = CATALOG.filter(item => {
+      if (currentCat !== 'ALL' && item.cat !== currentCat) return false;
+      if (!q) return true;
+      const hay = [item.id, item.cat, item.tipo, item.oe, item.bloom, item.title, item.desc, item.entregable, item.pdfRef, item.platRef].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    grid.innerHTML = filtered.map(item => {
+      const done = state.doneIds.includes(item.id);
+      const secTarget = CAT_TO_SEC[item.cat] || '#catalogo';
+      const cardId = item.id.toLowerCase();
+      return '<article class="act-card' + (done ? ' done' : '') + '" id="' + cardId + '">' +
+        '<div class="act-top"><span class="act-id">' + item.id + ' · ' + item.cat + '</span><span class="act-peso">' + item.tipo + ' · ' + item.peso + ' % (' + item.oe + ')</span></div>' +
+        '<h3>' + item.title + '</h3>' +
+        '<div class="act-meta"><strong>Bloom:</strong> ' + item.bloom + '</div>' +
+        '<p style="margin:2px 0;font-size:13px;">' + item.desc + '</p>' +
+        '<div class="act-meta"><strong>Entregable:</strong> ' + item.entregable + '</div>' +
+        '<div class="act-trace"><strong>📄 PDF:</strong> ' + item.pdfRef + '<br><strong>🎬 Plataforma:</strong> ' + item.platRef + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">' +
+          '<label class="act-check" style="margin:0;padding:0;"><input type="checkbox" class="act-cb" data-id="' + item.id + '"' + (done ? ' checked' : '') + '> Completada</label>' +
+          '<a class="act-jump" href="' + secTarget + '">↓ Ver detalle (' + secTarget + ')</a>' +
+        '</div>' +
+      '</article>';
+    }).join('') || '<p>No hay actividades que coincidan con tu filtro.</p>';
+
+    grid.querySelectorAll('.act-cb').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const id = cb.getAttribute('data-id');
+        if (cb.checked) { if (!state.doneIds.includes(id)) state.doneIds.push(id); }
+        else { state.doneIds = state.doneIds.filter(x => x !== id); }
+        saveState();
+        updateProgress();
+        renderCatalog();
+      });
+    });
+  }
+
+  document.querySelectorAll('.cat-btn[data-slug]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      activateTabBySlug(link.getAttribute('data-slug'), true, false);
+    });
+  });
+  document.getElementById('btn-copy-tab-url').addEventListener('click', (e) => {
+    const slug = CAT_TO_SLUG[currentCat] || 'todas';
+    const fullUrl = window.location.href.split('#')[0] + '#catalogo/' + slug;
+    const btn = e.currentTarget;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        btn.textContent = '✓ Enlace copiado (#catalogo/' + slug + ')';
+        setTimeout(() => { btn.textContent = '🔗 Copiar enlace de esta pestaña'; }, 2000);
+      }).catch(() => {
+        window.prompt('Copia la dirección directa de esta pestaña:', fullUrl);
+      });
+    } else {
+      window.prompt('Copia la dirección directa de esta pestaña:', fullUrl);
+    }
+  });
+  window.addEventListener('hashchange', () => syncFromHash(true));
+  document.getElementById('cat-search').addEventListener('input', renderCatalog);
+  document.getElementById('btn-reset-prog').addEventListener('click', () => {
+    state.doneIds = []; saveState(); updateProgress(); renderCatalog();
+  });
+
+  // Rubric 5x4 Simulator
+  function renderRubric() {
+    let total = 0;
+    const parts = [];
+    Object.keys(RUBRIC_WEIGHTS).forEach(cid => {
+      const sc = Number(state.rubric[cid] || 0);
+      const contrib = sc * RUBRIC_WEIGHTS[cid];
+      total += contrib;
+      parts.push(cid + ': ' + sc + ' (' + contrib.toFixed(2) + ')');
+    });
+    document.querySelectorAll('.rub-cell').forEach(cell => {
+      const cid = cell.getAttribute('data-crit');
+      const sc = Number(cell.getAttribute('data-score'));
+      cell.classList.toggle('selected', Number(state.rubric[cid]) === sc);
+    });
+    document.getElementById('rub-total').textContent = total.toFixed(2) + ' / 10';
+    const equiv20 = (total * 2).toFixed(2);
+    document.getElementById('rub-detail').textContent = parts.join('  ·  ') + '  →  Aporte al curso (20 %): ' + equiv20 + ' %';
+  }
+  document.querySelectorAll('.rub-cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const cid = cell.getAttribute('data-crit');
+      const sc = Number(cell.getAttribute('data-score'));
+      state.rubric[cid] = sc;
+      saveState();
+      renderRubric();
+    });
+  });
+  document.getElementById('rub-reset').addEventListener('click', () => {
+    state.rubric = { C1: 10, C2: 10, C3: 10, C4: 10, C5: 10 };
+    saveState();
+    renderRubric();
+  });
+
+  applyTheme();
+  updateProgress();
+  syncFromHash(!!window.location.hash);
+  renderRubric();
+})();
+</script>
+</body>
+</html>
